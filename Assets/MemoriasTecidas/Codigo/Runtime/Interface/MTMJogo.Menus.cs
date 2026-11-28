@@ -379,7 +379,8 @@ namespace MemoriasTecidas.MundoV2
         {
             ("FOTOGRAFIAS E SÍMBOLOS", new[]
             {
-                "Igreja Matriz de Sant'Ana: foto de @fotosdoceara, na abertura e na Casa das Memórias.",
+                "Igreja Matriz de Sant'Ana: foto de @fotosdoceara, na abertura, na Sala das Memórias e na Memória Viva.",
+                "Prefeitura de hoje: foto da página oficial da Prefeitura Municipal de Jaguaruana, na Memória Viva.",
                 "Raimundo Jaguaribe, Ivonete Maia e Padre Ducéu: fotos do blog Memórias de Jaguaruana, \"Jaguaruanenses ilustres\" (2017).",
                 "Bandeira de Jaguaruana: símbolo oficial do município (imagem do Wikimedia Commons), redesenhado para a abertura."
             }),
@@ -408,7 +409,7 @@ namespace MemoriasTecidas.MundoV2
                 "Vermelho, 14/02/2012: \"Morre aos 73 anos a jornalista cearense Ivonete Maia\".",
                 "O Povo, sobre Emília Freitas: \"De renegada a rainha\" (02/03/2021), \"Pioneira na ficção especulativa brasileira, Emília Freitas completa 170 anos\" (13/01/2025) e a reportagem sobre o filme (18/08/2026).",
                 "Lenda da assombração: Ah Duvido, \"Lendas urbanas – parte 5\" (2017), e Fantastipedia, \"Assombração de Jaguaruana\".",
-                "Exposição do museu: referências do Memorial Carnaúba e do MAUC/UFC."
+                "Exposição do Memorial da Carnaúba: referências do Memorial da Carnaúba e do MAUC/UFC."
             })
         };
 

@@ -147,7 +147,7 @@ namespace MemoriasTecidas.MundoV2
             if (!Tem("aparicao"))
                 return "Descanse no banco da praça; visite o rio à noite e observe a lenda.";
             if (!Tem("museu"))
-                return "Visite o Memorial Carnaúba e examine a exposição.";
+                return "Visite o Memorial da Carnaúba e examine a exposição.";
             if (!Tem("mercado_entrega"))
                 return "Confira as três encomendas do mercado e fale com Seu Bento.";
             if (!Tem("enfeite"))
@@ -158,7 +158,7 @@ namespace MemoriasTecidas.MundoV2
                 return "Use o tear da oficina para montar sua rede.";
             if (!Tem("entrega_final"))
                 return "Mostre a rede a Neto na Praça Matriz.";
-            return "Rede concluída! Explore os encontros na Casa das Memórias e na cidade.";
+            return "Rede concluída! Explore os encontros na Sala das Memórias, no Memorial da Carnaúba, e na cidade.";
         }
     }
 }

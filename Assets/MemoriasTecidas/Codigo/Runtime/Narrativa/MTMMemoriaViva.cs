@@ -21,6 +21,8 @@ namespace MemoriasTecidas.MundoV2
     {
         // "ancora" é o id de um ponto já existente na região; dx/dy deslocam o ponto de vista.
         public string id, regiao, ancora, nome, requer, imagem, fonte, legenda, instrucao, evento;
+        // Foto real de hoje, desenhada por baixo da antiga. Sem ela, a foto antiga fica sobre o cenário do jogo.
+        public string imagemAtual, fonteAtual;
         public float dx, dy;
         public int minimo = 1;
         public string[] conclusao;

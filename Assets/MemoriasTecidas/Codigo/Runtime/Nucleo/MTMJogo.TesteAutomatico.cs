@@ -9,7 +9,7 @@ using UnityEngine;
 namespace MemoriasTecidas.MundoV2
 {
     // Teste automático do jogo, ligado só com "-testeAutomatico <pasta>" na linha de comando:
-    // percorre as regiões e fotografa cada uma, abre as leituras da Casa das Memórias, confere se os
+    // percorre as regiões e fotografa cada uma, abre as leituras da Sala das Memórias (no Memorial da Carnaúba), confere se os
     // moradores andam (de perfil, virados para onde vão) e freiam perto do jogador e se os móveis novos
     // bloqueiam a passagem, e anota
     // qualquer erro. Não carrega nem grava o progresso e não mexe nas preferências. No fim fecha o
@@ -56,6 +56,26 @@ namespace MemoriasTecidas.MundoV2
             bool alternar = pagina.EndsWith(":alternar", StringComparison.Ordinal);
             if (alternar)
                 pagina = pagina.Substring(0, pagina.Length - ":alternar".Length);
+            // ":zoom=<distância>" e ":espera=<segundos>" (opcionais, em qualquer página): a distância da câmera
+            // e uma espera a mais antes da foto. Saem do texto da página antes de montar a cena.
+            // ":semhud": a foto sem a interface (só o cenário).
+            float zoomFoto = -1f, esperaFoto = 0f;
+            bool semHudFoto = false;
+            var partesFoto = new System.Collections.Generic.List<string>(pagina.Split(':'));
+            for (int i = partesFoto.Count - 1; i >= 0; i--)
+            {
+                if (partesFoto[i].StartsWith("zoom=", StringComparison.Ordinal))
+                    float.TryParse(partesFoto[i].Substring(5), NumberStyles.Float, CultureInfo.InvariantCulture, out zoomFoto);
+                else if (partesFoto[i].StartsWith("espera=", StringComparison.Ordinal))
+                    float.TryParse(partesFoto[i].Substring(7), NumberStyles.Float, CultureInfo.InvariantCulture, out esperaFoto);
+                else if (partesFoto[i] == "semhud")
+                    semHudFoto = true;
+                else
+                    continue;
+                partesFoto.RemoveAt(i);
+            }
+
+            pagina = string.Join(":", partesFoto);
             inicioAbertoUI = true;
             retornoOpcoesUI = "inicio";
             painel = pagina == "inicio" ? "" : pagina; // "inicio": a própria tela inicial
@@ -64,6 +84,15 @@ namespace MemoriasTecidas.MundoV2
             {
                 painel = "diario";
                 abaCaderno = pagina.Substring(7);
+                // "diario:<aba>:ate=<missão>": a jornada avançada até o começo dessa missão.
+                int ate = abaCaderno.IndexOf(":ate=", StringComparison.Ordinal);
+                if (ate >= 0)
+                {
+                    var missaoLimite = MissaoTecido(abaCaderno.Substring(ate + 5));
+                    abaCaderno = abaCaderno.Substring(0, ate);
+                    if (missaoLimite != null)
+                        ConcluirAteTeste(null, missaoLimite.etapas[0]);
+                }
                 foreach (var r in regioes)
                     if (r != null && r.pontos != null)
                         foreach (var p in r.pontos)
@@ -143,17 +172,37 @@ namespace MemoriasTecidas.MundoV2
             if (jogo || conversa)
             {
                 string[] partes = pagina.Split(':');
+                // "ate=<missão>" (opcional): a jornada avançada até o começo dessa missão.
+                string ateJogo = Array.Find(partes, p => p.StartsWith("ate=", StringComparison.Ordinal));
+                var missaoAte = ateJogo != null ? MissaoTecido(ateJogo.Substring(4)) : null;
+                if (missaoAte != null)
+                    ConcluirAteTeste(null, missaoAte.etapas[0]);
+                // "evento=<id>" (opcional): marca esse acontecimento como vivido só nesta execução (ex.: cf_curupira).
+                foreach (var parte in partes)
+                    if (parte.StartsWith("evento=", StringComparison.Ordinal))
+                        estado.Concluir(parte.Substring(7));
                 inicioAbertoUI = false;
                 jornadaIniciadaUI = true;
                 possuiJornadaUI = true;
                 painel = "";
                 estado.Concluir("visitou_" + partes[1]);
                 IrParaPontoSeguro(partes[1]);
+                if (missaoAte != null)
+                    AtualizarVisibilidadeRoteiro();
                 estado.relogio = Array.IndexOf(partes, "noite") > 0 ? .9f : .42f;
                 if (conversa || Array.IndexOf(partes, "perto") > 0)
                     zoomPreferido = .65f;
                 yield return new WaitForSecondsRealtime(3f);
                 LimparPainelTeste();
+                // "em=x,y" (opcional): põe o Neto nesse ponto da região antes da foto.
+                string em = Array.Find(partes, p => p.StartsWith("em=", StringComparison.Ordinal));
+                if (em != null)
+                {
+                    var xy = em.Substring(3).Split(',');
+                    Reposicionar(new Vector2(float.Parse(xy[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(xy[1], System.Globalization.CultureInfo.InvariantCulture)));
+                    yield return new WaitForSecondsRealtime(1.5f);
+                }
+
                 var pessoa = conversa && partes.Length > 2 ? PontoTecido(partes[1], partes[2]) : null;
                 if (pessoa != null)
                 {
@@ -165,10 +214,257 @@ namespace MemoriasTecidas.MundoV2
                 yield return new WaitForSecondsRealtime(1.5f);
             }
 
+            // "procissao:<segundos>": a missão da procissão (13) na caminhada em volta da Matriz, depois de andar esse tempo
+            // com Neto ao lado do cortejo (câmera perto).
+            if (pagina.StartsWith("procissao:", StringComparison.Ordinal))
+            {
+                // "procissao:<segundos>:limpo:<zoom>:<dx>:<dy>": sem interface, com Neto deslocado do líder (para capa e figuras).
+                string[] partesProc = pagina.Split(':');
+                float segundos;
+                float.TryParse(partesProc[1], NumberStyles.Float, CultureInfo.InvariantCulture, out segundos);
+                bool limpo = partesProc.Length > 2 && partesProc[2] == "limpo";
+                float zoomProc = .75f, dxProc = 0f, dyProc = -1.6f;
+                if (limpo && partesProc.Length > 5)
+                {
+                    float.TryParse(partesProc[3], NumberStyles.Float, CultureInfo.InvariantCulture, out zoomProc);
+                    float.TryParse(partesProc[4], NumberStyles.Float, CultureInfo.InvariantCulture, out dxProc);
+                    float.TryParse(partesProc[5], NumberStyles.Float, CultureInfo.InvariantCulture, out dyProc);
+                }
+                var m08 = MissaoTecido("m08");
+                MTMEtapaTecido caminhada = null;
+                foreach (var m in tramaTecida.missoes)
+                {
+                    foreach (var e in m.etapas)
+                    {
+                        if (m == m08 && e.acao == "escolta")
+                        {
+                            caminhada = e;
+                            break;
+                        }
+
+                        foreach (var ev in e.eventos)
+                            estado.Concluir(ev);
+                    }
+
+                    if (m == m08)
+                        break;
+                }
+
+                inicioAbertoUI = false;
+                jornadaIniciadaUI = true;
+                possuiJornadaUI = true;
+                painel = "";
+                estado.Concluir("visitou_praca");
+                IrParaPontoSeguro("praca");
+                estado.relogio = .42f;
+                zoomPreferido = zoomProc;
+                yield return new WaitForSecondsRealtime(2f);
+                LimparPainelTeste();
+                AtualizarVisibilidadeRoteiro();
+                var lider = caminhada != null ? PontoTecido("praca", caminhada.ponto) : null;
+                if (lider != null)
+                {
+                    // A janela pode perder o foco durante a espera; sem foco o jogo para.
+                    StartCoroutine(ManterFocoNoTeste());
+                    IniciarEscoltaRoteiro(m08, caminhada);
+                    float fim = Time.realtimeSinceStartup + segundos;
+                    while (Time.realtimeSinceStartup < fim && etapaEscolta != null)
+                    {
+                        // Neto anda ao lado da cruz, um pouco para baixo na tela.
+                        Reposicionar((Vector2)lider.transform.position + new Vector2(dxProc, dyProc));
+                        yield return null;
+                    }
+
+                    LimparPainelTeste();
+                }
+
+                if (limpo)
+                    interfaceVisivel = false;
+                yield return new WaitForSecondsRealtime(.5f);
+            }
+
+            // "tela:<nome>": telas que só abrem durante a jornada (abertura, pausa, receita, tear, atividade).
+            if (pagina.StartsWith("tela:", StringComparison.Ordinal))
+            {
+                string qual = pagina.Substring("tela:".Length);
+                // "tela:abertura:<segundos>": a abertura depois desse tempo (para fotografar um quadro adiante).
+                float esperaAbertura = 2.5f;
+                if (qual.StartsWith("abertura:", StringComparison.Ordinal))
+                {
+                    float.TryParse(qual.Substring(9), NumberStyles.Float, CultureInfo.InvariantCulture, out esperaAbertura);
+                    qual = "abertura";
+                }
+
+                if (qual == "abertura")
+                {
+                    inicioAbertoUI = false;
+                    IniciarPrologo();
+                    StartCoroutine(ManterFocoNoTeste());
+                    yield return new WaitForSecondsRealtime(esperaAbertura);
+                }
+                else
+                {
+                    var m08 = MissaoTecido("m08");
+                    var ordem = Array.Find(m08.etapas, e => e.acao == "atividade");
+                    // Receita: tudo até a montagem da rede (missão 12), para a bolsa ter os materiais.
+                    if (qual == "receita" || qual == "bolsa")
+                        ConcluirAteTeste(null, MissaoTecido("m13").etapas[0]);
+                    else
+                        ConcluirAteTeste(null, ordem);
+                    inicioAbertoUI = false;
+                    jornadaIniciadaUI = true;
+                    possuiJornadaUI = true;
+                    painel = "";
+                    string lugar = qual == "tear" ? "entrada" : "praca";
+                    estado.Concluir("visitou_" + lugar);
+                    IrParaPontoSeguro(lugar);
+                    estado.relogio = .45f;
+                    yield return new WaitForSecondsRealtime(2f);
+                    LimparPainelTeste();
+                    if (qual == "pausa")
+                        painel = "pausa";
+                    else if (qual == "bolsa")
+                        painel = "bolsa";
+                    else if (qual == "receita")
+                        painel = "receita";
+                    else if (qual == "tear")
+                        AbrirPrimeiroFio();
+                    else if (qual == "atividade")
+                        AbrirAtividadeRoteiro(m08, ordem);
+                    yield return new WaitForSecondsRealtime(.8f);
+                }
+            }
+
+            // "etapa:<missão>:<número>": a jornada parada nessa etapa (1 = primeira), com Neto ao lado do ponto dela.
+            if (pagina.StartsWith("etapa:", StringComparison.Ordinal))
+            {
+                string[] partes = pagina.Split(':');
+                var missao = MissaoTecido(partes[1]);
+                int indice;
+                int.TryParse(partes[2], out indice);
+                var alvo = missao != null && indice >= 1 && indice <= missao.etapas.Length ? missao.etapas[indice - 1] : null;
+                if (alvo != null)
+                {
+                    ConcluirAteTeste(null, alvo);
+                    inicioAbertoUI = false;
+                    jornadaIniciadaUI = true;
+                    possuiJornadaUI = true;
+                    painel = "";
+                    estado.Concluir("visitou_" + alvo.regiao);
+                    IrParaPontoSeguro(alvo.regiao);
+                    // "etapa:<missão>:<n>:noite": a mesma etapa à noite.
+                    estado.relogio = Array.IndexOf(partes, "noite") > 2 ? .9f : .45f;
+                    zoomPreferido = .7f;
+                    yield return new WaitForSecondsRealtime(2f);
+                    LimparPainelTeste();
+                    AtualizarVisibilidadeRoteiro();
+                    var p = PontoTecido(alvo.regiao, alvo.ponto);
+                    if (p != null)
+                        Reposicionar((Vector2)p.transform.position + new Vector2(-1.3f, -.8f));
+                    yield return new WaitForSecondsRealtime(1.5f);
+                    // "etapa:<missão>:<n>:falar": já com a conversa da etapa aberta.
+                    if (p != null && Array.IndexOf(partes, "falar") > 2)
+                    {
+                        Interagir(p);
+                        yield return new WaitForSecondsRealtime(1f);
+                    }
+                }
+            }
+
+            // "missao_concluida": a missão da procissão (13) terminando com o Padre Ducéu (aviso de missão concluída e vinheta).
+            // "encerramento": a reunião final da missão 24 na Praça Matriz, com as últimas falas do capítulo.
+            if (pagina == "missao_concluida" || pagina == "encerramento")
+            {
+                bool fim = pagina == "encerramento";
+                var missao = MissaoTecido(fim ? "m24" : "m08");
+                var ultima = missao.etapas[missao.etapas.Length - 1];
+                ConcluirAteTeste(missao, ultima);
+                inicioAbertoUI = false;
+                jornadaIniciadaUI = true;
+                possuiJornadaUI = true;
+                painel = "";
+                estado.Concluir("visitou_praca");
+                estado.Concluir(tramaTecida.eventoFesta);
+                IrParaPontoSeguro("praca");
+                estado.relogio = fim ? .7f : .45f;
+                zoomPreferido = .8f;
+                yield return new WaitForSecondsRealtime(2f);
+                LimparPainelTeste();
+                AtualizarVisibilidadeRoteiro();
+                var p = PontoTecido(ultima.regiao, ultima.ponto);
+                if (p != null)
+                    Reposicionar((Vector2)p.transform.position + new Vector2(fim ? 0f : 1.4f, -2.2f));
+                yield return new WaitForSecondsRealtime(1.5f);
+                if (fim)
+                {
+                    Abrir(missao.titulo, FonteRoteiro, ultima.falasConclusao, null);
+                    Avisar("Missão concluída: " + missao.titulo + ".");
+                    TocarSom("vinheta_missao", .8f, 0f);
+                }
+                else
+                {
+                    ConcluirEtapaRoteiro(missao, ultima, null, false);
+                    LimparPainelTeste();
+                    // O aviso do motivo da rede chega logo depois; a foto mostra o aviso da missão.
+                    Avisar("Missão concluída: " + missao.titulo + ".");
+                }
+
+                yield return new WaitForSecondsRealtime(.6f);
+            }
+
+            // "derrota:<id>": a luta contra a lenda terminando sem fôlego (aviso antes do diálogo).
+            if (pagina.StartsWith("derrota:", StringComparison.Ordinal))
+            {
+                string id = pagina.Substring("derrota:".Length);
+                MTMConfrontoDados c = null;
+                foreach (var par in confrontosPorPonto)
+                    if (par.Value != null && par.Value.id == id)
+                        c = par.Value;
+                if (c != null)
+                {
+                    inicioAbertoUI = false;
+                    jornadaIniciadaUI = true;
+                    possuiJornadaUI = true;
+                    painel = "";
+                    estado.Concluir("visitou_" + c.regiao);
+                    estado.Concluir(c.requer);
+                    IrParaPontoSeguro(c.regiao);
+                    estado.relogio = 20f / 24f;
+                    yield return new WaitForSecondsRealtime(2f);
+                    LimparPainelTeste();
+                    var regiao = RegiaoTecido(c.regiao);
+                    Reposicionar(regiao.transform.TransformPoint(new Vector3(c.x - 2.5f, c.y - 1f, 0f)));
+                    IniciarConfronto(c);
+                    // Espera a luta começar de verdade: fecha as falas de preparo e deixa a contagem terminar.
+                    float prazoLuta = Time.realtimeSinceStartup + 12f;
+                    while (Time.realtimeSinceStartup < prazoLuta && (contandoConfronto || falas != null))
+                    {
+                        if (falas != null)
+                            Avancar();
+                        yield return new WaitForSecondsRealtime(.2f);
+                    }
+
+                    yield return new WaitForSecondsRealtime(1.5f);
+                    IniciarEncerramento(false);
+                    yield return new WaitForSecondsRealtime(.6f);
+                }
+            }
+
             // "luta:<id>": a luta contra a lenda já começada, à noite, no lugar dela.
             if (pagina.StartsWith("luta:", StringComparison.Ordinal))
             {
+                // "luta:<id>:ajuda=<derrotas>": a luta já com a ajuda de quem perdeu essas vezes.
                 string id = pagina.Substring("luta:".Length);
+                int ajuda = 0;
+                int marca = id.IndexOf(":ajuda=", StringComparison.Ordinal);
+                if (marca >= 0)
+                {
+                    int.TryParse(id.Substring(marca + 7), out ajuda);
+                    id = id.Substring(0, marca);
+                }
+
+                if (ajuda > 0)
+                    derrotasConfronto[id] = ajuda;
                 MTMConfrontoDados c = null;
                 foreach (var par in confrontosPorPonto)
                     if (par.Value != null && par.Value.id == id)
@@ -192,8 +488,27 @@ namespace MemoriasTecidas.MundoV2
                 }
             }
 
+            if (zoomFoto > 0f)
+            {
+                zoomPreferido = zoomFoto;
+                yield return new WaitForSecondsRealtime(1.5f);
+            }
+
+            if (esperaFoto > 0f)
+            {
+                StartCoroutine(ManterFocoNoTeste());
+                yield return new WaitForSecondsRealtime(esperaFoto);
+            }
+
+            if (semHudFoto)
+            {
+                interfaceVisivel = false;
+                yield return new WaitForSecondsRealtime(.5f);
+            }
+
             LimparFocoUI();
-            yield return new WaitForSecondsRealtime(1.5f);
+            // A derrota é fotografada no instante da faixa "Sem fôlego", antes do diálogo.
+            yield return new WaitForSecondsRealtime(pagina.StartsWith("derrota:", StringComparison.Ordinal) ? 0f : 1.5f);
             string caminho = Path.GetFullPath(arquivo);
             Directory.CreateDirectory(Path.GetDirectoryName(caminho));
             ScreenCapture.CaptureScreenshot(caminho);
@@ -303,16 +618,24 @@ namespace MemoriasTecidas.MundoV2
             estado.Concluir("visitou_memorias");
             if (!IrParaPontoSeguro("memorias"))
             {
-                anotar(false, "Casa das Memórias: não foi possível entrar");
+                anotar(false, "Sala das Memórias: não foi possível entrar");
                 yield break;
             }
 
             yield return new WaitForSecondsRealtime(2f);
             LimparPainelTeste();
+            // A sala fica no fundo do Memorial da Carnaúba: a porta é no Memorial, e não mais na Praça Matriz.
+            MTMPonto volta = atual.pontos == null ? null : Array.Find(atual.pontos, x => x != null && x.dados != null && x.dados.tipo == "saida");
+            anotar(volta != null && volta.dados.destino == "museu", "Sala das Memórias: a saída leva ao Memorial da Carnaúba (" + (volta != null ? volta.dados.destino : "sem saída") + ")");
+            MTMRegiao memorial = Array.Find(regioes, r => r != null && r.dados != null && r.dados.id == "museu");
+            MTMRegiao praca = Array.Find(regioes, r => r != null && r.dados != null && r.dados.id == "praca");
+            bool portaNoMemorial = memorial != null && memorial.pontos != null && Array.Exists(memorial.pontos, x => x != null && x.dados != null && x.dados.tipo == "saida" && x.dados.destino == "memorias");
+            bool portaNaPraca = praca != null && praca.pontos != null && Array.Exists(praca.pontos, x => x != null && x.dados != null && x.dados.tipo == "saida" && x.dados.destino == "memorias");
+            anotar(portaNoMemorial && !portaNaPraca, "Sala das Memórias: a porta fica no Memorial da Carnaúba, não na Praça Matriz");
             foreach (var id in new[] { "memorias_galeria", "memorias_moldura", "memorias_escolas", "memorias_cheia1985" })
             {
                 MTMPonto p = atual.pontos == null ? null : Array.Find(atual.pontos, x => x != null && x.dados != null && x.dados.id == id);
-                anotar(p != null, "Casa das Memórias: a leitura " + id + " existe");
+                anotar(p != null, "Sala das Memórias: a leitura " + id + " existe");
                 if (p == null)
                     continue;
                 Reposicionar((Vector2)p.transform.position + Vector2.down * .6f);
@@ -336,7 +659,7 @@ namespace MemoriasTecidas.MundoV2
             foreach (var t in atual.GetComponentsInChildren<Transform>(true))
                 if (t.name == "Mesa de redação")
                     mesa = t;
-            anotar(mesa != null, "Casa das Memórias: a mesa de redação está na sala");
+            anotar(mesa != null, "Sala das Memórias: a mesa de redação está na sala");
             if (mesa == null)
                 yield break;
             Vector2 partida = (Vector2)mesa.position + new Vector2(-.6f, -.9f);
@@ -892,6 +1215,26 @@ namespace MemoriasTecidas.MundoV2
                 estado.relogio = .9f;
                 yield return new WaitForSecondsRealtime(1f);
                 anotar(musicaTocando == "musica_festa", "a festa continua à noite na praça: " + musicaTocando);
+
+                // Durante a caminhada da procissão (missão 13) toca a música dela; ao terminar, volta a do lugar.
+                var m08 = MissaoTecido("m08");
+                var caminhada = m08 != null ? Array.Find(m08.etapas, e => e.acao == "escolta") : null;
+                if (caminhada != null)
+                {
+                    estado.relogio = .45f;
+                    missaoEscolta = m08;
+                    etapaEscolta = caminhada;
+                    yield return new WaitForSecondsRealtime(1f);
+                    var procissao = SonsDe("musica_procissao");
+                    anotar(musicaTocando == "musica_procissao" && procissao.Length > 0 && procissao[0].length > 30f,
+                        string.Format(CultureInfo.InvariantCulture, "na procissão em volta da Matriz toca {0} ({1:0.0} s)", musicaTocando, procissao.Length > 0 ? procissao[0].length : 0f));
+                    etapaEscolta = null;
+                    missaoEscolta = null;
+                    yield return new WaitForSecondsRealtime(1f);
+                    anotar(musicaTocando != "musica_procissao", "depois da procissão a praça volta a tocar " + musicaTocando);
+                }
+                else
+                    anotar(false, "músicas: a missão da procissão (13) não tem a caminhada da procissão");
             }
             else
                 anotar(false, "músicas: não foi possível entrar na praça");
@@ -910,7 +1253,7 @@ namespace MemoriasTecidas.MundoV2
         private static readonly string[,] ArtesDoRoteiro =
         {
             { "pdf_visitante", "serra", "Expedito" }, { "pdf_moradora", "vila", "Moradora" },
-            { "pdf_morador_placa", "rua", "MoradorPlaca" }, { "pdf_ajuda_morador", "mercado", "MoradorPlaca" },
+            { "pdf_morador_placa", "rua", "MoradorPlaca" },
             { "pdf_artesao", "fabrica", "Artesao" }, { "pdf_morador_rio", "rio", "MoradorMargem" },
         };
 
@@ -1047,6 +1390,31 @@ namespace MemoriasTecidas.MundoV2
                 }
 
                 anotar(n > 0, id + ": " + n + " casa(s) da beira do rio testada(s)");
+            }
+        }
+
+        // Só para as fotos de teste: marca como feitas todas as etapas da história antes de "parar".
+        private void ConcluirAteTeste(MTMMissaoTecido missao, MTMEtapaTecido parar)
+        {
+            foreach (var m in tramaTecida.missoes)
+            {
+                foreach (var e in m.etapas)
+                {
+                    if (e == parar)
+                        return;
+                    foreach (var ev in e.eventos)
+                        estado.Concluir(ev);
+                    // Itens recebidos e entregues nessa etapa, para a bolsa e a receita ficarem como no jogo.
+                    if (e.consumir != null)
+                        foreach (var item in e.consumir)
+                            estado.DefinirQuantidade(item.id, Math.Max(0, MTMTrama.Quantidade(estado, item.id) - item.quantidade));
+                    if (e.conceder != null)
+                        foreach (var item in e.conceder)
+                        {
+                            int atual = MTMTrama.Quantidade(estado, item.id);
+                            estado.DefinirQuantidade(item.id, item.minimo ? Math.Max(atual, item.quantidade) : atual + item.quantidade);
+                        }
+                }
             }
         }
 

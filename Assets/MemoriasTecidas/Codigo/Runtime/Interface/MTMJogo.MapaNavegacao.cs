@@ -15,6 +15,9 @@ namespace MemoriasTecidas.MundoV2
     {
         public string id, nome;
         public float x, y;
+        // Lugar que fica dentro de outro (a Sala das Memórias, no Memorial da Carnaúba): não ganha marcador
+        // próprio no mapa; quem está nele, ou vai para ele, aparece no marcador do lugar que o contém.
+        public string dentroDe;
     }
 
     public sealed partial class MTMJogo
@@ -60,6 +63,13 @@ namespace MemoriasTecidas.MundoV2
                 locaisMapaGuia.Clear();
                 Debug.LogWarning("Mapa: " + e.Message + " Use a lista de lugares.", this);
             }
+        }
+
+        // O lugar cujo marcador representa este no mapa (ele mesmo, ou o lugar que o contém).
+        private string LocalNoMapaGuia(string id)
+        {
+            MTMNoMapaGuia no;
+            return id != null && locaisMapaGuia.TryGetValue(id, out no) && !string.IsNullOrEmpty(no.dentroDe) ? no.dentroDe : id;
         }
 
         private string NomeMapaGuia(string id)
@@ -242,10 +252,13 @@ namespace MemoriasTecidas.MundoV2
                 if (r == null || r.dados == null)
                     continue;
                 string id = r.dados.id;
+                if (LocalNoMapaGuia(id) != id)
+                    continue;
                 Vector2 c;
                 if (!CoordenadaMapaGuia(id, janela, out c) || !new Rect(janela.x + 22, janela.y + 22, janela.width - 44, janela.height - 44).Contains(c))
                     continue;
-                bool voce = r == atual, missao = id == objetivo, selecionado = id == destinoMapa, livre = RegiaoLiberadaRoteiro(id);
+                bool voce = atual != null && LocalNoMapaGuia(atual.dados.id) == id, missao = LocalNoMapaGuia(objetivo) == id,
+                    selecionado = LocalNoMapaGuia(destinoMapa) == id, livre = RegiaoLiberadaRoteiro(id);
                 int passo = rota.IndexOf(id);
                 bool visivel = FiltroMapaGuia(id, objetivo) || voce || selecionado || passo >= 0;
                 // A arte do mapa já tem o ícone de cada lugar: por cima vão só os sinais que importam.

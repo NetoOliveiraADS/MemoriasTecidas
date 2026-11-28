@@ -280,8 +280,9 @@ namespace MemoriasTecidas.MundoV2
             t.AppendLine("CRÉDITOS E REFERÊNCIAS");
             t.AppendLine();
             t.AppendLine("Fotografias e símbolos");
-            t.AppendLine("- Igreja Matriz de Sant'Ana (abertura e Casa das Memórias): foto de @fotosdoceara.");
-            t.AppendLine("- Raimundo Francisco Freitas Jaguaribe, Ivonete Maia e Padre Ducéu (Casa das Memórias): fotos do blog");
+            t.AppendLine("- Igreja Matriz de Sant'Ana (abertura, Sala das Memórias e Memória Viva): foto de @fotosdoceara.");
+            t.AppendLine("- Prefeitura de hoje (Memória Viva): foto da página oficial da Prefeitura Municipal de Jaguaruana.");
+            t.AppendLine("- Raimundo Francisco Freitas Jaguaribe, Ivonete Maia e Padre Ducéu (Sala das Memórias): fotos do blog");
             t.AppendLine("  Memórias de Jaguaruana, \"Jaguaruanenses ilustres\", maio de 2017.");
             t.AppendLine("  http://memoriasdejaguaruana.blogspot.com/2017/05/jaguaruanenses-ilustres.html");
             t.AppendLine("- Bandeira de Jaguaruana (abertura): símbolo oficial do município, redesenhado a partir da imagem");
@@ -308,7 +309,7 @@ namespace MemoriasTecidas.MundoV2
             t.AppendLine("- AH DUVIDO. \"Lendas urbanas – parte 5\", 2017. https://ahduvido.com.br/lendas-urbanas-parte-5/");
             t.AppendLine("- FANTASTIPEDIA. \"Assombração de Jaguaruana\".");
             t.AppendLine("  https://fantasia.fandom.com/pt/wiki/Assombra%C3%A7%C3%A3o_de_Jaguaruana");
-            t.AppendLine("- Exposição do museu: referências do Memorial Carnaúba e do MAUC/UFC.");
+            t.AppendLine("- Exposição do Memorial da Carnaúba: referências do Memorial da Carnaúba e do MAUC/UFC.");
             t.AppendLine();
             t.AppendLine("Sons (som por som em \"Creditos dos sons.txt\")");
             t.AppendLine("- Kenney, www.kenney.nl: passos, golpes, tear e interface. CC0 1.0.");

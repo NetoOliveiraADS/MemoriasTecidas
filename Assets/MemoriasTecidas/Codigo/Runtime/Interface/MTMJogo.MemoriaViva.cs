@@ -30,7 +30,7 @@ namespace MemoriasTecidas.MundoV2
         private bool escutandoViva;
         // Foto antiga
         private MTMFotoViva fotoAtual;
-        private Texture2D fotoTextura;
+        private Texture2D fotoTextura, fotoHojeTextura;
         private readonly HashSet<int> fotoAchadas = new HashSet<int>();
         private float fotoOpacidade = .55f;
         private int fotoDestaque = -1;
@@ -290,6 +290,7 @@ namespace MemoriasTecidas.MundoV2
         {
             fotoAtual = f;
             fotoTextura = string.IsNullOrEmpty(f.imagem) ? null : Resources.Load<Texture2D>(f.imagem);
+            fotoHojeTextura = string.IsNullOrEmpty(f.imagemAtual) ? null : Resources.Load<Texture2D>(f.imagemAtual);
             fotoAchadas.Clear();
             for (int i = 0; i < f.diferencas.Length; i++)
                 if (estado.Tem(EventoDiferenca(f, i)))
@@ -362,6 +363,13 @@ namespace MemoriasTecidas.MundoV2
             }
 
             Color anterior = GUI.color;
+            // A foto de hoje ocupa o mesmo quadro da antiga (cortada nas bordas para casar o formato).
+            if (fotoHojeTextura != null)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(img, fotoHojeTextura, ScaleMode.ScaleAndCrop);
+            }
+
             GUI.color = new Color(sepia.r, sepia.g, sepia.b, fotoOpacidade);
             GUI.DrawTexture(img, fotoTextura != null ? fotoTextura : Texture2D.whiteTexture, ScaleMode.StretchToFill);
             GUI.color = anterior;
@@ -388,7 +396,7 @@ namespace MemoriasTecidas.MundoV2
                 if (achada >= 0)
                     AcharDiferencaViva(achada);
                 else
-                    fotoMensagem = "Nada diferente aqui. Compare a foto com o que você vê atrás dela.";
+                    fotoMensagem = fotoHojeTextura != null ? "Nada diferente aqui. Compare a foto antiga com a de hoje." : "Nada diferente aqui. Compare a foto com o que você vê atrás dela.";
                 e.Use();
             }
 
@@ -397,7 +405,7 @@ namespace MemoriasTecidas.MundoV2
             Fundo(new Rect(0, 88, 1280, 3), ouro);
             TextoTecido(new Rect(40, 10, 1200, 30), ResumoHUDClaroUI(f.nome, 1200, 30, 22, true), 22, textoSuperficieUI, true);
             TextoTecido(new Rect(40, 42, 1200, 20), ResumoHUDClaroUI(f.legenda, 1200, 20, 14), 14, textoSuperficieUI);
-            TextoTecido(new Rect(40, 64, 1200, 18), ResumoHUDClaroUI("Fonte: " + f.fonte, 1200, 18, 12), 12, AlfaTecido(textoSuperficieUI, .8f));
+            TextoTecido(new Rect(40, 64, 1200, 18), ResumoHUDClaroUI("Fonte: " + f.fonte + (fotoHojeTextura != null && !string.IsNullOrEmpty(f.fonteAtual) ? "  ·  Foto de hoje: " + f.fonteAtual : ""), 1200, 18, 12), 12, AlfaTecido(textoSuperficieUI, .8f));
             Fundo(new Rect(0, 590, 1280, 130), barra);
             Fundo(new Rect(0, 590, 1280, 3), ouro);
             string mensagem = string.IsNullOrEmpty(fotoMensagem) ? f.instrucao : fotoMensagem;

@@ -20,7 +20,7 @@
     },
     {
       "id": "museu",
-      "nome": "Museu Carnaubal",
+      "nome": "Memorial da Carnaúba",
       "x": 0.227937,
       "y": 0.317737
     },
@@ -68,9 +68,10 @@
     },
     {
       "id": "memorias",
-      "nome": "Casa das Memórias",
-      "x": 0.517241,
-      "y": 0.151251
+      "nome": "Sala das Memórias",
+      "dentroDe": "museu",
+      "x": 0.227937,
+      "y": 0.317737
     },
     {
       "id": "serra",

@@ -133,11 +133,19 @@ namespace MemoriasTecidas.MundoV2
         // Música do momento fora das lutas. Sem o arquivo da festa ou da noite, fica a de exploração.
         private string MusicaDoLugar()
         {
+            if (ProcissaoAndando && SonsDe("musica_procissao").Length > 0)
+                return "musica_procissao";
             if (FestaNaPraca && SonsDe("musica_festa").Length > 0)
                 return "musica_festa";
             if (Noite && SonsDe("musica_noite").Length > 0)
                 return "musica_noite";
             return "musica_exploracao";
+        }
+
+        // A procissão da missão 8 em volta da Matriz, com Neto na praça acompanhando o cortejo.
+        private bool ProcissaoAndando
+        {
+            get { return etapaEscolta != null && atual != null && atual.dados.id == etapaEscolta.regiao && etapaEscolta.ponto == "pdf_proc_praca"; }
         }
 
         // A decoração da celebração (missão 14) fica dentro da praça: só está ativa com o Neto lá.

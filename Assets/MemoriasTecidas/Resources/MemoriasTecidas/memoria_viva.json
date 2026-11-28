@@ -11,9 +11,11 @@
       "nome": "Foto antiga da Matriz (1965)",
       "requer": "r24_m01_02",
       "imagem": "MemoriasTecidas/MemoriaViva/foto_matriz_1965",
+      "imagemAtual": "MemoriasTecidas/Abertura/MatrizSantAna",
+      "fonteAtual": "@fotosdoceara",
       "fonte": "IBGE. Jaguaruana. Coleção de Monografias, nº 314, 1965 (foto \"Matriz Senhora Santana\").",
       "legenda": "A Matriz de Senhora Sant'Ana fotografada para a monografia do IBGE de 1965. Compare com a igreja de hoje.",
-      "instrucao": "Olhe a foto e a praça ao mesmo tempo. Clique onde algo mudou. Use as setas para ajustar a transparência.",
+      "instrucao": "Compare a foto de 1965 com a foto de hoje. Clique onde algo mudou. Use as setas para passar de uma foto para a outra.",
       "evento": "mv_foto_matriz_1965",
       "minimo": 2,
       "conclusao": [
@@ -35,19 +37,21 @@
       "nome": "Foto antiga da Prefeitura (1965)",
       "requer": "r24_m01_02",
       "imagem": "MemoriasTecidas/MemoriaViva/foto_prefeitura_1965",
+      "imagemAtual": "MemoriasTecidas/MemoriaViva/foto_prefeitura_hoje",
+      "fonteAtual": "Prefeitura Municipal de Jaguaruana (página oficial)",
       "fonte": "IBGE. Jaguaruana. Coleção de Monografias, nº 314, 1965 (foto \"Prefeitura Municipal\").",
-      "legenda": "O prédio da Prefeitura Municipal na monografia do IBGE de 1965. Compare com a praça de hoje.",
-      "instrucao": "Olhe a foto e a praça ao mesmo tempo. Clique onde algo mudou. Use as setas para ajustar a transparência.",
+      "legenda": "O prédio da Prefeitura Municipal na monografia do IBGE de 1965. Compare com a Prefeitura de hoje.",
+      "instrucao": "Compare a foto de 1965 com a foto de hoje. Clique onde algo mudou. Use as setas para passar de uma foto para a outra.",
       "evento": "mv_foto_prefeitura_1965",
       "minimo": 2,
       "conclusao": [
-        "Neto: A praça da Prefeitura ganhou calçamento, rampa e outras árvores.",
+        "Neto: A praça da Prefeitura ganhou calçamento, escada e palmeiras.",
         "Neto: Vou guardar essas diferenças no caderno."
       ],
       "diferencas": [
-        { "titulo": "As árvores", "texto": "Em 1965, árvores podadas em forma de bola ficavam diante do prédio. Hoje a praça tem palmeiras num canteiro redondo.", "x": 0.21, "y": 0.27, "raio": 0.10 },
-        { "titulo": "A entrada", "texto": "Na foto, a porta abre direto para a praça. Hoje uma rampa com corrimão vermelho leva até a entrada.", "x": 0.47, "y": 0.50, "raio": 0.08 },
-        { "titulo": "O chão", "texto": "Em 1965, a frente da Prefeitura era de terra, com um banco simples. Hoje o chão é de pedras avermelhadas, com bancos verdes.", "x": 0.42, "y": 0.88, "raio": 0.10 }
+        { "titulo": "As árvores", "texto": "Em 1965, árvores podadas em forma de bola ficavam diante do prédio. Hoje duas palmeiras altas, em canteiros, ficam dos lados da entrada.", "x": 0.21, "y": 0.27, "raio": 0.10 },
+        { "titulo": "A entrada", "texto": "Na foto, a porta abre direto para a praça. Hoje uma escada larga, com corrimão, leva até a porta de vidro.", "x": 0.47, "y": 0.50, "raio": 0.08 },
+        { "titulo": "O chão", "texto": "Em 1965, a frente da Prefeitura era de terra, com um banco simples. Hoje a praça é calçada com pedras claras e um piso avermelhado.", "x": 0.42, "y": 0.88, "raio": 0.10 }
       ]
     }
   ],

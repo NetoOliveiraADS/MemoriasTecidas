@@ -98,6 +98,14 @@ namespace MemoriasTecidas.MundoV2
             return placaRoteiro;
         }
 
+        // Lembranças que ficam no cenário depois de um acontecimento (rede pronta e desfecho das lendas).
+        private static readonly Dictionary<string, string[]> FalasLembrancaRoteiro = new Dictionary<string, string[]>
+        {
+            { "pdf_rede_propria", new[] { "A sua rede, tecida no tear da oficina, com o losango das redes de Jaguaruana.", "Cada fio veio de um encontro pela cidade." } },
+            { "pdf_ferradura", new[] { "A ferradura gasta que a Mulher-Cavalo deixou cair antes de sumir na neblina do rio." } },
+            { "pdf_galho_florido", new[] { "O galho florido que o Curupira deixou na trilha.", "A serra lembra de quem passa." } }
+        };
+
         // Arte própria do ponto (Resources/MemoriasTecidas/Cenario/Roteiro/<id>.png) ou, sem ela, o brilho de pista no chão.
         private Sprite ArteRoteiro(MTMPontoRoteiro def)
         {
@@ -128,7 +136,9 @@ namespace MemoriasTecidas.MundoV2
         private void CopiarObjetoRoteiro(Transform pai, string modelo, Vector2 offset, MTMPontoRoteiro def = null)
         {
             SpriteRenderer origem = null;
-            if (!string.IsNullOrEmpty(modelo))
+            // A arte própria do ponto (Cenario/Roteiro/<id>.png) vem antes da cópia de um objeto do cenário.
+            bool artePropria = def != null && Resources.Load<Sprite>(PastaArteRoteiro + def.id) != null;
+            if (!string.IsNullOrEmpty(modelo) && !artePropria)
                 foreach (var r in regioes)
                 {
                     if (r == null)
@@ -185,7 +195,7 @@ namespace MemoriasTecidas.MundoV2
                     x = def.x,
                     y = def.y,
                     fonte = FonteRoteiro,
-                    falas = new[]
+                    falas = FalasLembrancaRoteiro.TryGetValue(def.id, out var falasLembranca) ? falasLembranca : new[]
                     {
                         def.nome
                     }
@@ -213,8 +223,27 @@ namespace MemoriasTecidas.MundoV2
 
                     if (def.visual == "procissao")
                     {
-                        CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("vila", "npc_cida"), "Moradora da procissão", new Vector2(-1, -.5f));
-                        CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("rua", "npc_zeca"), "Morador da procissão", new Vector2(1, -.5f));
+                        // Com a arte da procissão, o cortejo (cruz, estandarte, andor de Sant'Ana e fiéis) substitui as cópias.
+                        SpriteRenderer modeloSombra = null;
+                        foreach (var v in r.GetComponentsInChildren<MTMVisualV2>(true))
+                            if (v.sombra != null && !v.jogador)
+                            {
+                                modeloSombra = v.sombra;
+                                break;
+                            }
+
+                        var materialPessoa = modelo != null ? modelo.GetComponent<SpriteRenderer>().sharedMaterial : null;
+                        if (MTMCortejoProcissao.Montar(go.transform, materialPessoa, modeloSombra, Vector2.left) != null)
+                        {
+                            foreach (Transform filho in go.transform)
+                                if (filho.GetComponent<MTMAtorV22>() != null)
+                                    filho.gameObject.SetActive(false);
+                        }
+                        else
+                        {
+                            CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("vila", "npc_cida"), "Moradora da procissão", new Vector2(-1, -.5f));
+                            CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("rua", "npc_zeca"), "Morador da procissão", new Vector2(1, -.5f));
+                        }
                     }
                 }
                 else if (def.visual == "reuniao")
@@ -226,7 +255,7 @@ namespace MemoriasTecidas.MundoV2
                     var localSimao = MTMVinculosRegiao.RegiaoDoPonto(regioes, "npc_simao");
                     if (localSimao != null && localSimao != r)
                         CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro(localSimao.dados.id, "npc_simao"), "Simão de Góis · reunião", new Vector2(3.8f, 2.4f));
-                    CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("fabrica", "pdf_artesao"), "Artesão", new Vector2(-2, 0));
+                    CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("fabrica", "pdf_artesao"), "Mestre Chico", new Vector2(-2, 0));
                     CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("mercado", "npc_feirante"), "Seu Bento", new Vector2(2, 0));
                 }
                 else if (def.visual == "silhueta" || def.visual == "sombra")
@@ -266,8 +295,26 @@ namespace MemoriasTecidas.MundoV2
             var praca = RegiaoTecido("praca");
             festaRoteiro = new GameObject("Celebracao_da_praca");
             festaRoteiro.transform.SetParent(praca.transform, false);
+            // Com a arte da festa, a praça ganha bandeirinhas e lanternas; sem ela, flores e postes copiados do cenário.
+            var bandeirinhas = Resources.Load<Sprite>(PastaArteRoteiro + "festa_bandeirinhas");
+            var lanternas = Resources.Load<Sprite>(PastaArteRoteiro + "festa_luminarias");
             for (int i = 0; i < 6; i++)
-                CopiarObjetoRoteiro(festaRoteiro.transform, i % 2 == 0 ? "arbusto_florido" : "poste_praca", new Vector2(-12 + i * 4, -14));
+            {
+                var arteFesta = i % 2 == 0 ? bandeirinhas : lanternas;
+                if (arteFesta == null)
+                {
+                    CopiarObjetoRoteiro(festaRoteiro.transform, i % 2 == 0 ? "arbusto_florido" : "poste_praca", new Vector2(-12 + i * 4, -14));
+                    continue;
+                }
+
+                var enfeite = new GameObject("Enfeite da festa");
+                enfeite.transform.SetParent(festaRoteiro.transform, false);
+                enfeite.transform.localPosition = new Vector2(-12 + i * 4, -14);
+                var srFesta = enfeite.AddComponent<SpriteRenderer>();
+                srFesta.sprite = arteFesta;
+                srFesta.spriteSortPoint = SpriteSortPoint.Pivot;
+                enfeite.AddComponent<MTMOrdemY>();
+            }
             CriarSonsRioRoteiro();
             AtualizarVisibilidadeRoteiro();
         }
@@ -409,7 +456,9 @@ namespace MemoriasTecidas.MundoV2
             if (etapaEscolta != null && atual.dados.id == etapaEscolta.regiao)
             {
                 var p = PontoTecido(etapaEscolta.regiao, etapaEscolta.ponto);
-                bool junto = p != null && Vector2.Distance(transform.position, p.transform.position) <= 5f;
+                var cortejo = p != null ? p.GetComponent<MTMCortejoProcissao>() : null;
+                float distancia = p == null ? float.MaxValue : cortejo != null ? cortejo.DistanciaAte(transform.position) : Vector2.Distance(transform.position, p.transform.position);
+                bool junto = distancia <= 5f;
                 if (p != null && etapaEscolta.percurso != null)
                 {
                     // Sai andando aos poucos, espera parando com calma quando o jogador se afasta

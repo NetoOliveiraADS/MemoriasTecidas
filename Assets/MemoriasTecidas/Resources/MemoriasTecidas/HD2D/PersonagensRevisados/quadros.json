@@ -1483,60 +1483,6 @@
       }
     },
     {
-      "origem": "zeca_00",
-      "texturaOrigem": "",
-      "ponto": "pdf_ajuda_morador",
-      "quadro": {
-        "id": "MoradorPlaca_pdf_ajuda_morador_zeca_00",
-        "folha": "PersonagensRevisados/Moradores/MoradorPlaca",
-        "x": 4,
-        "y": 4,
-        "largura": 166,
-        "altura": 424,
-        "folhaLargura": 514,
-        "folhaAltura": 432,
-        "pivotX": 0.490964,
-        "pivotY": 0.004717,
-        "alturaReferencia": 419.0
-      }
-    },
-    {
-      "origem": "zeca_01",
-      "texturaOrigem": "",
-      "ponto": "pdf_ajuda_morador",
-      "quadro": {
-        "id": "MoradorPlaca_pdf_ajuda_morador_zeca_01",
-        "folha": "PersonagensRevisados/Moradores/MoradorPlaca",
-        "x": 174,
-        "y": 4,
-        "largura": 166,
-        "altura": 424,
-        "folhaLargura": 514,
-        "folhaAltura": 432,
-        "pivotX": 0.490964,
-        "pivotY": 0.004717,
-        "alturaReferencia": 419.0
-      }
-    },
-    {
-      "origem": "zeca_02",
-      "texturaOrigem": "",
-      "ponto": "pdf_ajuda_morador",
-      "quadro": {
-        "id": "MoradorPlaca_pdf_ajuda_morador_zeca_02",
-        "folha": "PersonagensRevisados/Moradores/MoradorPlaca",
-        "x": 344,
-        "y": 4,
-        "largura": 166,
-        "altura": 424,
-        "folhaLargura": 514,
-        "folhaAltura": 432,
-        "pivotX": 0.490964,
-        "pivotY": 0.004717,
-        "alturaReferencia": 419.0
-      }
-    },
-    {
       "origem": "feirante_00",
       "texturaOrigem": "",
       "ponto": "pdf_artesao",
@@ -1738,11 +1684,6 @@
     },
     {
       "ponto": "pdf_morador_placa",
-      "origem": "",
-      "textura": "PersonagensRevisados/Retratos/MoradorPlaca"
-    },
-    {
-      "ponto": "pdf_ajuda_morador",
       "origem": "",
       "textura": "PersonagensRevisados/Retratos/MoradorPlaca"
     },

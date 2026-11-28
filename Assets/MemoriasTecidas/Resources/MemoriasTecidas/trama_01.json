@@ -306,7 +306,7 @@
             "id": "m04",
             "titulo": "A história da Mulher-Cavalo",
             "descricao": "Volte a Simão no entardecer e observe a Praça Matriz durante a noite.",
-            "recompensa": "Moedas e acesso ao Museu da Carnaúba.",
+            "recompensa": "Moedas e acesso ao Memorial da Carnaúba.",
             "capitulo": "Chegadas e encontros",
             "numero": 4,
             "opcional": false,
@@ -709,7 +709,7 @@
                         "Neto: Vou procurar por lá, há alguns objetos espalhados pelo caminho",
                         "Simão de Góis: Observe com atenção e afaste o que estiver bloqueando a passagem.",
                         "Neto: Encontrei o enfeite perto de um dos bancos.",
-                        "Simão de Góis: Muito bem! Agora podemos completar a decoração da Praça Matriz." 
+                        "Simão de Góis: Muito bem! Agora podemos completar a decoração da Praça Matriz."
                     ],
                     "falasConclusao": [],
                     "conceder": [],
@@ -755,11 +755,11 @@
             ]
         },
         {
-            "id": "m08",
-            "titulo": "A procissão perdida",
-            "descricao": "Recupere três placas, ordene o percurso e acompanhe a comunidade, ajudando nos imprevistos.",
-            "recompensa": "Fita da Padroeira. Uma única missão de procissão.",
-            "capitulo": "Chegadas e encontros",
+            "id": "m09",
+            "titulo": "Conhecendo as redes",
+            "descricao": "Conheça o trabalho da fábrica antes de usar o tear.",
+            "recompensa": "Registro de tecelagem e acesso ao tutorial.",
+            "capitulo": "Saberes do tear",
             "numero": 8,
             "opcional": false,
             "requerMissoes": [
@@ -767,391 +767,7 @@
             ],
             "etapas": [
                 {
-                    "texto": "Conversar com a moradora sobre a procissão",
-                    "regiao": "vila",
-                    "ponto": "pdf_moradora",
-                    "horario": "dia",
-                    "acao": "conversa",
-                    "atividade": "",
-                    "registro": "Conversar com a moradora sobre a procissão.",
-                    "eventos": [
-                        "r24_m08_01"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Moradora: Estamos organizando uma porcissão, mas algumas placas que indicam o percurso desapareceram",
-                        "Neto: Quantas placas precisamos encontrar?",
-                        "Moradora: São três. Sem elas a comunidade pode acabar seguindo pelo caminho errado",
-                        "Neto: Vou procurar as placas e descobrir a ordem correta.",
-                        "Moradora: Depois, ajude a organizar o percurso e fique atento aos imprevistos.",
-                        "Neto: Encontrei as três placas e organizei a sequência!",
-                        "Moradora: Excelente! Agora a comunidade poderá continuar a procissão com segurança"
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Recuperar a placa do Sol",
-                    "regiao": "praca",
-                    "ponto": "pdf_placa_praca",
-                    "horario": "dia",
-                    "acao": "coleta",
-                    "atividade": "",
-                    "registro": "Recuperar a placa do Sol.",
-                    "eventos": [
-                        "r24_m08_02"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Você recupera a placa do Sol.",
-                        "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [
-                        {
-                            "id": "placa_sol",
-                            "quantidade": 1,
-                            "minimo": false
-                        }
-                    ],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Recuperar a placa do Folha",
-                    "regiao": "mercado",
-                    "ponto": "pdf_placa_mercado",
-                    "horario": "dia",
-                    "acao": "coleta",
-                    "atividade": "",
-                    "registro": "Recuperar a placa do Folha.",
-                    "eventos": [
-                        "r24_m08_03"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Você recupera a placa do Folha.",
-                        "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [
-                        {
-                            "id": "placa_folha",
-                            "quantidade": 1,
-                            "minimo": false
-                        }
-                    ],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Recuperar a placa do Sino",
-                    "regiao": "rua",
-                    "ponto": "pdf_morador_placa",
-                    "horario": "dia",
-                    "acao": "conversa",
-                    "atividade": "",
-                    "registro": "Recuperar a placa do Sino.",
-                    "eventos": [
-                        "r24_m08_04"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Você recupera a placa do Sino.",
-                        "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [
-                        {
-                            "id": "placa_sino",
-                            "quantidade": 1,
-                            "minimo": false
-                        }
-                    ],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Ordenar as três placas com Padre Ducéu",
-                    "regiao": "praca",
-                    "ponto": "npc_padre_duceu",
-                    "horario": "dia",
-                    "acao": "atividade",
-                    "atividade": "procissao_ordem",
-                    "registro": "Ordenar as três placas com Padre Ducéu.",
-                    "eventos": [
-                        "r24_m08_05"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Padre Ducéu: Seja bem-vindo à Matriz de Sant'Ana. Eu sou Raimundo Sales Façanha, mas aqui todo mundo me chama de Padre Ducéu.",
-                        "Padre Ducéu: Fui vigário desta paróquia a partir de 1969. Na cheia de 1985, quando o Jaguaribe tomou a cidade, abrimos as portas desta igreja para abrigar as famílias.",
-                        "Padre Ducéu: Hoje a ajuda é outra: confira a orientação das placas e organize o percurso da procissão."
-                    ],
-                    "falasConclusao": [
-                        "Padre Ducéu: Agora o percurso está organizado. Obrigado por ajudar a comunidade."
-                    ],
-                    "conceder": [],
-                    "consumir": [
-                        {
-                            "id": "placa_sol",
-                            "quantidade": 1,
-                            "minimo": false
-                        },
-                        {
-                            "id": "placa_folha",
-                            "quantidade": 1,
-                            "minimo": false
-                        },
-                        {
-                            "id": "placa_sino",
-                            "quantidade": 1,
-                            "minimo": false
-                        }
-                    ],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Acompanhar a procissão pela praça",
-                    "regiao": "praca",
-                    "ponto": "pdf_proc_praca",
-                    "horario": "dia",
-                    "acao": "escolta",
-                    "atividade": "",
-                    "registro": "Acompanhar a procissão pela praça.",
-                    "eventos": [
-                        "r24_m08_06"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Acompanhar a procissão pela praça."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": [
-                        {
-                            "x": 0.0,
-                            "y": -10.0
-                        },
-                        {
-                            "x": 6.0,
-                            "y": -10.0
-                        },
-                        {
-                            "x": 12.0,
-                            "y": -10.0
-                        }
-                    ]
-                },
-                {
-                    "texto": "Liberar o banco que ocupa o percurso",
-                    "regiao": "praca",
-                    "ponto": "pdf_ajuda_banco",
-                    "horario": "dia",
-                    "acao": "conversa",
-                    "atividade": "",
-                    "registro": "Liberar o banco que ocupa o percurso.",
-                    "eventos": [
-                        "r24_m08_07"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Neto: Vou colocar o banco junto à lateral para liberar a passagem.",
-                        "O percurso está livre. A comunidade pode seguir até o mercado."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Acompanhar a comunidade pelo mercado",
-                    "regiao": "mercado",
-                    "ponto": "pdf_proc_mercado",
-                    "horario": "dia",
-                    "acao": "escolta",
-                    "atividade": "",
-                    "registro": "Acompanhar a comunidade pelo mercado.",
-                    "eventos": [
-                        "r24_m08_08"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Acompanhar a comunidade pelo mercado."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": [
-                        {
-                            "x": -16.0,
-                            "y": -7.0
-                        },
-                        {
-                            "x": -11.0,
-                            "y": -7.0
-                        },
-                        {
-                            "x": -6.0,
-                            "y": -7.0
-                        }
-                    ]
-                },
-                {
-                    "texto": "Ajudar o morador a firmar a placa",
-                    "regiao": "mercado",
-                    "ponto": "pdf_ajuda_morador",
-                    "horario": "dia",
-                    "acao": "conversa",
-                    "atividade": "",
-                    "registro": "Ajudar o morador a firmar a placa.",
-                    "eventos": [
-                        "r24_m08_09"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Morador: A placa está solta. Pode me ajudar a firmá-la?",
-                        "Neto: Pronto. Agora ela indica o caminho com segurança."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Acompanhar o retorno pela rua da igreja",
-                    "regiao": "rua",
-                    "ponto": "pdf_proc_rua",
-                    "horario": "dia",
-                    "acao": "escolta",
-                    "atividade": "",
-                    "registro": "Acompanhar o retorno pela rua da igreja.",
-                    "eventos": [
-                        "r24_m08_10"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Acompanhar o retorno pela rua da igreja."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": [
-                        {
-                            "x": -20.0,
-                            "y": -6.0
-                        },
-                        {
-                            "x": -14.0,
-                            "y": -6.0
-                        },
-                        {
-                            "x": -8.0,
-                            "y": -6.0
-                        }
-                    ]
-                },
-                {
-                    "texto": "Encerrar a procissão com Padre Ducéu",
-                    "regiao": "praca",
-                    "ponto": "npc_padre_duceu",
-                    "horario": "dia",
-                    "acao": "conversa",
-                    "atividade": "",
-                    "registro": "Encerrar a procissão com Padre Ducéu.",
-                    "eventos": [
-                        "r24_m08_11"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Padre Ducéu: O percurso foi concluído. Obrigado por ajudar a comunidade.",
-                        "Padre Ducéu: Sant'Ana é a padroeira de Jaguaruana. Na festa dela, em julho, o novenário vai de 22 a 30, e o dia 26 é o dia da santa, com missas e procissões."
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [
-                        {
-                            "id": "fita_padroeira",
-                            "quantidade": 1,
-                            "minimo": false
-                        }
-                    ],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                }
-            ]
-        },
-        {
-            "id": "m09",
-            "titulo": "Conhecendo as redes",
-            "descricao": "Conheça o trabalho da fábrica antes de usar o tear.",
-            "recompensa": "Registro de tecelagem e acesso ao tutorial.",
-            "capitulo": "Saberes do tear",
-            "numero": 9,
-            "opcional": false,
-            "requerMissoes": [
-                "m08"
-            ],
-            "etapas": [
-                {
-                    "texto": "Conversar com o artesão na fábrica",
+                    "texto": "Conversar com Mestre Chico na fábrica",
                     "regiao": "fabrica",
                     "ponto": "pdf_artesao",
                     "horario": "dia",
@@ -1163,14 +779,13 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Antes de aprender a utilizar o tear, você precisa conhecer como funciona a produção das redes",
+                        "Mestre Chico: Antes de aprender a utilizar o tear, você precisa conhecer como funciona a produção das redes",
                         "Neto: Quero aprender! Quais materiais são utilizados?",
-                        "Artesão: Fios, ferramentas e diferentes peças fazem parte desse trabalho",
+                        "Mestre Chico: Fios, ferramentas e diferentes peças fazem parte desse trabalho",
                         "Neto: Alguns materiais estão espalhados pelo pátio",
-                        "Artesão: Organize cada peça e observe como elas são utilizadas durante a produção.",
+                        "Mestre Chico: Organize cada peça e observe como elas são utilizadas durante a produção.",
                         "Neto: Terminei de organizar tudo. Agora entendi melhor o processo.",
-                        "Artesão: Muito bem! Na próxima etapa, você poderá conhecer o funcionamento do tear."
-
+                        "Mestre Chico: Muito bem! Na próxima etapa, você poderá conhecer o funcionamento do tear."
                     ],
                     "falasConclusao": [],
                     "conceder": [],
@@ -1190,7 +805,7 @@
             "descricao": "Aprenda a organizar os fios com Rosa na oficina.",
             "recompensa": "Aprendizado de tecelagem.",
             "capitulo": "Saberes do tear",
-            "numero": 10,
+            "numero": 9,
             "opcional": false,
             "requerMissoes": [
                 "m09"
@@ -1237,32 +852,32 @@
             "descricao": "Pratique um padrão mais longo. Errar permite tentar novamente.",
             "recompensa": "Novo padrão guardado no caderno.",
             "capitulo": "Saberes do tear",
-            "numero": 11,
+            "numero": 10,
             "opcional": true,
             "requerMissoes": [
                 "m10"
             ],
             "etapas": [
                 {
-                    "texto": "Resolver o padrão avançado do artesão",
+                    "texto": "Resolver o padrão avançado de Mestre Chico",
                     "regiao": "fabrica",
                     "ponto": "pdf_artesao",
                     "horario": "dia",
                     "acao": "atividade",
                     "atividade": "tear_avancado",
-                    "registro": "Resolver o padrão avançado do artesão.",
+                    "registro": "Resolver o padrão avançado de Mestre Chico.",
                     "eventos": [
                         "r24_m11_01"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Você já aprendeu o ponto básico. Agora vamos tentar um padrão mais longo",
+                        "Mestre Chico: Você já aprendeu o ponto básico. Agora vamos tentar um padrão mais longo",
                         "Neto: Parece mais difícil, será que vou conseguir?",
-                        "Artesão: Observe a sequência e escolha os fios na ordem correta.",
+                        "Mestre Chico: Observe a sequência e escolha os fios na ordem correta.",
                         "Neto: Acho que errei um dos pontos",
-                        "Artesão: Não tem problema, você pode tentar novamente até completar o padrão",
+                        "Mestre Chico: Não tem problema, você pode tentar novamente até completar o padrão",
                         "Neto: Agora consegui! O desenho ficou completo",
-                        "Artesão: Excelente! Você está aprendendo a trabalhar com mais precisão"
+                        "Mestre Chico: Excelente! Você está aprendendo a trabalhar com mais precisão"
                     ],
                     "falasConclusao": [],
                     "conceder": [
@@ -1285,10 +900,10 @@
         {
             "id": "m12",
             "titulo": "A encomenda esquecida",
-            "descricao": "Recupere a caixa e entregue a encomenda ao artesão. O comerciante completa somente os materiais que faltam.",
+            "descricao": "Recupere a caixa e entregue a encomenda a Mestre Chico. O comerciante completa somente os materiais que faltam.",
             "recompensa": "Materiais faltantes para a rede, sem duplicar o que já foi obtido.",
             "capitulo": "Saberes do tear",
-            "numero": 12,
+            "numero": 11,
             "opcional": false,
             "requerMissoes": [
                 "m10"
@@ -1307,10 +922,10 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Seu Bento: Uma encomenda destinada ao artesão ficou esquecida entre as caixas do mercado.",
+                        "Seu Bento: Uma encomenda destinada a Mestre Chico ficou esquecida entre as caixas do mercado.",
                         "Neto: Como posso identificar a caixa correta?",
                         "Seu Bento: Procure aquela que possui a etiqueta da oficina de redes.",
-                        "Neto: Encontrei a caixa! Vou levá-la até o artesão",
+                        "Neto: Encontrei a caixa! Vou levá-la até Mestre Chico",
                         "Seu Bento: Era exatamente o que eu estava esperando. Obrigado por trazer a encomenda",
                         "Neto: Está faltando algum material para continuar o trabalho?",
                         "Seu Bento: Vou completar os materiais que faltam. Assim, a produção poderá continuar"
@@ -1395,10 +1010,10 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: A encomenda chegou! Com os materiais que você trouxe, consigo continuar o trabalho.",
+                        "Mestre Chico: A encomenda chegou! Com os materiais que você trouxe, consigo continuar o trabalho.",
                         "Neto: Encontrei também uma marca estranha em um dos materiais.",
-                        "Artesão: Guarde essa informação. Já ouvi alguém mencionar uma marca parecida perto do rio.",
-                        "Artesão: Os materiais conferidos ficam reservados com você para montar a própria rede no tear."
+                        "Mestre Chico: Guarde essa informação. Já ouvi alguém mencionar uma marca parecida perto do rio.",
+                        "Mestre Chico: Os materiais conferidos ficam reservados com você para montar a própria rede no tear."
                     ],
                     "falasConclusao": [],
                     "conceder": [],
@@ -1424,7 +1039,7 @@
             "descricao": "Use o tear somente depois de aprender e reunir todos os materiais. Complete as cinco fases da montagem.",
             "recompensa": "Rede própria; os materiais são consumidos apenas na conclusão.",
             "capitulo": "Saberes do tear",
-            "numero": 13,
+            "numero": 12,
             "opcional": false,
             "requerMissoes": [
                 "m12"
@@ -1443,13 +1058,13 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Você já conhece os materiais e aprendeu os pontos básicos. Agora chegou a hora de construir sua própria rede",
+                        "Mestre Chico: Você já conhece os materiais e aprendeu os pontos básicos. Agora chegou a hora de construir sua própria rede",
                         "Neto: Tenho todos os materiais necessários. Podemos começar?",
-                        "Artesão: Sim! Utilize o tear e siga as cinco fases da montagem.",
+                        "Mestre Chico: Sim! Utilize o tear e siga as cinco fases da montagem.",
                         "Neto: A primeira etapa está pronta, qual é a próxima?",
-                        "Artesão: Continue seguindo o padrão e confira cada ponto antes de avançar",
+                        "Mestre Chico: Continue seguindo o padrão e confira cada ponto antes de avançar",
                         "Neto: Terminei todas as fases! Minha rede está pronta",
-                        "Artesão: Parabéns! Você conseguiu produzir sua própria rede"
+                        "Mestre Chico: Parabéns! Você conseguiu produzir sua própria rede"
                     ],
                     "falasConclusao": [],
                     "conceder": [],
@@ -1549,11 +1164,11 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Confira a trama, os punhos e o acabamento para finalizar sua rede."
+                        "Mestre Chico: Confira a trama, os punhos e o acabamento para finalizar sua rede."
                     ],
                     "falasConclusao": [
                         "Neto: Agora entendo que cada parte exige cuidado.",
-                        "Artesão: E que o trabalho guarda conhecimento e tradição."
+                        "Mestre Chico: E que o trabalho guarda conhecimento e tradição."
                     ],
                     "conceder": [],
                     "consumir": [],
@@ -1561,6 +1176,300 @@
                     "completarMateriais": false,
                     "exigeReceita": true,
                     "fabricarRede": true,
+                    "pista": "",
+                    "percurso": []
+                }
+            ]
+        },
+        {
+            "id": "m08",
+            "titulo": "A procissão perdida",
+            "descricao": "Recupere três placas, ordene o percurso e acompanhe a procissão em volta da Igreja Matriz.",
+            "recompensa": "Fita da Padroeira. Uma única missão de procissão.",
+            "capitulo": "Uma cidade que celebra",
+            "numero": 13,
+            "opcional": false,
+            "requerMissoes": [
+                "m13"
+            ],
+            "etapas": [
+                {
+                    "texto": "Conversar com Dona Socorro sobre a procissão",
+                    "regiao": "vila",
+                    "ponto": "pdf_moradora",
+                    "horario": "dia",
+                    "acao": "conversa",
+                    "atividade": "",
+                    "registro": "Conversar com Dona Socorro sobre a procissão.",
+                    "eventos": [
+                        "r24_m08_01"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Dona Socorro: Estamos organizando a procissão de Sant'Ana em volta da Matriz, mas algumas placas que indicam o percurso desapareceram.",
+                        "Neto: Quantas placas precisamos encontrar?",
+                        "Dona Socorro: São três. Sem elas a comunidade pode acabar seguindo pelo caminho errado.",
+                        "Neto: Vou procurar as placas e descobrir a ordem correta.",
+                        "Dona Socorro: Depois, ajude a organizar o percurso e fique atento aos imprevistos.",
+                        "Neto: Encontrei as três placas e organizei a sequência!",
+                        "Dona Socorro: Excelente! Agora a comunidade poderá seguir a procissão com segurança."
+                    ],
+                    "falasConclusao": [],
+                    "conceder": [],
+                    "consumir": [],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
+                    "pista": "",
+                    "percurso": []
+                },
+                {
+                    "texto": "Recuperar a placa do Sol",
+                    "regiao": "praca",
+                    "ponto": "pdf_placa_praca",
+                    "horario": "dia",
+                    "acao": "coleta",
+                    "atividade": "",
+                    "registro": "Recuperar a placa do Sol.",
+                    "eventos": [
+                        "r24_m08_02"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Você recupera a placa do Sol.",
+                        "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
+                    ],
+                    "falasConclusao": [],
+                    "conceder": [
+                        {
+                            "id": "placa_sol",
+                            "quantidade": 1,
+                            "minimo": false
+                        }
+                    ],
+                    "consumir": [],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
+                    "pista": "",
+                    "percurso": []
+                },
+                {
+                    "texto": "Recuperar a placa da Folha",
+                    "regiao": "mercado",
+                    "ponto": "pdf_placa_mercado",
+                    "horario": "dia",
+                    "acao": "coleta",
+                    "atividade": "",
+                    "registro": "Recuperar a placa da Folha.",
+                    "eventos": [
+                        "r24_m08_03"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Você recupera a placa da Folha.",
+                        "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
+                    ],
+                    "falasConclusao": [],
+                    "conceder": [
+                        {
+                            "id": "placa_folha",
+                            "quantidade": 1,
+                            "minimo": false
+                        }
+                    ],
+                    "consumir": [],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
+                    "pista": "",
+                    "percurso": []
+                },
+                {
+                    "texto": "Recuperar a placa do Sino",
+                    "regiao": "rua",
+                    "ponto": "pdf_morador_placa",
+                    "horario": "dia",
+                    "acao": "conversa",
+                    "atividade": "",
+                    "registro": "Recuperar a placa do Sino.",
+                    "eventos": [
+                        "r24_m08_04"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Você recupera a placa do Sino.",
+                        "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
+                    ],
+                    "falasConclusao": [],
+                    "conceder": [
+                        {
+                            "id": "placa_sino",
+                            "quantidade": 1,
+                            "minimo": false
+                        }
+                    ],
+                    "consumir": [],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
+                    "pista": "",
+                    "percurso": []
+                },
+                {
+                    "texto": "Ordenar as três placas com Padre Ducéu",
+                    "regiao": "praca",
+                    "ponto": "npc_padre_duceu",
+                    "horario": "dia",
+                    "acao": "atividade",
+                    "atividade": "procissao_ordem",
+                    "registro": "Ordenar as três placas com Padre Ducéu.",
+                    "eventos": [
+                        "r24_m08_05"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Padre Ducéu: Seja bem-vindo à Matriz de Sant'Ana. Eu sou Raimundo Sales Façanha, mas aqui todo mundo me chama de Padre Ducéu.",
+                        "Padre Ducéu: Fui vigário desta paróquia a partir de 1969. Na cheia de 1985, quando o Jaguaribe tomou a cidade, abrimos as portas desta igreja para abrigar as famílias.",
+                        "Padre Ducéu: Hoje a ajuda é outra: confira a orientação das placas e organize o percurso da procissão em volta da igreja."
+                    ],
+                    "falasConclusao": [
+                        "Padre Ducéu: Agora o percurso está organizado. Antes de sair, veja se o caminho em volta da igreja está livre."
+                    ],
+                    "conceder": [],
+                    "consumir": [
+                        {
+                            "id": "placa_sol",
+                            "quantidade": 1,
+                            "minimo": false
+                        },
+                        {
+                            "id": "placa_folha",
+                            "quantidade": 1,
+                            "minimo": false
+                        },
+                        {
+                            "id": "placa_sino",
+                            "quantidade": 1,
+                            "minimo": false
+                        }
+                    ],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
+                    "pista": "",
+                    "percurso": []
+                },
+                {
+                    "texto": "Liberar o banco que ocupa o percurso",
+                    "regiao": "praca",
+                    "ponto": "pdf_ajuda_banco",
+                    "horario": "dia",
+                    "acao": "conversa",
+                    "atividade": "",
+                    "registro": "Liberar o banco que ocupa o percurso.",
+                    "eventos": [
+                        "r24_m08_07"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Neto: Vou colocar o banco junto à lateral para liberar a passagem.",
+                        "O caminho em volta da Matriz está livre. A procissão pode sair."
+                    ],
+                    "falasConclusao": [],
+                    "conceder": [],
+                    "consumir": [],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
+                    "pista": "",
+                    "percurso": []
+                },
+                {
+                    "texto": "Acompanhar a procissão em volta da Matriz",
+                    "regiao": "praca",
+                    "ponto": "pdf_proc_praca",
+                    "horario": "dia",
+                    "acao": "escolta",
+                    "atividade": "",
+                    "registro": "Acompanhar a procissão em volta da Matriz.",
+                    "eventos": [
+                        "r24_m08_06"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Acompanhar a procissão em volta da Matriz."
+                    ],
+                    "falasConclusao": [],
+                    "conceder": [],
+                    "consumir": [],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
+                    "pista": "",
+                    "percurso": [
+                        {
+                            "x": 0.0,
+                            "y": 5.0
+                        },
+                        {
+                            "x": -12.0,
+                            "y": 5.0
+                        },
+                        {
+                            "x": -12.0,
+                            "y": 24.0
+                        },
+                        {
+                            "x": 12.0,
+                            "y": 24.0
+                        },
+                        {
+                            "x": 12.0,
+                            "y": 5.0
+                        },
+                        {
+                            "x": 0.0,
+                            "y": 5.0
+                        }
+                    ]
+                },
+                {
+                    "texto": "Encerrar a procissão com Padre Ducéu",
+                    "regiao": "praca",
+                    "ponto": "npc_padre_duceu",
+                    "horario": "dia",
+                    "acao": "conversa",
+                    "atividade": "",
+                    "registro": "Encerrar a procissão com Padre Ducéu.",
+                    "eventos": [
+                        "r24_m08_11"
+                    ],
+                    "alternativas": [],
+                    "falas": [
+                        "Padre Ducéu: A procissão voltou à porta da Matriz. Obrigado por caminhar com a comunidade.",
+                        "Padre Ducéu: Sant'Ana é a padroeira de Jaguaruana. Na festa dela, em julho, o novenário vai de 22 a 30, e o dia 26 é o dia da santa, com missas e procissões."
+                    ],
+                    "falasConclusao": [],
+                    "conceder": [
+                        {
+                            "id": "fita_padroeira",
+                            "quantidade": 1,
+                            "minimo": false
+                        }
+                    ],
+                    "consumir": [],
+                    "exigir": [],
+                    "completarMateriais": false,
+                    "exigeReceita": false,
+                    "fabricarRede": false,
                     "pista": "",
                     "percurso": []
                 }
@@ -1575,29 +1484,29 @@
             "numero": 14,
             "opcional": false,
             "requerMissoes": [
-                "m13"
+                "m08"
             ],
             "etapas": [
                 {
-                    "texto": "Conversar com a moradora sobre a festa",
+                    "texto": "Conversar com Dona Socorro sobre a festa",
                     "regiao": "vila",
                     "ponto": "pdf_moradora",
                     "horario": "dia",
                     "acao": "conversa",
                     "atividade": "",
-                    "registro": "Conversar com a moradora sobre a festa.",
+                    "registro": "Conversar com Dona Socorro sobre a festa.",
                     "eventos": [
                         "r24_m14_01"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Moradora: Estamos preparando uma celebração na Praça Matriz, mas ainda falta alguns itens para que tudo fique pronto",
+                        "Dona Socorro: Estamos preparando uma celebração na Praça Matriz, mas ainda falta alguns itens para que tudo fique pronto",
                         "Neto: Vou ajudar! O que precisamos reunir?.",
-                        "Moradora: Precisamos de enfeites e materiais de decoração que ficaram espalhados.",
+                        "Dona Socorro: Precisamos de enfeites e materiais de decoração que ficaram espalhados.",
                         "Neto: Encontrei alguns itens, onde devo colocá-los?",
-                        "Moradora: Organize tudo nos espaços indicados e deixe a praça preparada para receber a comunidade.",
+                        "Dona Socorro: Organize tudo nos espaços indicados e deixe a praça preparada para receber a comunidade.",
                         "Neto: Está tudo pronto! A praça ficou muito bonita",
-                        "Moradora: Obrigado pela ajuda! Agora a festa pode continuar."
+                        "Dona Socorro: Obrigado pela ajuda! Agora a festa pode continuar."
                     ],
                     "falasConclusao": [],
                     "conceder": [],
@@ -1783,20 +1692,20 @@
                     "percurso": []
                 },
                 {
-                    "texto": "Contar à moradora que a celebração está pronta",
+                    "texto": "Contar a Dona Socorro que a celebração está pronta",
                     "regiao": "vila",
                     "ponto": "pdf_moradora",
                     "horario": "dia",
                     "acao": "conversa",
                     "atividade": "",
-                    "registro": "Contar à moradora que a celebração está pronta.",
+                    "registro": "Contar a Dona Socorro que a celebração está pronta.",
                     "eventos": [
                         "r24_m14_07"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Moradora: Graças à sua ajuda, podemos começar a celebração!",
-                        "Moradora: Os moradores já podem se reunir na praça."
+                        "Dona Socorro: Graças à sua ajuda, podemos começar a celebração!",
+                        "Dona Socorro: Os moradores já podem se reunir na praça."
                     ],
                     "falasConclusao": [],
                     "conceder": [
@@ -2022,19 +1931,19 @@
             ],
             "etapas": [
                 {
-                    "texto": "Ouvir o artesão sobre o tear parado",
+                    "texto": "Ouvir Mestre Chico sobre o tear parado",
                     "regiao": "fabrica",
                     "ponto": "pdf_artesao",
                     "horario": "dia",
                     "acao": "conversa",
                     "atividade": "",
-                    "registro": "Ouvir o artesão sobre o tear parado.",
+                    "registro": "Ouvir Mestre Chico sobre o tear parado.",
                     "eventos": [
                         "r24_m17_01"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Uma peça de madeira desapareceu e não consigo continuar o trabalho.",
+                        "Mestre Chico: Uma peça de madeira desapareceu e não consigo continuar o trabalho.",
                         "Neto: O comerciante esteve aqui?"
                     ],
                     "falasConclusao": [],
@@ -2142,9 +2051,9 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Você encontrou a peça! Há um símbolo gravado nela.",
+                        "Mestre Chico: Você encontrou a peça! Há um símbolo gravado nela.",
                         "Neto: Já vi uma marca parecida no bilhete.",
-                        "Artesão: Um morador mencionou algo parecido perto do rio."
+                        "Mestre Chico: Um morador mencionou algo parecido perto do rio."
                     ],
                     "falasConclusao": [],
                     "conceder": [],
@@ -2177,20 +2086,20 @@
             ],
             "etapas": [
                 {
-                    "texto": "Conversar com o morador da margem",
+                    "texto": "Conversar com Seu Dedé",
                     "regiao": "rio",
                     "ponto": "pdf_morador_rio",
                     "horario": "dia",
                     "acao": "conversa",
                     "atividade": "",
-                    "registro": "Conversar com o morador da margem.",
+                    "registro": "Conversar com Seu Dedé.",
                     "eventos": [
                         "r24_m18_01"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Neto: O artesão disse que você encontrou uma marca por aqui.",
-                        "Morador da margem: Tenho escutado sons estranhos à noite. Encontrei este papel perto da margem.",
+                        "Neto: Mestre Chico disse que você encontrou uma marca por aqui.",
+                        "Seu Dedé: Tenho escutado sons estranhos à noite. Encontrei este papel perto da margem.",
                         "Neto: Vou examinar o lugar durante o dia e voltar quando escurecer."
                     ],
                     "falasConclusao": [],
@@ -2316,7 +2225,6 @@
                     "pista": "rio",
                     "percurso": []
                 }
-            
             ]
         },
         {
@@ -2597,19 +2505,19 @@
             ],
             "etapas": [
                 {
-                    "texto": "Conversar com o artesão sobre o baú",
+                    "texto": "Conversar com Mestre Chico sobre o baú",
                     "regiao": "fabrica",
                     "ponto": "pdf_artesao",
                     "horario": "dia",
                     "acao": "conversa",
                     "atividade": "",
-                    "registro": "Conversar com o artesão sobre o baú.",
+                    "registro": "Conversar com Mestre Chico sobre o baú.",
                     "eventos": [
                         "r24_m22_01"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Encontrei um baú trancado enquanto organizava a oficina.",
+                        "Mestre Chico: Encontrei um baú trancado enquanto organizava a oficina.",
                         "Neto: Talvez esta chave funcione."
                     ],
                     "falasConclusao": [],
@@ -2635,7 +2543,7 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Artesão: Dentro há um documento e um tecido com o símbolo."
+                        "Mestre Chico: Dentro há um documento e um tecido com o símbolo."
                     ],
                     "falasConclusao": [],
                     "conceder": [
@@ -2818,7 +2726,7 @@
         {
             "id": "m24",
             "titulo": "Quando todas as histórias se encontram",
-            "descricao": "Reúna Dona Feliciana, Simão, o artesão e o comerciante. Organize as evidências e marque o próximo destino.",
+            "descricao": "Reúna Dona Feliciana, Simão, Mestre Chico e Seu Bento. Organize as evidências e marque o próximo destino.",
             "recompensa": "Novo capítulo desbloqueado; o mistério continua em aberto.",
             "capitulo": "Os fios do mistério",
             "numero": 24,
@@ -2842,7 +2750,7 @@
                     "falas": [
                         "Dona Feliciana: Você tem andado bastante pela cidade. O que descobriu?",
                         "Neto: Encontrei bilhete, fotografia, documento, mapa e marcas iguais em lugares diferentes.",
-                        "Artesão: Reconheço o desenho que apareceu na peça da fábrica.",
+                        "Mestre Chico: Reconheço o desenho que apareceu na peça da fábrica.",
                         "Seu Bento: E eu vi uma marca parecida no bilhete.",
                         "Simão de Góis: Essas pistas parecem relacionadas, mas ainda precisamos descobrir quem as deixou e por quê.",
                         "Neto: Então vamos continuar. Agora sabemos que existe um caminho a seguir."
@@ -3334,7 +3242,7 @@
         {
             "id": "npc_guia",
             "nome": "Lia",
-            "papel": "Guia do Museu da Carnaúba",
+            "papel": "Guia do Memorial da Carnaúba",
             "natureza": "Ficção",
             "descricao": "Convida a observar o acervo e registrar a origem dos relatos.",
             "regiao": "museu",
@@ -3432,10 +3340,10 @@
         },
         {
             "id": "pdf_artesao",
-            "nome": "Artesão",
-            "papel": "Aprendizagem, encomenda e investigação",
+            "nome": "Mestre Chico",
+            "papel": "Artesão da fábrica de redes",
             "natureza": "Personagem ficcional",
-            "descricao": "Aprendizagem, encomenda e investigação. Diálogo autoral baseado no roteiro fornecido.",
+            "descricao": "Artesão da fábrica de redes: acompanha o aprendizado, a encomenda e a investigação. Diálogo autoral baseado no roteiro fornecido.",
             "regiao": "fabrica",
             "evento": "r24_m09_01"
         },
@@ -3450,28 +3358,28 @@
         },
         {
             "id": "pdf_moradora",
-            "nome": "Moradora",
-            "papel": "Organização comunitária",
+            "nome": "Dona Socorro",
+            "papel": "Moradora da vila, organiza a comunidade",
             "natureza": "Personagem ficcional",
-            "descricao": "Organização comunitária. Diálogo autoral baseado no roteiro fornecido.",
+            "descricao": "Moradora da Vila das Tecelãs que organiza a procissão e a festa. Diálogo autoral baseado no roteiro fornecido.",
             "regiao": "vila",
             "evento": "r24_m08_01"
         },
         {
             "id": "pdf_morador_rio",
-            "nome": "Morador da margem",
-            "papel": "Referências do rio",
+            "nome": "Seu Dedé",
+            "papel": "Morador da margem do rio",
             "natureza": "Personagem ficcional",
-            "descricao": "Referências do rio. Diálogo autoral baseado no roteiro fornecido.",
+            "descricao": "Morador da margem do Jaguaribe, que conhece os sons e os caminhos do rio. Diálogo autoral baseado no roteiro fornecido.",
             "regiao": "rio",
             "evento": "r24_m18_01"
         },
         {
             "id": "pdf_morador_placa",
-            "nome": "Morador com a placa",
-            "papel": "Caminha pela Rua do Comércio",
+            "nome": "Juninho",
+            "papel": "Morador da Rua do Comércio",
             "natureza": "Personagem ficcional",
-            "descricao": "Caminha pela Rua do Comércio. Diálogo autoral baseado no roteiro fornecido.",
+            "descricao": "Morador da Rua do Comércio que carrega uma das placas da procissão. Diálogo autoral baseado no roteiro fornecido.",
             "regiao": "rua",
             "evento": "r24_m08_04"
         }
@@ -3511,10 +3419,10 @@
         },
         {
             "id": "museu",
-            "nomeCurto": "Museu da Carnaúba",
-            "nome": "Museu da Carnaúba",
+            "nomeCurto": "Memorial da Carnaúba",
+            "nome": "Memorial da Carnaúba",
             "grupo": "Memória e investigação",
-            "descricao": "Objetos, fotografias e conversas com Lia ajudam a conhecer a carnaúba e comparar vestígios.",
+            "descricao": "Objetos, fotografias e conversas com Lia ajudam a conhecer a carnaúba e comparar vestígios. Ao fundo do salão fica a Sala das Memórias.",
             "ambiente": "Acervo · papel · madeira · luz recolhida"
         },
         {
@@ -3575,10 +3483,10 @@
         },
         {
             "id": "memorias",
-            "nomeCurto": "Casa das Memórias",
-            "nome": "Casa das Memórias",
+            "nomeCurto": "Sala das Memórias",
+            "nome": "Memorial da Carnaúba · Sala das Memórias",
             "grupo": "Memória e investigação",
-            "descricao": "Casa de encontros e relatos: uma coleção de pessoas e lembranças da cidade.",
+            "descricao": "Sala de encontros e relatos ao fundo do Memorial da Carnaúba: uma coleção de pessoas e lembranças da cidade.",
             "ambiente": "Retratos · escuta · papel · afeto"
         },
         {
@@ -3594,7 +3502,7 @@
             "nomeCurto": "Fábrica · pátio",
             "nome": "Fábrica de redes · pátio",
             "grupo": "Saberes e ofícios",
-            "descricao": "Pátio de encontro com o artesão, das encomendas e dos desafios de tecelagem.",
+            "descricao": "Pátio de encontro com Mestre Chico, das encomendas e dos desafios de tecelagem.",
             "ambiente": "Ofício · madeira · secagem · tramas"
         },
         {
@@ -3612,7 +3520,7 @@
             "nome": "Miguel · morador",
             "fonte": "Personagem e falas ficcionais criados para o jogo. Não representam depoimento de uma pessoa real.",
             "falas": [
-                "Miguel: Estou organizando a mostra do Memorial Carnaúba, aqui atrás. Quando a visita abrir, entre para conhecer o acervo.",
+                "Miguel: Estou organizando a mostra do Memorial da Carnaúba, aqui atrás. Quando a visita abrir, entre para conhecer o acervo.",
                 "No caderno, você pode acompanhar as missões e rever os lugares e as lembranças da jornada."
             ]
         },
@@ -3723,7 +3631,7 @@
         },
         {
             "id": "pdf_moradora",
-            "nome": "Moradora · organização comunitária",
+            "nome": "Dona Socorro · organização comunitária",
             "regiao": "vila",
             "tipo": "roteiro",
             "modeloRegiao": "vila",
@@ -3738,7 +3646,7 @@
         },
         {
             "id": "pdf_artesao",
-            "nome": "Artesão · fábrica de redes",
+            "nome": "Mestre Chico · fábrica de redes",
             "regiao": "fabrica",
             "tipo": "roteiro",
             "modeloRegiao": "mercado",
@@ -3753,7 +3661,7 @@
         },
         {
             "id": "pdf_morador_rio",
-            "nome": "Morador da margem",
+            "nome": "Seu Dedé · margem do rio",
             "regiao": "rio",
             "tipo": "roteiro",
             "modeloRegiao": "rua",
@@ -3768,7 +3676,7 @@
         },
         {
             "id": "pdf_morador_placa",
-            "nome": "Morador com a placa",
+            "nome": "Juninho · Rua do Comércio",
             "regiao": "rua",
             "tipo": "roteiro",
             "modeloRegiao": "rua",
@@ -3860,7 +3768,7 @@
         },
         {
             "id": "pdf_proc_praca",
-            "nome": "Acompanhar a procissão · praça",
+            "nome": "Acompanhar a procissão · Matriz",
             "regiao": "praca",
             "tipo": "roteiro",
             "modeloRegiao": "praca",
@@ -3869,37 +3777,7 @@
             "visual": "procissao",
             "habilitarEvento": "",
             "x": 0.0,
-            "y": -10.0,
-            "andar": false,
-            "patrulha": []
-        },
-        {
-            "id": "pdf_proc_mercado",
-            "nome": "Acompanhar a procissão · mercado",
-            "regiao": "mercado",
-            "tipo": "roteiro",
-            "modeloRegiao": "praca",
-            "modeloPonto": "npc_padre_duceu",
-            "modeloObjeto": "",
-            "visual": "procissao",
-            "habilitarEvento": "",
-            "x": -16.0,
-            "y": -7.0,
-            "andar": false,
-            "patrulha": []
-        },
-        {
-            "id": "pdf_proc_rua",
-            "nome": "Acompanhar a procissão · rua da igreja",
-            "regiao": "rua",
-            "tipo": "roteiro",
-            "modeloRegiao": "praca",
-            "modeloPonto": "npc_padre_duceu",
-            "modeloObjeto": "",
-            "visual": "procissao",
-            "habilitarEvento": "",
-            "x": -20.0,
-            "y": -6.0,
+            "y": 5.0,
             "andar": false,
             "patrulha": []
         },
@@ -3913,23 +3791,8 @@
             "modeloObjeto": "banco",
             "visual": "objeto",
             "habilitarEvento": "",
-            "x": 12.0,
-            "y": -10.0,
-            "andar": false,
-            "patrulha": []
-        },
-        {
-            "id": "pdf_ajuda_morador",
-            "nome": "Ajudar o morador com a placa",
-            "regiao": "mercado",
-            "tipo": "roteiro",
-            "modeloRegiao": "rua",
-            "modeloPonto": "npc_zeca",
-            "modeloObjeto": "",
-            "visual": "pessoa",
-            "habilitarEvento": "",
-            "x": -6.0,
-            "y": -7.0,
+            "x": -12.0,
+            "y": 15.0,
             "andar": false,
             "patrulha": []
         },
@@ -4322,6 +4185,51 @@
             "y": -9.0,
             "andar": false,
             "patrulha": []
+        },
+        {
+            "id": "pdf_rede_propria",
+            "nome": "Sua rede",
+            "regiao": "oficina",
+            "tipo": "roteiro",
+            "modeloRegiao": "",
+            "modeloPonto": "",
+            "modeloObjeto": "",
+            "visual": "objeto",
+            "habilitarEvento": "r24_m13_05",
+            "x": 3.0,
+            "y": -4.8,
+            "andar": false,
+            "patrulha": []
+        },
+        {
+            "id": "pdf_ferradura",
+            "nome": "Ferradura gasta",
+            "regiao": "rio",
+            "tipo": "roteiro",
+            "modeloRegiao": "",
+            "modeloPonto": "",
+            "modeloObjeto": "",
+            "visual": "objeto",
+            "habilitarEvento": "cf_mulher_cavalo",
+            "x": 0.5,
+            "y": -15.2,
+            "andar": false,
+            "patrulha": []
+        },
+        {
+            "id": "pdf_galho_florido",
+            "nome": "Galho florido",
+            "regiao": "serra",
+            "tipo": "roteiro",
+            "modeloRegiao": "",
+            "modeloPonto": "",
+            "modeloObjeto": "",
+            "visual": "objeto",
+            "habilitarEvento": "cf_curupira",
+            "x": 1.0,
+            "y": -7.0,
+            "andar": false,
+            "patrulha": []
         }
     ],
     "atividades": [
@@ -4708,7 +4616,7 @@
             "titulo": "Fotografia esquecida",
             "texto": "No verso: “Procure onde as histórias se encontram”. A imagem ficcional mostra caminhos que chegam a um espaço de encontro; a frase não identifica quem deixou as pistas.",
             "evento": "r24_m19_02",
-            "lugar": "Museu da Carnaúba",
+            "lugar": "Memorial da Carnaúba",
             "ordem": 5
         },
         {

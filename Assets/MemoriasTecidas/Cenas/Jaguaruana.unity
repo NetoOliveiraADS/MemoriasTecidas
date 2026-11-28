@@ -6247,7 +6247,7 @@ Transform:
   m_GameObject: {fileID: 151787048}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9, y: -10, z: 0}
+  m_LocalPosition: {x: 6, y: -13, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17416,51 +17416,6 @@ MonoBehaviour:
   fixarCorpo: 1
   ventoNoCabelo: 0.004
   respiracao: 0
---- !u!1 &287098990
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 287098991}
-  - component: {fileID: 287098992}
-  m_Layer: 0
-  m_Name: "Acompanhar a prociss\xE3o \xB7 mercado [roteiro]"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &287098991
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 287098990}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16, y: -7, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 823083220}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &287098992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 287098990}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cefd8ae828035b60b94669ee5441f42f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
-  idPonto: pdf_proc_mercado
 --- !u!1 &287581783
 GameObject:
   m_ObjectHideFlags: 0
@@ -38929,7 +38884,7 @@ GameObject:
   - component: {fileID: 527910588}
   - component: {fileID: 527910589}
   m_Layer: 0
-  m_Name: Interacao_praca_para_memorias
+  m_Name: Interacao_museu_para_memorias
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38944,11 +38899,11 @@ Transform:
   m_GameObject: {fileID: 527910586}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 26.2, y: -15.799999, z: 0}
+  m_LocalPosition: {x: 0, y: 4.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1573656137}
+  m_Father: {fileID: 752444757}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &527910588
 MonoBehaviour:
@@ -38963,16 +38918,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: praca_para_memorias
-    nome: "Casa das Mem\xF3rias"
+    id: museu_para_memorias
+    nome: "Sala das Mem\xF3rias"
     tipo: saida
     destino: memorias
     evento: 
     condicao: 
     fonte: 
     falas: []
-    x: 26.2
-    y: -15.799999
+    x: 0
+    y: 4.6
     chegadaX: -0.050001144
     chegadaY: -6.1500006
     noturno: 0
@@ -53280,6 +53235,7 @@ MonoBehaviour:
       e as mem\xF3rias do trabalho ligado a ela."
     - "Examine a pe\xE7a de palha na exposi\xE7\xE3o \xE0 direita. A cera e o artesanato
       ajudam a mostrar diferentes usos dessa palmeira."
+    - "Ao fundo do sal\xE3o fica a Sala das Mem\xF3rias, com retratos e hist\xF3rias de gente da cidade. Pode entrar quando quiser."
     x: 0
     y: -1.9200001
     chegadaX: 0
@@ -54575,6 +54531,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 305821909}
+  - {fileID: 527910587}
   m_Father: {fileID: 868859628}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &752746872
@@ -58879,8 +58836,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1829127049}
-  - {fileID: 287098991}
-  - {fileID: 1128128658}
   - {fileID: 1049381681}
   - {fileID: 622542763}
   - {fileID: 976030668}
@@ -60220,7 +60175,7 @@ GameObject:
   - component: {fileID: 868859628}
   - component: {fileID: 868859629}
   m_Layer: 0
-  m_Name: "museu_Memorial Carna\xFAba"
+  m_Name: "museu_Memorial da Carna\xFAba"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60262,7 +60217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMRegiao
   dados:
     id: museu
-    nome: "Memorial Carna\xFAba"
+    nome: "Memorial da Carna\xFAba"
     descricao: "Exposi\xE7\xE3o interpretativa da palha, da cera e do trabalho."
     piso: piso_interior
     interior: 1
@@ -60375,6 +60330,7 @@ MonoBehaviour:
         e as mem\xF3rias do trabalho ligado a ela."
       - "Examine a pe\xE7a de palha na exposi\xE7\xE3o \xE0 direita. A cera e o artesanato
         ajudam a mostrar diferentes usos dessa palmeira."
+      - "Ao fundo do sal\xE3o fica a Sala das Mem\xF3rias, com retratos e hist\xF3rias de gente da cidade. Pode entrar quando quiser."
       x: 0
       y: -1.9200001
       chegadaX: 0
@@ -60410,11 +60366,25 @@ MonoBehaviour:
       chegadaX: -0.15000153
       chegadaY: -2.8500004
       noturno: 0
+    - id: museu_para_memorias
+      nome: "Sala das Mem\xF3rias"
+      tipo: saida
+      destino: memorias
+      evento: 
+      condicao: 
+      fonte: 
+      falas: []
+      x: 0
+      y: 4.6
+      chegadaX: -0.050001144
+      chegadaY: -6.1500006
+      noturno: 0
     agua: []
   pontos:
   - {fileID: 726852834}
   - {fileID: 1078209667}
   - {fileID: 305821910}
+  - {fileID: 527910588}
   aparicoes: []
 --- !u!1 &869941892
 GameObject:
@@ -60989,8 +60959,6 @@ Transform:
   m_Children:
   - {fileID: 1634719188}
   - {fileID: 151787049}
-  - {fileID: 2108208755}
-  - {fileID: 1271193536}
   - {fileID: 1921208596}
   - {fileID: 321716113}
   - {fileID: 1145979536}
@@ -62638,7 +62606,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
     id: carnaubal_para_museu
-    nome: "Memorial Carna\xFAba"
+    nome: "Memorial da Carna\xFAba"
     tipo: saida
     destino: museu
     evento: 
@@ -64274,7 +64242,7 @@ MonoBehaviour:
   dados:
     id: carnaubal
     nome: Carnaubal
-    descricao: "Palmeiras e pavilh\xE3o inspirado no Memorial Carna\xFAba."
+    descricao: "Palmeiras e pavilh\xE3o inspirado no Memorial da Carna\xFAba."
     piso: chao_vegetacao
     interior: 0
     mapaX: 1
@@ -64567,7 +64535,7 @@ MonoBehaviour:
       destino: 
       evento: carnaubal
       condicao: 
-      fonte: "Refer\xEAncia: Memorial Carna\xFAba e MAUC/UFC. Texto adaptado."
+      fonte: "Refer\xEAncia: Memorial da Carna\xFAba e MAUC/UFC. Texto adaptado."
       falas:
       - "A carna\xFAba liga paisagem, trabalho e mem\xF3ria. O memorial re\xFAne
         iniciativas de preserva\xE7\xE3o e educa\xE7\xE3o sobre essa palmeira."
@@ -64591,7 +64559,7 @@ MonoBehaviour:
       chegadaY: -25.3
       noturno: 0
     - id: carnaubal_para_museu
-      nome: "Memorial Carna\xFAba"
+      nome: "Memorial da Carna\xFAba"
       tipo: saida
       destino: museu
       evento: 
@@ -74184,19 +74152,6 @@ MonoBehaviour:
       chegadaX: -23.150002
       chegadaY: -6.8500004
       noturno: 0
-    - id: praca_para_memorias
-      nome: "Casa das Mem\xF3rias"
-      tipo: saida
-      destino: memorias
-      evento: 
-      condicao: 
-      fonte: 
-      falas: []
-      x: 26.2
-      y: -15.799999
-      chegadaX: -0.050001144
-      chegadaY: -6.1500006
-      noturno: 0
     - id: praca_para_rua
       nome: "Rua do Com\xE9rcio"
       tipo: saida
@@ -74234,7 +74189,6 @@ MonoBehaviour:
   - {fileID: 875202148}
   - {fileID: 1671738646}
   - {fileID: 1869480122}
-  - {fileID: 527910588}
   - {fileID: 32167542}
   - {fileID: 880219697}
   aparicoes: []
@@ -78590,51 +78544,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.4, y: 64}
   m_EdgeRadius: 0
---- !u!1 &1128128657
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1128128658}
-  - component: {fileID: 1128128659}
-  m_Layer: 0
-  m_Name: 'Ajudar o morador com a placa [roteiro]'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1128128658
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1128128657}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6, y: -7, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 823083220}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1128128659
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1128128657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cefd8ae828035b60b94669ee5441f42f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
-  idPonto: pdf_ajuda_morador
 --- !u!1 &1130709921
 GameObject:
   m_ObjectHideFlags: 0
@@ -85190,51 +85099,6 @@ MonoBehaviour:
     width: 1
     height: 1
   alcance: 1.45
---- !u!1 &1271193535
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1271193536}
-  - component: {fileID: 1271193537}
-  m_Layer: 0
-  m_Name: 'Liberar o banco do percurso [roteiro]'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1271193536
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1271193535}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: -10, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 874052534}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1271193537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1271193535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cefd8ae828035b60b94669ee5441f42f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
-  idPonto: pdf_ajuda_banco
 --- !u!1 &1276441973
 GameObject:
   m_ObjectHideFlags: 0
@@ -114963,7 +114827,6 @@ Transform:
   - {fileID: 875202147}
   - {fileID: 1671738645}
   - {fileID: 1869480121}
-  - {fileID: 527910587}
   - {fileID: 32167541}
   - {fileID: 880219696}
   m_Father: {fileID: 1047323130}
@@ -119190,7 +119053,7 @@ MonoBehaviour:
     destino: 
     evento: carnaubal
     condicao: 
-    fonte: "Refer\xEAncia: Memorial Carna\xFAba e MAUC/UFC. Texto adaptado."
+    fonte: "Refer\xEAncia: Memorial da Carna\xFAba e MAUC/UFC. Texto adaptado."
     falas:
     - "A carna\xFAba liga paisagem, trabalho e mem\xF3ria. O memorial re\xFAne iniciativas
       de preserva\xE7\xE3o e educa\xE7\xE3o sobre essa palmeira."
@@ -132144,7 +132007,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMRegiao
   dados:
     id: memorias
-    nome: "Casa das Mem\xF3rias"
+    nome: "Sala das Mem\xF3rias"
     descricao: "Espa\xE7o fict\xEDcio para encontros liter\xE1rios, educacionais
       e jornal\xEDsticos."
     piso: piso_interior
@@ -132303,18 +132166,18 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: memorias_para_praca
-      nome: "Pra\xE7a Matriz"
+    - id: memorias_para_museu
+      nome: "Memorial da Carna\xFAba"
       tipo: saida
-      destino: praca
+      destino: museu
       evento: 
       condicao: 
       fonte: 
       falas: []
       x: -0.050001144
       y: -8.650001
-      chegadaX: 23.7
-      chegadaY: -15.299999
+      chegadaX: 0
+      chegadaY: 2.6
       noturno: 0
     agua: []
   pontos:
@@ -133786,7 +133649,7 @@ GameObject:
   - component: {fileID: 1836951197}
   - component: {fileID: 1836951198}
   m_Layer: 0
-  m_Name: Interacao_memorias_para_praca
+  m_Name: Interacao_memorias_para_museu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -133820,18 +133683,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: memorias_para_praca
-    nome: "Pra\xE7a Matriz"
+    id: memorias_para_museu
+    nome: "Memorial da Carna\xFAba"
     tipo: saida
-    destino: praca
+    destino: museu
     evento: 
     condicao: 
     fonte: 
     falas: []
     x: -0.050001144
     y: -8.650001
-    chegadaX: 23.7
-    chegadaY: -15.299999
+    chegadaX: 0
+    chegadaY: 2.6
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -143740,51 +143603,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7527815255855681893, guid: 862008b01318c0048a10ef9733a8e8f4, type: 3}
   m_PrefabInstance: {fileID: 1936133466}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1937918697
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1937918698}
-  - component: {fileID: 1937918699}
-  m_Layer: 0
-  m_Name: "Acompanhar a prociss\xE3o \xB7 rua da igreja [roteiro]"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1937918698
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1937918697}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20, y: -6, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1972325685}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1937918699
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1937918697}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cefd8ae828035b60b94669ee5441f42f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
-  idPonto: pdf_proc_rua
 --- !u!1001 &1938350091
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -145057,7 +144875,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1598262518}
-  - {fileID: 1937918698}
   - {fileID: 1787010720}
   m_Father: {fileID: 795224881}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -160678,51 +160495,6 @@ MonoBehaviour:
   fixarCorpo: 1
   ventoNoCabelo: 0.004
   respiracao: 0
---- !u!1 &2108208754
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2108208755}
-  - component: {fileID: 2108208756}
-  m_Layer: 0
-  m_Name: "Acompanhar a prociss\xE3o \xB7 pra\xE7a [roteiro]"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2108208755
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2108208754}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -10, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 874052534}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2108208756
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2108208754}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cefd8ae828035b60b94669ee5441f42f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
-  idPonto: pdf_proc_praca
 --- !u!1 &2109632090
 GameObject:
   m_ObjectHideFlags: 0

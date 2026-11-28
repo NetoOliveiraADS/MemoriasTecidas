@@ -12,7 +12,7 @@ namespace MemoriasTecidas.MundoV2
                 return "Jornada concluída";
             if (!string.IsNullOrEmpty(m.capitulo))
                 return m.capitulo;
-            return m.numero <= 8 ? "Chegadas e encontros" : m.numero <= 13 ? "Saberes do tear" : m.numero <= 15 ? "Uma cidade que celebra" : "Os fios do mistério";
+            return m.numero <= 7 ? "Chegadas e encontros" : m.numero <= 12 ? "Saberes do tear" : m.numero <= 15 ? "Uma cidade que celebra" : "Os fios do mistério";
         }
 
         public static MTMLugarTecido Lugar(MTMTrama t, string id)
