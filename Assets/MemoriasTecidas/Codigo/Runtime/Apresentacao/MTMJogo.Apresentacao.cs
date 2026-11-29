@@ -161,6 +161,8 @@ namespace MemoriasTecidas.MundoV2
 
         private void SalvarPreferenciasVisuais()
         {
+            if (execucaoDeTeste)
+                return;
             PlayerPrefs.SetInt(ChaveVisual + "Qualidade", MTMAmbienteV2.Qualidade);
             PlayerPrefs.SetFloat(ChaveVisual + "Zoom", zoomPreferido);
             PlayerPrefs.SetInt(ChaveVisual + "Movimento", apresentacao.reduzirMovimento ? 1 : 0);

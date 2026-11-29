@@ -397,7 +397,8 @@ namespace MemoriasTecidas.MundoV2
         private void AlternarLanterna()
         {
             lanternaLigada = !lanternaLigada;
-            PlayerPrefs.SetInt(ChaveLanterna, lanternaLigada ? 1 : 0);
+            if (!execucaoDeTeste)
+                PlayerPrefs.SetInt(ChaveLanterna, lanternaLigada ? 1 : 0);
             TocarSom("ui_clique", .75f, .05f);
             if (Escuridao < .05f)
                 Avisar(lanternaLigada ? "Lanterna pronta: ela acende quando escurecer." : "Lanterna desligada.");

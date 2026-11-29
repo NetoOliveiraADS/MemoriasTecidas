@@ -37,7 +37,8 @@ namespace MemoriasTecidas.MundoV2
             return null;
         }
 
-        private void CopiarPessoaRoteiro(Transform pai, MTMAtorV22 modelo, string nome, Vector2 offset)
+        // "pontoDaArte": quando a pessoa copiada tem arte própria pelo ponto dela (ver MTMKitHD2D.AplicarMorador).
+        private void CopiarPessoaRoteiro(Transform pai, MTMAtorV22 modelo, string nome, Vector2 offset, string pontoDaArte = null)
         {
             if (modelo == null)
             {
@@ -62,6 +63,7 @@ namespace MemoriasTecidas.MundoV2
             ator.jogo = this;
             ator.vida = GetComponent<MTMVidaV22>();
             ator.nomeDaConversa = nome;
+            ator.pontoDaArte = pontoDaArte;
         }
 
         private Sprite PlacaRoteiro()
@@ -255,7 +257,7 @@ namespace MemoriasTecidas.MundoV2
                     var localSimao = MTMVinculosRegiao.RegiaoDoPonto(regioes, "npc_simao");
                     if (localSimao != null && localSimao != r)
                         CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro(localSimao.dados.id, "npc_simao"), "Simão de Góis · reunião", new Vector2(3.8f, 2.4f));
-                    CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("fabrica", "pdf_artesao"), "Mestre Chico", new Vector2(-2, 0));
+                    CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("fabrica", "pdf_artesao"), "Mestre Chico", new Vector2(-2, 0), "pdf_artesao");
                     CopiarPessoaRoteiro(go.transform, ModeloAtorRoteiro("mercado", "npc_feirante"), "Seu Bento", new Vector2(2, 0));
                 }
                 else if (def.visual == "silhueta" || def.visual == "sombra")

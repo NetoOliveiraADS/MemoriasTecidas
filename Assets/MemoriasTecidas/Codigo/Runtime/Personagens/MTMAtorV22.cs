@@ -27,6 +27,10 @@ namespace MemoriasTecidas.MundoV2
         public MTMJogo jogo;
         public MTMVidaV22 vida;
         public string nomeDaConversa;
+        // Cópia de um personagem do roteiro posta em outro ponto (ex.: Mestre Chico na reunião da praça): o kit HD2D
+        // usa a arte deste ponto em vez da do ponto em que a cópia está. Vazio = a arte do próprio ponto.
+        [System.NonSerialized]
+        public string pontoDaArte;
         [Range(2f, 14f)]
         public float fpsCaminhada = 7f, fpsCorrida = 10f;
         [Tooltip("V2.2.1: inclui apoio, passada e joelho levantado no ciclo.")]

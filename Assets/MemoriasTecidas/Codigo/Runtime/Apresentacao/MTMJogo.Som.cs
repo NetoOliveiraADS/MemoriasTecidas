@@ -277,6 +277,8 @@ namespace MemoriasTecidas.MundoV2
 
         private void SalvarPreferenciasSom()
         {
+            if (execucaoDeTeste)
+                return;
             PlayerPrefs.SetFloat(ChaveSom + "Musica", volumeMusica);
             PlayerPrefs.SetFloat(ChaveSom + "Efeitos", volumeEfeitos);
         }

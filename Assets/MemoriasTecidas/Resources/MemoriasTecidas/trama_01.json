@@ -3669,8 +3669,8 @@
             "modeloObjeto": "",
             "visual": "pessoa",
             "habilitarEvento": "",
-            "x": -7.0,
-            "y": -17.0,
+            "x": 9.5,
+            "y": -10.5,
             "andar": false,
             "patrulha": []
         },

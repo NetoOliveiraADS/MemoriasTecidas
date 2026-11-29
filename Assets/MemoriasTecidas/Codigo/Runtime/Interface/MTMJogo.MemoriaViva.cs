@@ -678,7 +678,9 @@ namespace MemoriasTecidas.MundoV2
                 // Junto dos atalhos, como mais uma tecla; recua quando o Neto anda.
                 float a = alfaAtalhosHUD;
                 float largura = 24f + 8f + LarguraTextoHUD("Escutar", 13, true);
-                float x = 1260 - 3 * 68f + 10f - 16f - largura;
+                // À noite a lanterna vira a quarta tecla (ver AtalhosHUD); o "Escutar" fica à esquerda dela.
+                int teclas = Escuridao > .05f ? 4 : 3;
+                float x = 1260 - teclas * 68f + 10f - 16f - largura;
                 TeclaHUD(x, 659, "L", a, 12, 22f);
                 TextoSombraHUD(new Rect(x + 30, 659, largura - 26, 22), "Escutar", 13, AlfaTecido(claro, a), true, TextAnchor.MiddleLeft);
                 return;

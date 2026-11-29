@@ -22,6 +22,10 @@ namespace MemoriasTecidas.MundoV2
     {
         private string pastaTeste;
 
+        // Verdadeiro nas execuções de teste e de fotos: elas mudam zoom, lanterna e telas à vontade, e nada disso
+        // pode ficar gravado nas preferências do jogador (ver as funções Salvar...Preferencias e AlternarLanterna).
+        private bool execucaoDeTeste;
+
         private void PrepararTesteAutomatico()
         {
             var args = Environment.GetCommandLineArgs();
@@ -32,6 +36,7 @@ namespace MemoriasTecidas.MundoV2
                 if (args[i] == "-telaTeste" && i + 2 < args.Length && args[i + 2].EndsWith(".png", StringComparison.OrdinalIgnoreCase))
                 {
                     carregarProgresso = false;
+                    execucaoDeTeste = true;
                     StartCoroutine(FotografarTelaTeste(args[i + 1], args[i + 2]));
                     return;
                 }
@@ -40,6 +45,7 @@ namespace MemoriasTecidas.MundoV2
             if (string.IsNullOrEmpty(pastaTeste))
                 return;
             carregarProgresso = false;
+            execucaoDeTeste = true;
             Directory.CreateDirectory(pastaTeste);
             StartCoroutine(RodarTesteAutomatico());
         }
@@ -435,6 +441,12 @@ namespace MemoriasTecidas.MundoV2
                     var regiao = RegiaoTecido(c.regiao);
                     Reposicionar(regiao.transform.TransformPoint(new Vector3(c.x - 2.5f, c.y - 1f, 0f)));
                     IniciarConfronto(c);
+                    // O zoom pedido vale desde o começo: a foto da derrota é tirada no instante da faixa, sem espera.
+                    if (zoomFoto > 0f)
+                    {
+                        zoomPreferido = zoomFoto;
+                        zoomFoto = -1f;
+                    }
                     // Espera a luta começar de verdade: fecha as falas de preparo e deixa a contagem terminar.
                     float prazoLuta = Time.realtimeSinceStartup + 12f;
                     while (Time.realtimeSinceStartup < prazoLuta && (contandoConfronto || falas != null))

@@ -554,7 +554,7 @@ namespace MemoriasTecidas.MundoV2
             // visitando ficam desligadas: sem "true" o ponto não seria achado e a pessoa ganharia a arte do modelo
             // (o visitante da Serra aparecia como André Lúcio).
             var dono = ator.GetComponentInParent<MTMPonto>(true);
-            string ponto = dono != null && dono.dados != null ? dono.dados.id : null;
+            string ponto = !string.IsNullOrEmpty(ator.pontoDaArte) ? ator.pontoDaArte : dono != null && dono.dados != null ? dono.dados.id : null;
             Sprite atual = Revisado(anterior, ponto);
             bool trocou = atual != anterior;
             Sprite[] novos = anteriores;

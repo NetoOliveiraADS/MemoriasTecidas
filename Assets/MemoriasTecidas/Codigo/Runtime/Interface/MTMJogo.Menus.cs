@@ -30,6 +30,8 @@ namespace MemoriasTecidas.MundoV2
 
         private void SalvarPreferenciasInterface()
         {
+            if (execucaoDeTeste)
+                return;
             PlayerPrefs.SetInt(ChaveInterface + "Contraste", contrasteUI ? 1 : 0);
             PlayerPrefs.SetInt(ChaveInterface + "Dialogo", tamanhoDialogoUI);
             PlayerPrefs.SetInt(ChaveInterface + "Objetivo", mostrarObjetivoTecido ? 1 : 0);

@@ -229,8 +229,11 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
 
-            PlayerPrefs.SetInt(ChavePrologoVisto, 1);
-            PlayerPrefs.Save();
+            if (!execucaoDeTeste)
+            {
+                PlayerPrefs.SetInt(ChavePrologoVisto, 1);
+                PlayerPrefs.Save();
+            }
             painel = "";
             IniciarChegadaAventura();
         }
