@@ -1208,7 +1208,7 @@
                     "falas": [
                         "Dona Socorro: Estamos organizando a procissão de Sant'Ana em volta da Matriz, mas algumas placas que indicam o percurso desapareceram.",
                         "Neto: Quantas placas precisamos encontrar?",
-                        "Dona Socorro: São três. Sem elas a comunidade pode acabar seguindo pelo caminho errado.",
+                        "Dona Socorro: São três. Duas devem estar pela Praça Matriz, escondidas atrás de alguma coisa. A terceira, o Juninho da Rua do Comércio sabe onde está. Sem elas a comunidade pode acabar seguindo pelo caminho errado.",
                         "Neto: Vou procurar as placas e descobrir a ordem correta.",
                         "Dona Socorro: Depois, ajude a organizar o percurso e fique atento aos imprevistos.",
                         "Neto: Encontrei as três placas e organizei a sequência!",
@@ -1237,7 +1237,7 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Você recupera a placa do Sol.",
+                        "Você encontra a placa do Sol escondida atrás da árvore.",
                         "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
                     ],
                     "falasConclusao": [],
@@ -1258,7 +1258,7 @@
                 },
                 {
                     "texto": "Recuperar a placa da Folha",
-                    "regiao": "mercado",
+                    "regiao": "praca",
                     "ponto": "pdf_placa_mercado",
                     "horario": "dia",
                     "acao": "coleta",
@@ -1269,7 +1269,7 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Você recupera a placa da Folha.",
+                        "Você encontra a placa da Folha escondida atrás dos sacos de algodão.",
                         "A orientação comunitária diz: primeiro o Sol, depois a Folha e por último o Sino."
                     ],
                     "falasConclusao": [],
@@ -3746,23 +3746,23 @@
             "modeloObjeto": "",
             "visual": "placa",
             "habilitarEvento": "",
-            "x": 9.0,
-            "y": -10.0,
+            "x": 8.7,
+            "y": -10.15,
             "andar": false,
             "patrulha": []
         },
         {
             "id": "pdf_placa_mercado",
             "nome": "Placa da Folha",
-            "regiao": "mercado",
+            "regiao": "praca",
             "tipo": "roteiro",
             "modeloRegiao": "",
             "modeloPonto": "",
             "modeloObjeto": "",
             "visual": "placa",
             "habilitarEvento": "",
-            "x": -12.0,
-            "y": -7.0,
+            "x": 24.1,
+            "y": -12.5,
             "andar": false,
             "patrulha": []
         },

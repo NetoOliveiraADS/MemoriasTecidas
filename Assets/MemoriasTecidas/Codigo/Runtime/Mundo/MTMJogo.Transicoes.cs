@@ -28,6 +28,9 @@ namespace MemoriasTecidas.MundoV2
                 return false;
             }
 
+            // De bicicleta para dentro de um prédio: ela fica estacionada do lado de fora, na porta.
+            if (DeBicicleta && alvo.dados.interior)
+                DesmontarBicicleta(false);
             foreach (MTMRegiao r in regioes)
                 if (r != null)
                     r.gameObject.SetActive(r == alvo);

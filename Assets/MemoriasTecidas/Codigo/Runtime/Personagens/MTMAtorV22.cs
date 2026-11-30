@@ -23,6 +23,9 @@ namespace MemoriasTecidas.MundoV2
         // para a esquerda. Vazio = anda com a arte de frente. O kit HD2D preenche ao dar Play.
         [System.NonSerialized]
         public Sprite[] quadrosLado;
+        // Jogador num veículo (a bicicleta): poses na mesma ordem de "quadros", no lugar de andar e correr.
+        [System.NonSerialized]
+        public Sprite[] quadrosVeiculo;
         private float faseLado;
         public MTMJogo jogo;
         public MTMVidaV22 vida;
@@ -146,7 +149,7 @@ namespace MemoriasTecidas.MundoV2
                 andava = false;
             }
 
-            float limite = tipo == Tipo.Jogador && jogo != null ? jogo.velocidade * Mathf.Max(1.8f, jogo.multiplicadorCorrida + .25f) : 8f;
+            float limite = tipo == Tipo.Jogador && jogo != null ? jogo.LimiteRapidezNeto : 8f;
             Vector2 medida = MTMCalculosMovimento.MedirVelocidade(delta, Time.deltaTime, limite);
             // O Rigidbody já interpola o deslocamento visível. Outra suavização atrasava
             // a primeira passada e mantinha a animação depois de parar.
@@ -182,6 +185,9 @@ namespace MemoriasTecidas.MundoV2
                     fps = Mathf.Lerp(fpsCaminhada, fpsCorrida, corrida);
                     distanciaQuadro = Mathf.Lerp(baseAndar, baseAndar * fatorCorrida, corrida) / Mathf.Max(1f, fps);
                     CorrendoComQuadros = corrida > .6f && quadrosCorrida != null && quadrosCorrida.Length == quadros.Length;
+                    // Pedalando, cada pedalada cobre mais chão que uma passada.
+                    if (quadrosVeiculo != null)
+                        distanciaQuadro *= 1.6f;
                 }
 
                 if (!andando && jogo != null && jogo.DirecaoDoEncontro.sqrMagnitude > .01f)
@@ -209,7 +215,8 @@ namespace MemoriasTecidas.MundoV2
             }
 
             andava = andando;
-            Sprite[] poses = CorrendoComQuadros ? quadrosCorrida : quadros;
+            bool veiculo = quadrosVeiculo != null && quadrosVeiculo.Length == quadros.Length;
+            Sprite[] poses = veiculo ? quadrosVeiculo : CorrendoComQuadros ? quadrosCorrida : quadros;
             Sprite proximo = poses[Mathf.Clamp(quadroAtual, 0, poses.Length - 1)];
             if (proximo == null)
                 proximo = quadros[Mathf.Clamp(quadroAtual, 0, quadros.Length - 1)];

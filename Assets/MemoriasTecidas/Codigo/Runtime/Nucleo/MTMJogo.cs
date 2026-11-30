@@ -163,6 +163,7 @@ namespace MemoriasTecidas.MundoV2
                 Avisar("Qualidade dos efeitos: " + MTMAmbienteV2.Nomes[MTMAmbienteV2.Qualidade]);
             }
 
+            AtualizarBicicleta();
             if (falas != null)
             {
                 Parar();
@@ -224,7 +225,7 @@ namespace MemoriasTecidas.MundoV2
             movimento = MTMEntrada.Movimento();
             if (movimento.sqrMagnitude < .0001f && corpo != null)
                 corpo.linearVelocity = Vector2.zero;
-            multiplicador = MTMEntrada.Correndo() ? multiplicadorCorrida : 1f;
+            multiplicador = PedalandoBicicleta ? multiplicadorBicicleta : MTMEntrada.Correndo() ? multiplicadorCorrida : 1f;
             // Durante um confronto não há conversa, coleta nem saída: só a lenda.
             if (AtualizarConfronto())
                 return;
@@ -238,6 +239,8 @@ namespace MemoriasTecidas.MundoV2
                 return;
             if (MTMEntrada.Apertou('e') && perto != null && quadroDaAcao != Time.frameCount)
                 Interagir(perto);
+            else if (MTMEntrada.Apertou('e') && DeBicicleta && quadroDaAcao != Time.frameCount)
+                DesmontarBicicleta(true);
         }
 
         private void FixedUpdate()

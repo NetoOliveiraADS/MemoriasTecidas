@@ -12,7 +12,7 @@ namespace MemoriasTecidas.MundoV2
         private const string ChaveSom = "MemoriasTecidas.Som.";
 
         private readonly Dictionary<string, AudioClip[]> sons = new Dictionary<string, AudioClip[]>();
-        private AudioSource efeitosSom, galopeSom;
+        private AudioSource efeitosSom, galopeSom, escutaSom;
         private readonly AudioSource[] musicaSom = new AudioSource[2], ambienteSom = new AudioSource[2];
         private int musicaAtiva, ambienteAtivo;
         private string musicaTocando, ambienteTocando, painelAnteriorSom = "";
@@ -32,6 +32,7 @@ namespace MemoriasTecidas.MundoV2
             // PlayOneShot multiplica pelo volume da fonte: ela fica cheia e cada toque leva o seu volume.
             efeitosSom.volume = 1f;
             galopeSom = NovaFonteSom(raiz, true);
+            escutaSom = NovaFonteSom(raiz, true);
             for (int i = 0; i < 2; i++)
             {
                 musicaSom[i] = NovaFonteSom(raiz, true);
@@ -211,7 +212,8 @@ namespace MemoriasTecidas.MundoV2
 
         private void AtualizarPassosSom(bool menu, float dt)
         {
-            float rapidez = corpo != null && !menu && falas == null && !NetoAtordoado ? corpo.linearVelocity.magnitude : 0f;
+            // De bicicleta não há passos.
+            float rapidez = corpo != null && !menu && falas == null && !NetoAtordoado && !PedalandoBicicleta ? corpo.linearVelocity.magnitude : 0f;
             if (rapidez < .4f)
             {
                 passoAcumulado = .45f; // o primeiro passo soa logo que começa a andar
@@ -230,6 +232,7 @@ namespace MemoriasTecidas.MundoV2
         private void AtualizarConfrontoSom(bool lutando, float dt)
         {
             var s = sessaoConfronto;
+            AtualizarEscutaSom(lutando && s != null && !s.Encerrado && s.Fase == MTMFaseConfronto.Escuta && MTMEntrada.Escutando(), s, dt);
             // Na contagem antes da luta ela está parada: sem galope.
             if (!lutando || s == null || s.Encerrado || contandoConfronto)
             {
@@ -273,6 +276,32 @@ namespace MemoriasTecidas.MundoV2
                     TocarSom("assobio", .35f, .1f);
                 proximoAssobio = Time.unscaledTime + Random.Range(4f, 7.5f);
             }
+        }
+
+        // Escuta do Curupira (segurar L dentro do anel de fogueiras): o assobio dele em laço, baixinho no começo
+        // e mais alto conforme a escuta avança; some devagar quando o jogador solta o L.
+        private void AtualizarEscutaSom(bool escutando, MTMSessaoConfronto s, float dt)
+        {
+            if (escutaSom == null)
+                return;
+            float alvo = 0f;
+            if (escutando)
+            {
+                var lista = SonsDe("assobio");
+                if (lista.Length > 0 && escutaSom.clip != lista[0])
+                    escutaSom.clip = lista[0];
+                float progresso = Mathf.Clamp01(s.EscutaAcumulada / Mathf.Max(.1f, confrontoAtual.escuta));
+                alvo = volumeEfeitos * Mathf.Lerp(.3f, .75f, progresso);
+                if (!escutaSom.isPlaying && escutaSom.clip != null)
+                {
+                    escutaSom.pitch = .96f;
+                    escutaSom.Play();
+                }
+            }
+
+            escutaSom.volume = Mathf.MoveTowards(escutaSom.volume, alvo, dt * (escutando ? 1.2f : 1.8f));
+            if (!escutando && escutaSom.isPlaying && escutaSom.volume <= .001f)
+                escutaSom.Stop();
         }
 
         private void SalvarPreferenciasSom()

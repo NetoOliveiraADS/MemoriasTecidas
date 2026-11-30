@@ -10,6 +10,8 @@ namespace MemoriasTecidas.MundoV2
         {
             if (p == null || p.dados == null || !p.gameObject.activeInHierarchy)
                 return false;
+            if (p.dados.tipo == TipoBicicleta)
+                return !DeBicicleta && PodeAndarDeBicicleta;
             if (PontoVivo(p))
                 return DisponivelMemoriaViva(p);
             if (PontoConfronto(p))
@@ -54,6 +56,12 @@ namespace MemoriasTecidas.MundoV2
             if (d.tipo == "saida")
             {
                 IrPara(d.destino, new Vector2(d.chegadaX, d.chegadaY));
+                return;
+            }
+
+            if (d.tipo == TipoBicicleta)
+            {
+                MontarBicicleta(ponto);
                 return;
             }
 

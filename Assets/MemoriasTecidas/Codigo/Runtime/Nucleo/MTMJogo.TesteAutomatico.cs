@@ -209,6 +209,21 @@ namespace MemoriasTecidas.MundoV2
                     yield return new WaitForSecondsRealtime(1.5f);
                 }
 
+                // "bicicleta" (opcional): o Neto sobe na bicicleta parada mais próxima;
+                // "pedalar=dx,dy" (opcional): e segue pedalando nessa direção (como se a tecla estivesse apertada) na foto.
+                if (Array.IndexOf(partes, "bicicleta") > 0)
+                {
+                    MontarBicicletaMaisProxima();
+                    yield return new WaitForSecondsRealtime(1f);
+                    string pedalar = Array.Find(partes, p => p.StartsWith("pedalar=", StringComparison.Ordinal));
+                    if (pedalar != null && DeBicicleta)
+                    {
+                        var d = pedalar.Substring(8).Split(',');
+                        MTMEntrada.MovimentoDeTeste = new Vector2(float.Parse(d[0], CultureInfo.InvariantCulture), float.Parse(d[1], CultureInfo.InvariantCulture)).normalized;
+                        yield return new WaitForSecondsRealtime(.7f);
+                    }
+                }
+
                 var pessoa = conversa && partes.Length > 2 ? PontoTecido(partes[1], partes[2]) : null;
                 if (pessoa != null)
                 {
@@ -218,6 +233,59 @@ namespace MemoriasTecidas.MundoV2
                 }
 
                 yield return new WaitForSecondsRealtime(1.5f);
+            }
+
+            // "medir:<regiao>:<segundos>[:bicicleta]": anda (ou pedala) em círculo pela região e grava, em <arquivo>.txt,
+            // o tempo dos quadros: média, os mais lentos e onde cada travada (> 50 ms) aconteceu.
+            if (pagina.StartsWith("medir:", StringComparison.Ordinal))
+            {
+                string[] partesMedir = pagina.Split(':');
+                float segundos;
+                float.TryParse(partesMedir[2], NumberStyles.Float, CultureInfo.InvariantCulture, out segundos);
+                inicioAbertoUI = false;
+                jornadaIniciadaUI = true;
+                possuiJornadaUI = true;
+                painel = "";
+                estado.Concluir("visitou_" + partesMedir[1]);
+                IrParaPontoSeguro(partesMedir[1]);
+                yield return new WaitForSecondsRealtime(3f);
+                LimparPainelTeste();
+                bool deBike = Array.IndexOf(partesMedir, "bicicleta") > 0;
+                if (deBike)
+                    MontarBicicletaMaisProxima();
+                yield return new WaitForSecondsRealtime(1f);
+                var tempos = new List<float>();
+                var travadas = new List<string>();
+                int coletas = GC.CollectionCount(0);
+                float fimMedir = Time.realtimeSinceStartup + segundos, angulo = 0f;
+                while (Time.realtimeSinceStartup < fimMedir)
+                {
+                    angulo += Time.unscaledDeltaTime * .7f;
+                    MTMEntrada.MovimentoDeTeste = new Vector2(Mathf.Cos(angulo), Mathf.Sin(angulo));
+                    yield return null;
+                    float ms = Time.unscaledDeltaTime * 1000f;
+                    tempos.Add(ms);
+                    if (ms > 50f)
+                        travadas.Add(string.Format(CultureInfo.InvariantCulture, "{0:0} ms em ({1:0.0}, {2:0.0}) · região {3} · {4:0.0} s",
+                            ms, corpo.position.x, corpo.position.y, atual != null ? atual.dados.id : "?", segundos - (fimMedir - Time.realtimeSinceStartup)));
+                }
+
+                MTMEntrada.MovimentoDeTeste = null;
+                var ordenados = new List<float>(tempos);
+                ordenados.Sort();
+                float media = 0f;
+                foreach (var t in tempos)
+                    media += t;
+                media /= Mathf.Max(1, tempos.Count);
+                var texto = new System.Text.StringBuilder();
+                texto.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0} · {1} · {2} quadros · média {3:0.0} ms · p95 {4:0.0} ms · p99 {5:0.0} ms · pior {6:0.0} ms",
+                    pagina, deBike ? (DeBicicleta ? "de bicicleta" : "bicicleta NÃO montada") : "a pé", tempos.Count, media,
+                    ordenados.Count > 0 ? ordenados[(int)(ordenados.Count * .95f)] : 0f, ordenados.Count > 0 ? ordenados[(int)(ordenados.Count * .99f)] : 0f,
+                    ordenados.Count > 0 ? ordenados[ordenados.Count - 1] : 0f));
+                texto.AppendLine("quadros > 33 ms: " + tempos.FindAll(t => t > 33f).Count + " · > 50 ms: " + travadas.Count + " · coletas de lixo: " + (GC.CollectionCount(0) - coletas));
+                foreach (var t in travadas)
+                    texto.AppendLine("  " + t);
+                File.WriteAllText(Path.ChangeExtension(Path.GetFullPath(arquivo), ".txt"), texto.ToString());
             }
 
             // "procissao:<segundos>": a missão da procissão (13) na caminhada em volta da Matriz, depois de andar esse tempo

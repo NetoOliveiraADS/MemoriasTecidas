@@ -253,6 +253,8 @@ namespace MemoriasTecidas.MundoV2
             var regiao = RegiaoTecido(c.regiao);
             if (regiao == null || regiao != atual)
                 return;
+            // Luta e encanto são a pé: a bicicleta fica estacionada onde ele estava.
+            DesmontarBicicleta(false);
             int derrotas;
             derrotasConfronto.TryGetValue(c.id, out derrotas);
             c = MTMConfrontos.ComAjuda(c, derrotas);
