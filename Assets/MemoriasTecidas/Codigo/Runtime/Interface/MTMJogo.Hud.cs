@@ -234,8 +234,29 @@ namespace MemoriasTecidas.MundoV2
         }
 
         // Balão preso ao ponto mais próximo: tecla E redonda e a ação.
+        // Legenda de museu: ao chegar perto de um quadro, nome e descrição curta embaixo da tela, sem cobrir a parede.
+        private void LegendaQuadroHUD(MTMPontoDados d)
+        {
+            const float largura = 560f;
+            float texto = AlturaTecido(d.legenda, largura - 40f, 15);
+            Rect r = new Rect(640f - largura * .5f, 640f - (texto + 86f), largura, texto + 86f);
+            PainelHUD(r, 1f, false);
+            LosangoCompacta(new Rect(r.x + 18, r.y + 17, 12, 12), OuroHUD);
+            TextoTecido(new Rect(r.x + 38, r.y + 11, largura - 56f, 24), ResumoHUDClaroUI(d.nome, largura - 56f, 24, 17, true), 17, OuroHUD, true, TextAnchor.MiddleLeft);
+            TextoTecido(new Rect(r.x + 20, r.y + 39, largura - 40f, texto + 2f), d.legenda, 15, CremeHUD);
+            TeclaRedondaHUD(new Rect(r.x + 18, r.yMax - 38, 28, 28), "E");
+            TextoTecido(new Rect(r.x + 54, r.yMax - 38, 300, 28), estado.Tem(d.evento) ? "Ler de novo" : "Saber mais", 15, CremeHUD, true, TextAnchor.MiddleLeft);
+            if (AcaoTecido(r, "hud:interagir")) Interagir(perto);
+        }
+
         private void InteracaoHUD(MTMPonto alvoGuia)
         {
+            if (perto.dados != null && perto.dados.tipo == "leitura" && !string.IsNullOrEmpty(perto.dados.legenda))
+            {
+                LegendaQuadroHUD(perto.dados);
+                return;
+            }
+
             Vector3 proj = cameraDoMapa.WorldToScreenPoint(perto.transform.position + Vector3.up * 1.6f);
             if (proj.z <= 0)
                 return;

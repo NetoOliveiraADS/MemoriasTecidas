@@ -12,6 +12,8 @@ namespace MemoriasTecidas.MundoV2
                 return false;
             if (p.dados.tipo == TipoBicicleta)
                 return !DeBicicleta && PodeAndarDeBicicleta;
+            if (p.dados.tipo == TipoRedeArmada)
+                return estado.rede && redeOcupada == null;
             if (PontoVivo(p))
                 return DisponivelMemoriaViva(p);
             if (PontoConfronto(p))
@@ -44,6 +46,19 @@ namespace MemoriasTecidas.MundoV2
             }
 
             return melhor;
+        }
+
+        // A pergunta de descansar (banco da praça, qualquer banco, a rede armada): de dia até as 20h, de noite até as 8h.
+        private void AbrirDescanso(string titulo)
+        {
+            bool eraNoite = Noite;
+            Abrir(titulo, "", new[] { eraNoite ? "Descansar até as 8h da manhã?" : "Descansar até as 20h para observar as histórias da noite?", "Confirme para descansar. Esc permite continuar explorando agora." }, () =>
+            {
+                if (eraNoite && estado.relogio >= .75f)
+                    estado.dia++;
+                estado.relogio = eraNoite ? 8f / 24f : 20f / 24f;
+                Salvar();
+            });
         }
 
         private void Interagir(MTMPonto ponto)
@@ -81,14 +96,13 @@ namespace MemoriasTecidas.MundoV2
 
             if (d.tipo == "descanso")
             {
-                bool eraNoite = Noite;
-                Abrir("Uma pausa na praça", "", new[] { eraNoite ? "Descansar até as 8h da manhã?" : "Descansar até as 20h para observar as histórias da noite?", "Confirme para descansar. Esc permite continuar explorando agora." }, () =>
-                {
-                    if (eraNoite && estado.relogio >= .75f)
-                        estado.dia++;
-                    estado.relogio = eraNoite ? 8f / 24f : 20f / 24f;
-                    Salvar();
-                });
+                AbrirDescanso(d.id.StartsWith(PrefixoBanco, StringComparison.Ordinal) ? "Uma pausa no banco" : "Uma pausa na praça");
+                return;
+            }
+
+            if (d.tipo == TipoRedeArmada)
+            {
+                DeitarNaRede(ponto);
                 return;
             }
 

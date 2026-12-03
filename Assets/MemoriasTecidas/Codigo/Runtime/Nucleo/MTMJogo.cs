@@ -164,6 +164,7 @@ namespace MemoriasTecidas.MundoV2
             }
 
             AtualizarBicicleta();
+            AtualizarRedesArmadas();
             if (falas != null)
             {
                 Parar();
@@ -222,6 +223,8 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
 
+            if (AtualizarDeitadoNaRede())
+                return;
             movimento = MTMEntrada.Movimento();
             if (movimento.sqrMagnitude < .0001f && corpo != null)
                 corpo.linearVelocity = Vector2.zero;

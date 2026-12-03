@@ -353,9 +353,11 @@ namespace MemoriasTecidas.MundoV2
             switch (q.tipo)
             {
                 case "bandeira":
+                    SombraTextoAbertura(new Rect(480f, 70f, 880f, 520f), .95f * alfa);
                     TituloBandeiraPrologo(q, t, alfa, tela, reduzir);
                     break;
                 case "linha":
+                    DegradeAbertura(new Rect(tela.x, tela.y, tela.width, 350f - tela.y), new Color(.02f, .015f, .01f, .92f * alfa), true);
                     LinhaDoTempoPrologo(q, t, alfa, tela);
                     break;
                 case "lendas":
@@ -378,6 +380,16 @@ namespace MemoriasTecidas.MundoV2
             Color antiga = GUI.color;
             GUI.color = new Color(0f, 0f, 0f, .75f * alfa);
             GUI.DrawTexture(tela, texVinhetaAbertura);
+            GUI.color = antiga;
+        }
+
+        // Mancha escura e macia atrás de um texto que fica sobre a arte clara.
+        private void SombraTextoAbertura(Rect r, float forca)
+        {
+            Color antiga = GUI.color;
+            GUI.color = new Color(.02f, .015f, .01f, forca);
+            GUI.DrawTexture(r, texBrilhoAbertura);
+            GUI.DrawTexture(r, texBrilhoAbertura);
             GUI.color = antiga;
         }
 
@@ -928,7 +940,7 @@ namespace MemoriasTecidas.MundoV2
                 for (int x = 0; x < vw; x++)
                 {
                     float dx = (x + .5f) / vw * 2f - 1f, dy = (y + .5f) / vh * 2f - 1f;
-                    p[y * vw + x] = new Color(1f, 1f, 1f, Mathf.SmoothStep(.55f, 1.35f, Mathf.Sqrt(dx * dx * .9f + dy * dy * 1.1f)));
+                    p[y * vw + x] = new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.55f, 1.35f, Mathf.Sqrt(dx * dx * .9f + dy * dy * 1.1f))));
                 }
 
             texVinhetaAbertura.SetPixels(p);
@@ -955,7 +967,7 @@ namespace MemoriasTecidas.MundoV2
                 for (int x = 0; x < pw; x++)
                 {
                     float doAlto = 1f - (y + .5f) / ph, lado = (x + .5f) / pw;
-                    p[y * pw + x] = new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, doAlto / .35f) * (1f - Mathf.SmoothStep(.5f, 1f, lado)));
+                    p[y * pw + x] = new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, doAlto / .35f) * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.5f, 1f, lado))));
                 }
 
             texPlacaAbertura.SetPixels(p);

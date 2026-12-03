@@ -65,7 +65,7 @@ namespace MemoriasTecidas.MundoV2
             // ":zoom=<distância>" e ":espera=<segundos>" (opcionais, em qualquer página): a distância da câmera
             // e uma espera a mais antes da foto. Saem do texto da página antes de montar a cena.
             // ":semhud": a foto sem a interface (só o cenário).
-            float zoomFoto = -1f, esperaFoto = 0f;
+            float zoomFoto = -1f, esperaFoto = 0f, gravarFoto = 0f;
             bool semHudFoto = false;
             var partesFoto = new System.Collections.Generic.List<string>(pagina.Split(':'));
             for (int i = partesFoto.Count - 1; i >= 0; i--)
@@ -76,6 +76,14 @@ namespace MemoriasTecidas.MundoV2
                     float.TryParse(partesFoto[i].Substring(7), NumberStyles.Float, CultureInfo.InvariantCulture, out esperaFoto);
                 else if (partesFoto[i] == "semhud")
                     semHudFoto = true;
+                // ":gravar=<segundos>": grava um trecho em quadros (MTMJogo.Gravacao); ":piloto": joga sozinho enquanto grava.
+                else if (partesFoto[i].StartsWith("gravar=", StringComparison.Ordinal))
+                    float.TryParse(partesFoto[i].Substring(7), NumberStyles.Float, CultureInfo.InvariantCulture, out gravarFoto);
+                else if (partesFoto[i] == "piloto")
+                    pilotoTeste = true;
+                // ":lanterna=0" ou ":lanterna=1": a lanterna do Neto desligada ou ligada (só nesta execução).
+                else if (partesFoto[i].StartsWith("lanterna=", StringComparison.Ordinal))
+                    lanternaLigada = partesFoto[i].EndsWith("1", StringComparison.Ordinal);
                 else
                     continue;
                 partesFoto.RemoveAt(i);
@@ -224,6 +232,26 @@ namespace MemoriasTecidas.MundoV2
                     }
                 }
 
+                // "rede" (opcional): a rede da missão 13 já pronta (só nesta execução), para os lugares dela aparecerem;
+                // "deitar": e o Neto deita na rede armada mais próxima.
+                if (Array.IndexOf(partes, "rede") > 0 || Array.IndexOf(partes, "deitar") > 0)
+                {
+                    estado.rede = true;
+                    AtualizarRedesArmadas();
+                    yield return new WaitForSecondsRealtime(.5f);
+                    if (Array.IndexOf(partes, "deitar") > 0)
+                    {
+                        MTMPonto rede = null;
+                        foreach (var p in atual.pontos)
+                            if (p != null && p.dados != null && p.dados.tipo == TipoRedeArmada && p.gameObject.activeInHierarchy &&
+                                (rede == null || Vector2.Distance(corpo.position, p.transform.position) < Vector2.Distance(corpo.position, rede.transform.position)))
+                                rede = p;
+                        if (rede != null)
+                            DeitarNaRede(rede);
+                        yield return new WaitForSecondsRealtime(2.5f);
+                    }
+                }
+
                 var pessoa = conversa && partes.Length > 2 ? PontoTecido(partes[1], partes[2]) : null;
                 if (pessoa != null)
                 {
@@ -350,6 +378,9 @@ namespace MemoriasTecidas.MundoV2
                     }
 
                     LimparPainelTeste();
+                    // Numa gravação, Neto continua acompanhando a cruz enquanto grava.
+                    if (gravarFoto > 0f)
+                        StartCoroutine(SeguirLiderTeste(lider, new Vector2(dxProc, dyProc)));
                 }
 
                 if (limpo)
@@ -363,9 +394,17 @@ namespace MemoriasTecidas.MundoV2
                 string qual = pagina.Substring("tela:".Length);
                 // "tela:abertura:<segundos>": a abertura depois desse tempo (para fotografar um quadro adiante).
                 float esperaAbertura = 2.5f;
-                if (qual.StartsWith("abertura:", StringComparison.Ordinal))
+                if (qual.StartsWith("abertura:", StringComparison.Ordinal) && !qual.StartsWith("abertura:quadro=", StringComparison.Ordinal))
                 {
                     float.TryParse(qual.Substring(9), NumberStyles.Float, CultureInfo.InvariantCulture, out esperaAbertura);
+                    qual = "abertura";
+                }
+
+                // "tela:abertura:quadro=<n>": vai direto ao quadro n da abertura (0 = o primeiro).
+                int quadroAbertura = 0;
+                if (qual.StartsWith("abertura:quadro=", StringComparison.Ordinal))
+                {
+                    int.TryParse(qual.Substring(16), out quadroAbertura);
                     qual = "abertura";
                 }
 
@@ -374,6 +413,12 @@ namespace MemoriasTecidas.MundoV2
                     inicioAbertoUI = false;
                     IniciarPrologo();
                     StartCoroutine(ManterFocoNoTeste());
+                    for (int q = 0; q < quadroAbertura; q++)
+                    {
+                        yield return new WaitForSecondsRealtime(.5f);
+                        AvancarPrologo();
+                    }
+
                     yield return new WaitForSecondsRealtime(esperaAbertura);
                 }
                 else
@@ -409,6 +454,32 @@ namespace MemoriasTecidas.MundoV2
                 }
             }
 
+            // "demo:rede": "Construindo a própria rede" resolvida passo a passo durante uma gravação (MTMJogo.Gravacao).
+            if (pagina == "demo:rede")
+            {
+                var redeM = MissaoTecido("m13");
+                var primeira = redeM != null ? Array.Find(redeM.etapas, x => !string.IsNullOrEmpty(x.atividade)) : null;
+                if (primeira != null)
+                {
+                    ConcluirAteTeste(null, primeira);
+                    inicioAbertoUI = false;
+                    jornadaIniciadaUI = true;
+                    possuiJornadaUI = true;
+                    painel = "";
+                    estado.Concluir("visitou_" + primeira.regiao);
+                    IrParaPontoSeguro(primeira.regiao);
+                    estado.relogio = .45f;
+                    zoomPreferido = .8f;
+                    yield return new WaitForSecondsRealtime(2f);
+                    LimparPainelTeste();
+                    var tear = PontoTecido(primeira.regiao, primeira.ponto);
+                    if (tear != null)
+                        Reposicionar((Vector2)tear.transform.position + new Vector2(0f, -1.4f));
+                    StartCoroutine(DemoRedeTeste(redeM));
+                    yield return new WaitForSecondsRealtime(1f);
+                }
+            }
+
             // "etapa:<missão>:<número>": a jornada parada nessa etapa (1 = primeira), com Neto ao lado do ponto dela.
             if (pagina.StartsWith("etapa:", StringComparison.Ordinal))
             {
@@ -440,6 +511,22 @@ namespace MemoriasTecidas.MundoV2
                     if (p != null && Array.IndexOf(partes, "falar") > 2)
                     {
                         Interagir(p);
+                        yield return new WaitForSecondsRealtime(1f);
+                    }
+
+                    // "etapa:<missão>:<n>:atividade": já com a tela da atividade da etapa aberta (ex.: os passos da rede).
+                    if (Array.IndexOf(partes, "atividade") > 2 && !string.IsNullOrEmpty(alvo.atividade))
+                    {
+                        AbrirAtividadeRoteiro(missao, alvo);
+                        // "resposta=0,1,2" (opcional): já com essas escolhas feitas, na ordem.
+                        string resposta = Array.Find(partes, x => x.StartsWith("resposta=", StringComparison.Ordinal));
+                        if (resposta != null)
+                            foreach (var n in resposta.Substring(9).Split(','))
+                            {
+                                int escolha;
+                                if (int.TryParse(n, out escolha))
+                                    EscolherOpcaoRoteiro(escolha);
+                            }
                         yield return new WaitForSecondsRealtime(1f);
                     }
                 }
@@ -591,7 +678,13 @@ namespace MemoriasTecidas.MundoV2
             yield return new WaitForSecondsRealtime(pagina.StartsWith("derrota:", StringComparison.Ordinal) ? 0f : 1.5f);
             string caminho = Path.GetFullPath(arquivo);
             Directory.CreateDirectory(Path.GetDirectoryName(caminho));
-            ScreenCapture.CaptureScreenshot(caminho);
+            if (gravarFoto > 0f)
+            {
+                StartCoroutine(ManterFocoNoTeste());
+                yield return GravarQuadros(Path.ChangeExtension(caminho, null), gravarFoto);
+            }
+            else
+                ScreenCapture.CaptureScreenshot(caminho);
             yield return new WaitForSecondsRealtime(1.5f);
             bool trocou = true;
             if (alternar)
@@ -712,12 +805,14 @@ namespace MemoriasTecidas.MundoV2
             bool portaNoMemorial = memorial != null && memorial.pontos != null && Array.Exists(memorial.pontos, x => x != null && x.dados != null && x.dados.tipo == "saida" && x.dados.destino == "memorias");
             bool portaNaPraca = praca != null && praca.pontos != null && Array.Exists(praca.pontos, x => x != null && x.dados != null && x.dados.tipo == "saida" && x.dados.destino == "memorias");
             anotar(portaNoMemorial && !portaNaPraca, "Sala das Memórias: a porta fica no Memorial da Carnaúba, não na Praça Matriz");
-            foreach (var id in new[] { "memorias_galeria", "memorias_moldura", "memorias_escolas", "memorias_cheia1985" })
+            foreach (var id in new[] { "memorias_galeria", "memorias_moldura", "memorias_escolas", "memorias_prefeitura1965",
+                "memorias_rua", "memorias_matriz", "memorias_duceu", "memorias_raimundo", "memorias_ivonete", "memorias_bandeira", "memorias_praca" })
             {
                 MTMPonto p = atual.pontos == null ? null : Array.Find(atual.pontos, x => x != null && x.dados != null && x.dados.id == id);
                 anotar(p != null, "Sala das Memórias: a leitura " + id + " existe");
                 if (p == null)
                     continue;
+                anotar(!string.IsNullOrEmpty(p.dados.legenda), "  " + id + " tem legenda para quem chega perto");
                 Reposicionar((Vector2)p.transform.position + Vector2.down * .6f);
                 yield return new WaitForSecondsRealtime(.6f);
                 var maisPerto = MaisProximo();

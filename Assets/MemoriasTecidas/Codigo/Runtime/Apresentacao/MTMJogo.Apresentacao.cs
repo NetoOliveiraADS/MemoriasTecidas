@@ -108,6 +108,8 @@ namespace MemoriasTecidas.MundoV2
                 fator += corrida * apresentacao.aberturaCorrida * .1f;
                 if (falas != null && apresentacao.aproximarConversas)
                     fator *= .84f;
+                else if (redeOcupada != null)
+                    fator *= .8f; // deitado na rede: a câmera chega perto
                 else if (GuiaPrimeiroFioAtivo() && atual == LocalPrimeiroFio())
                 {
                     var pessoa = FelicianaPrimeiroFio();

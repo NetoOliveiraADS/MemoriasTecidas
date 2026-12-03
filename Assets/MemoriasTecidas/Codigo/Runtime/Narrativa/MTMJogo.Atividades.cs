@@ -96,6 +96,9 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
 
+            // Passos da própria rede: tela inteira sobre a bancada (MTMJogo.RedeBancada).
+            if (RedeBancadaUI(a))
+                return;
             Fundo(new Rect(0, 0, 1280, 720), new Color(.16f, .12f, .09f, .60f));
             PainelTecido(new Rect(28, 32, 1224, 656), algodaoUI);
             Fundo(new Rect(28, 32, 1224, 142), tinta);

@@ -1334,8 +1334,8 @@
                     "alternativas": [],
                     "falas": [
                         "Padre Ducéu: Seja bem-vindo à Matriz de Sant'Ana. Eu sou Raimundo Sales Façanha, mas aqui todo mundo me chama de Padre Ducéu.",
-                        "Padre Ducéu: Fui vigário desta paróquia a partir de 1969. Na cheia de 1985, quando o Jaguaribe tomou a cidade, abrimos as portas desta igreja para abrigar as famílias.",
-                        "Padre Ducéu: Hoje a ajuda é outra: confira a orientação das placas e organize o percurso da procissão em volta da igreja."
+                        "Padre Ducéu: Fui vigário desta paróquia a partir de 1969. Muita procissão de Sant'Ana saiu desta porta.",
+                        "Padre Ducéu: Hoje preciso da sua ajuda: confira a orientação das placas e organize o percurso da procissão em volta da igreja."
                     ],
                     "falasConclusao": [
                         "Padre Ducéu: Agora o percurso está organizado. Antes de sair, veja se o caminho em volta da igreja está livre."
@@ -3280,7 +3280,7 @@
             "nome": "Padre Ducéu",
             "papel": "Vigário da paróquia de Sant'Ana",
             "natureza": "Representação artística",
-            "descricao": "Monsenhor Raimundo Sales Façanha (1935-2009), vigário de Sant'Ana a partir de 1969. Abriu a Matriz às famílias na cheia de 1985 e ajudou a criar a bandeira do município. Representação artística.",
+            "descricao": "Monsenhor Raimundo Sales Façanha (1935-2009), vigário de Sant'Ana a partir de 1969. Ajudou a criar a bandeira do município. Representação artística.",
             "regiao": "praca",
             "evento": "r24_m08_05"
         },

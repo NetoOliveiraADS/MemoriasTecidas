@@ -55,6 +55,8 @@ namespace MemoriasTecidas.MundoV2
     public sealed class MTMPontoDados
     {
         public string id, nome, tipo, destino, evento, condicao, fonte;
+        // Texto curto que aparece ao chegar perto (quadros e placas da Sala das Memórias).
+        public string legenda;
         public string[] falas;
         public float x, y, chegadaX, chegadaY;
         public bool noturno;

@@ -9,7 +9,7 @@ namespace MemoriasTecidas.MundoV2
 {
     // Monta o acervo da Casa das Memórias: importa a arte de Arte/Objetos/Memorias, cria os prefabs em
     // Prefabs/Memorias e coloca na região "memorias" a galeria de retratos, o canto de cada personagem,
-    // o tapete com tamboretes, a tradição da rede e as leituras (galeria, moldura vazia, escolas de 1965 e cheia de 1985).
+    // o tapete com tamboretes, a tradição da rede e as leituras (galeria, moldura vazia, e um ponto para cada quadro da parede).
     // Pode rodar de novo: refaz o grupo "Acervo" e as leituras, sem duplicar nada.
     // Linha de comando (Unity fechado):
     //   unity run <projeto> -- -executeMethod MemoriasTecidas.MundoV2.MTMMontagemMemorias.Montar
@@ -58,7 +58,7 @@ namespace MemoriasTecidas.MundoV2
             new Peca("galeria_duceu", 220f, .06199f, Tipo.Parede),
             new Peca("galeria_ivonete", 220f, .06199f, Tipo.Parede),
             new Peca("galeria_escolas1965", 220f, .06250f, Tipo.Parede),
-            new Peca("galeria_cheia1985", 220f, .07160f, Tipo.Parede),
+            new Peca("galeria_prefeitura1965", 220f, .07160f, Tipo.Parede),
             new Peca("tapete_varandas", 100f, .50052f, Tipo.Piso),
             new Peca("lousa_mestre", 200f, .02909f, Tipo.Movel, 1.7f, .34f),
             new Peca("carteira_escolar", 200f, .04000f, Tipo.Movel, 1.3f, .42f),
@@ -116,7 +116,7 @@ namespace MemoriasTecidas.MundoV2
 
             ConfigurarTextura(PastaArte + "/retrato_raimundo.png", null);
             ConfigurarTextura(PastaArte + "/retrato_escolas1965.png", null);
-            ConfigurarTextura(PastaArte + "/retrato_cheia1985.png", null);
+            ConfigurarTextura(PastaArte + "/retrato_prefeitura1965.png", null);
             foreach (var peca in Pecas)
                 ConfigurarTextura(PastaArte + "/" + peca.arte + ".png", peca);
 
@@ -258,9 +258,9 @@ namespace MemoriasTecidas.MundoV2
             Por(galeria, prefabs["galeria_praca"], "Quadro · Praça antiga", 5.53f, 8.08f, .85f);
             Por(galeria, prefabs["expositor_galeria"], "Expositor da galeria", -3.3f, 3.5f);
             // Painéis laterais, no lugar dos cestinhos pequenos e na mesma altura (centro em 8,72):
-            // as escolas acima do canto do Mestre Gerardinho, a cheia acima da estante de Emília.
+            // as escolas acima do canto do Mestre Gerardinho, a Prefeitura acima da estante de Emília.
             Por(galeria, prefabs["galeria_escolas1965"], "Quadro · Escolas de antigamente", -9.3f, 7.93f);
-            Por(galeria, prefabs["galeria_cheia1985"], "Quadro · A cheia de 1985", 12.15f, 8.07f);
+            Por(galeria, prefabs["galeria_prefeitura1965"], "Quadro · Prefeitura de 1965", 12.15f, 8.07f);
 
             // Canto de cada personagem, atrás de onde ele fica.
             var gerardinho = Grupo(acervo, "Canto · Mestre Gerardinho");
@@ -325,7 +325,7 @@ namespace MemoriasTecidas.MundoV2
                 ordem.GetComponent<SpriteRenderer>().sortingOrder = Mathf.Clamp(Mathf.RoundToInt(-ordem.transform.position.y * 100f), -28000, 28000);
         }
 
-        // Duas leituras: a galeria (com o retrato do Raimundo na conversa) e a moldura vazia de Emília.
+        // Uma leitura para o expositor, uma para cada quadro da parede e uma para a moldura vazia de Emília.
         private static void MontarLeituras(Transform placas)
         {
             foreach (Transform t in placas.Cast<Transform>().ToArray())
@@ -337,14 +337,13 @@ namespace MemoriasTecidas.MundoV2
                 id = "memorias_galeria",
                 nome = "Galeria dos ilustres",
                 tipo = "leitura",
+                legenda = "Gente e lugares de Jaguaruana. Chegue perto de cada quadro para ler a história dele.",
                 fonte = "Memórias de Jaguaruana (blog, 2017): fotos, texto de Vicência Jaguaribe e entrevista com o prof. José Wilson Freitas. Histórico da EEF Gerardo Correia Lima (Prefeitura). Livro de João Luiz de Oliveira. Vermelho (14/02/2012).",
                 falas = new[]
                 {
-                    "Nesta parede estão alguns jaguaruanenses ilustres. No centro, Raimundo Francisco Freitas Jaguaribe (1952–2017). Como prefeito, criou em 1978 a escola Gerardo Correia Lima, inaugurada com a bênção do Padre Ducéu.",
-                    "A irmã dele, Vicência Jaguaribe, lembra um leitor de Santo Agostinho e de Clarice Lispector, bom contador de histórias, que acreditava na educação: escola de música, banda e biblioteca.",
-                    "À esquerda está o Padre Ducéu, vigário da paróquia a partir de 1969. À direita, a jornalista Ivonete Maia, nascida aqui: foi da primeira turma de Jornalismo da UFC e a primeira mulher a presidir o Sindicato dos Jornalistas do Ceará.",
-                    "Nas pontas estão a rua antiga, a Matriz de Sant'Ana, a bandeira e a praça: a cidade que essas pessoas ajudaram a construir.",
-                    "Repare: numa entrevista, o prof. José Wilson conta que foi o prefeito Manoel Barbosa Rodrigues quem primeiro deu à escola o nome do Mestre. Quando dois registros não batem, anote os dois e compare."
+                    "Nesta parede estão alguns jaguaruanenses ilustres: no centro, Raimundo Jaguaribe; à esquerda dele, o Padre Ducéu; à direita, a jornalista Ivonete Maia.",
+                    "Nas pontas estão a rua antiga, a Matriz de Sant'Ana, a bandeira e a praça: a cidade que essas pessoas ajudaram a construir. Chegue perto de cada quadro para ler a história dele.",
+                    "Repare: numa entrevista, o prof. José Wilson conta que foi o prefeito Manoel Barbosa Rodrigues quem primeiro deu à escola Gerardo Correia Lima o nome do Mestre. Quando dois registros não batem, anote os dois e compare."
                 }
             }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/retrato_raimundo.png"), new Rect(0f, 0f, 1f, 1f));
 
@@ -353,6 +352,7 @@ namespace MemoriasTecidas.MundoV2
                 id = "memorias_moldura",
                 nome = "Moldura de Emília Freitas",
                 tipo = "leitura",
+                legenda = "Por que a moldura da escritora continua vazia?",
                 fonte = "O Povo: \"De renegada a rainha\" (2021) e reportagem sobre o filme (2026).",
                 falas = new[]
                 {
@@ -361,11 +361,12 @@ namespace MemoriasTecidas.MundoV2
                 }
             }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/moldura_vazia.png"), new Rect(.05f, .36f, .9f, .62f));
 
-            Leitura(placas, "Leitura · Escolas de antigamente", new Vector2(-9.3f, 4.6f), 1.5f, new MTMPontoDados
+            Leitura(placas, "Leitura · Escolas de antigamente", new Vector2(-9.3f, 6f), 1.4f, new MTMPontoDados
             {
                 id = "memorias_escolas",
                 nome = "Escolas de antigamente",
                 tipo = "leitura",
+                legenda = "O Grupo Escolar Manuel Sátiro e o Ginásio Cônego Agostinho, em fotos de 1965.",
                 fonte = "IBGE. Jaguaruana. Coleção de Monografias, nº 314, 1965 (fotos). Memórias de Jaguaruana (blog, 2017): entrevista com o prof. José Wilson Freitas.",
                 falas = new[]
                 {
@@ -376,22 +377,128 @@ namespace MemoriasTecidas.MundoV2
                 }
             }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/retrato_escolas1965.png"), new Rect(0f, 0f, 1f, 1f));
 
-            // Ao lado da estante: bem embaixo do quadro, o Neto ficaria escondido atrás dela.
-            Leitura(placas, "Leitura · A cheia de 1985", new Vector2(13.3f, 4.2f), 1.5f, new MTMPontoDados
+            // Embaixo do quadro, junto da parede (acima da estante, o Neto não fica escondido).
+            Leitura(placas, "Leitura · Prefeitura de 1965", new Vector2(12.15f, 6f), 1.4f, new MTMPontoDados
             {
-                id = "memorias_cheia1985",
-                nome = "A cheia de 1985",
+                id = "memorias_prefeitura1965",
+                nome = "Prefeitura de 1965",
                 tipo = "leitura",
-                fonte = "Memórias de Jaguaruana (blog): \"Cheia de 1985\", trechos da monografia do prof. Kamillo Karol Ribeiro e Silva, com entrevistas de moradores; O Povo, 14/06/1985. Foto: acervo pessoal de Lígia Maria Santiago.",
+                legenda = "O prédio da Prefeitura Municipal na monografia do IBGE de 1965.",
+                fonte = "IBGE. Jaguaruana. Coleção de Monografias, nº 314, 1965 (foto \"Prefeitura Municipal\").",
                 falas = new[]
                 {
-                    "Maio de 1985: um helicóptero pousa na Avenida Antônio José de Freitas, no meio da cheia. A foto é do acervo pessoal de Lígia Maria Santiago.",
-                    "O Jaguaribe já tinha enchido outras vezes, em 1924, 1960 e 1974, mas a cheia de 1985 é a que ficou mais forte na memória da cidade.",
-                    "No dia 6 de maio, técnicos do DNOCS mediram 10.300 metros cúbicos de água por segundo no rio, em Aracati. Em Jaguaruana, quase tudo ficou debaixo d'água.",
-                    "O hospital não dava conta. Quando não havia jeito, um helicóptero levava doentes e mulheres grávidas para Russas. Moradores lembram dele baixando de meia em meia hora.",
-                    "Muita gente saiu de casa levando nos braços o que podia: uma mala, uma cama, um fogão, o pote d'água. Depois vieram as vilas novas para quem perdeu tudo."
+                    "Esta é a Prefeitura Municipal de Jaguaruana, na monografia que o IBGE publicou sobre a cidade em 1965.",
+                    "Na foto, a frente da Prefeitura é de terra, com um banco simples. As árvores são podadas em forma de bola, e a porta abre direto para a praça.",
+                    "Hoje uma escada larga, com corrimão, leva até a porta de vidro, e duas palmeiras altas ficam dos lados da entrada. A praça é calçada.",
+                    "Passe pela Prefeitura e compare com os seus próprios olhos: o que mudou e o que continua igual?"
                 }
-            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/retrato_cheia1985.png"), new Rect(0f, 0f, 1f, 1f));
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/retrato_prefeitura1965.png"), new Rect(0f, 0f, 1f, 1f));
+
+            // Cada quadro da parede: o ponto fica no chão, bem embaixo dele.
+            Leitura(placas, "Leitura · Rua antiga", new Vector2(-5.34f, 6f), 1.2f, new MTMPontoDados
+            {
+                id = "memorias_rua",
+                nome = "Rua antiga",
+                tipo = "leitura",
+                legenda = "Rua de terra, casas baixas e árvores: a cidade antes do calçamento.",
+                fonte = "Fotografia antiga de Jaguaruana, a mesma da abertura. Texto: IBGE. Jaguaruana. Coleção de Monografias, nº 314, 1965.",
+                falas = new[]
+                {
+                    "Uma rua de Jaguaruana no tempo do chão de terra. Repare nas casas encostadas umas nas outras e nas árvores dando sombra.",
+                    "Antes de ser cidade, este lugar era a Caatinga do Góis, por causa de Simão de Góis, um dos primeiros moradores. Com o tempo, as ruas de terra foram ganhando casas e gente.",
+                    "Esta foto chegou até nós sem data. Se você reconhece a rua, ou conhece alguém que morou nela, já tem uma boa história para perguntar em casa."
+                }
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/galeria_rua.png"), new Rect(0.1226f, 0.1681f, 0.7513f, 0.4979f));
+
+            Leitura(placas, "Leitura · Igreja Matriz de Sant'Ana", new Vector2(-3.33f, 6f), 1.2f, new MTMPontoDados
+            {
+                id = "memorias_matriz",
+                nome = "Igreja Matriz de Sant'Ana",
+                tipo = "leitura",
+                legenda = "A igreja da padroeira, na praça do centro da cidade.",
+                fonte = "Foto: @fotosdoceara. Texto: João Luiz de Oliveira, O Ceará tem memória; IBGE, 1965.",
+                falas = new[]
+                {
+                    "Esta é a Matriz de Senhora Sant'Ana, padroeira de Jaguaruana, como ela é hoje.",
+                    "Tudo começou com a capelinha de Dona Feliciana. Depois veio uma igreja de duas torres, e o Padre Marcondes, vigário a partir de 1924, ergueu a igreja que está de pé até hoje.",
+                    "A festa de Sant'Ana é em julho: o novenário vai de 22 a 30, e o dia 26 é o dia da santa, com missas e procissões."
+                }
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/galeria_matriz.png"), new Rect(0.2041f, 0.1518f, 0.5917f, 0.5503f));
+
+            Leitura(placas, "Leitura · Padre Ducéu", new Vector2(-1.73f, 6f), 1.2f, new MTMPontoDados
+            {
+                id = "memorias_duceu",
+                nome = "Padre Ducéu",
+                tipo = "leitura",
+                legenda = "Monsenhor Raimundo Sales Façanha (1935–2009), vigário da paróquia a partir de 1969.",
+                fonte = "Foto: Memórias de Jaguaruana (blog, 2017), \"Jaguaruanenses ilustres\". Texto: Prefeitura de Jaguaruana; João Luiz de Oliveira, O Ceará tem memória.",
+                falas = new[]
+                {
+                    "Monsenhor Raimundo Sales Façanha (1935–2009). Na cidade, era conhecido como Padre Ducéu.",
+                    "Ele foi vigário da paróquia de Sant'Ana a partir de 1969 e deu a bênção na inauguração da escola Gerardo Correia Lima.",
+                    "Em 1975, ajudou a criar a bandeira do município com a professora Cleonice Alexandre Rebouças. Ela está nesta mesma parede."
+                }
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/galeria_duceu.png"), new Rect(0.2143f, 0.1504f, 0.5714f, 0.5366f));
+
+            Leitura(placas, "Leitura · Raimundo Jaguaribe", new Vector2(0f, 6f), 1.2f, new MTMPontoDados
+            {
+                id = "memorias_raimundo",
+                nome = "Raimundo Jaguaribe",
+                tipo = "leitura",
+                legenda = "Raimundo Francisco Freitas Jaguaribe (1952–2017), prefeito de Jaguaruana.",
+                fonte = "Foto e texto de Vicência Jaguaribe: Memórias de Jaguaruana (blog, 2017). Histórico da EEF Gerardo Correia Lima (Prefeitura).",
+                falas = new[]
+                {
+                    "Raimundo Francisco Freitas Jaguaribe (1952–2017) foi prefeito de Jaguaruana. Em 1978, criou a escola Gerardo Correia Lima.",
+                    "Também criou a Escola de Música Edith Moreira Barreto e a Biblioteca Municipal.",
+                    "A irmã dele, Vicência Jaguaribe, lembra um leitor de Santo Agostinho e de Clarice Lispector, bom contador de histórias, que acreditava na educação."
+                }
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/retrato_raimundo.png"), new Rect(0f, 0f, 1f, 1f));
+
+            Leitura(placas, "Leitura · Ivonete Maia", new Vector2(1.73f, 6f), 1.2f, new MTMPontoDados
+            {
+                id = "memorias_ivonete",
+                nome = "Ivonete Maia",
+                tipo = "leitura",
+                legenda = "Jornalista, escritora e educadora nascida em Jaguaruana.",
+                fonte = "Foto: Memórias de Jaguaruana (blog, 2017), \"Jaguaruanenses ilustres\" e \"Jaguaruana em preto & branco\". Texto: Vermelho (14/02/2012).",
+                falas = new[]
+                {
+                    "Maria Ivonete Maia nasceu em Jaguaruana, filha de Francisco Carlos Maia e Maria Estelita de Carvalho Maia.",
+                    "Foi da primeira turma de Jornalismo da UFC e a primeira mulher a presidir o Sindicato dos Jornalistas do Ceará.",
+                    "A Ivonete desta sala, perto da mesa de redação, é uma representação artística. Converse com ela para saber mais."
+                }
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/galeria_ivonete.png"), new Rect(0.2143f, 0.1504f, 0.5714f, 0.5366f));
+
+            Leitura(placas, "Leitura · Bandeira de Jaguaruana", new Vector2(3.43f, 6f), 1.2f, new MTMPontoDados
+            {
+                id = "memorias_bandeira",
+                nome = "Bandeira de Jaguaruana",
+                tipo = "leitura",
+                legenda = "Criada em 1975: verde e amarela, com o brasão do município no meio.",
+                fonte = "Símbolo oficial do município (imagem do Wikimedia Commons). Texto: João Luiz de Oliveira, O Ceará tem memória; Prefeitura de Jaguaruana.",
+                falas = new[]
+                {
+                    "A bandeira foi criada em 1975. O Padre Ducéu ajudou a fazê-la, com a professora Cleonice Alexandre Rebouças.",
+                    "Ela guarda a rede de dormir, a carnaúba, o algodão, o rio Jaguaribe e o sol. A cruz lembra a fé do povo desde a fundação.",
+                    "No brasão está escrito 1890, o ano em que o lugar, que ainda se chamava União, ganhou foros de cidade."
+                }
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/galeria_bandeira.png"), new Rect(0.1507f, 0.1667f, 0.7010f, 0.4789f));
+
+            Leitura(placas, "Leitura · Praça antiga", new Vector2(5.53f, 6f), 1.2f, new MTMPontoDados
+            {
+                id = "memorias_praca",
+                nome = "Praça antiga",
+                tipo = "leitura",
+                legenda = "Árvores podadas, um banco e o casario comprido: a praça de outro tempo.",
+                fonte = "Fotografia antiga de Jaguaruana, a mesma da abertura. Texto: IBGE. Jaguaruana. Coleção de Monografias, nº 314, 1965.",
+                falas = new[]
+                {
+                    "Uma praça de Jaguaruana em outro tempo: chão claro, árvores podadas em forma de bola, um banco simples e um casario comprido ao fundo.",
+                    "O povoado virou a vila de União em 1865, ganhou foros de cidade em 1890 e, em 1943, recebeu o nome de Jaguaruana, palavra tupi que quer dizer onça preta.",
+                    "Esta foto também está sem data. Compare com a praça de hoje: o que mudou e o que ficou?"
+                }
+            }, AssetDatabase.LoadAssetAtPath<Texture2D>(PastaArte + "/galeria_praca.png"), new Rect(0.1226f, 0.1681f, 0.7513f, 0.4979f));
         }
 
         private static void Leitura(Transform pai, string nome, Vector2 posicao, float alcance, MTMPontoDados dados, Texture2D retrato, Rect recorte)

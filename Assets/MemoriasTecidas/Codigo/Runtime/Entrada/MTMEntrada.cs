@@ -152,6 +152,9 @@ namespace MemoriasTecidas.MundoV2
 
         // Usado só pelo teste automático (MTMJogo.TesteAutomatico) para empurrar o Neto sem teclado.
         public static Vector2? MovimentoDeTeste;
+        // Também só do teste (o piloto das gravações): um golpe e uma tecla valem uma vez; a escuta vale enquanto ligada.
+        public static bool GolpeDeTeste, EscutaDeTeste;
+        public static char TeclaDeTeste;
 
         public static Vector2 Movimento()
         {
@@ -193,6 +196,11 @@ namespace MemoriasTecidas.MundoV2
 
         public static bool Apertou(char tecla)
         {
+            if (TeclaDeTeste != '\0' && char.ToLowerInvariant(TeclaDeTeste) == char.ToLowerInvariant(tecla))
+            {
+                TeclaDeTeste = '\0';
+                return true;
+            }
 #if ENABLE_INPUT_SYSTEM
             var g = Controle;
             if (g != null)
@@ -361,6 +369,8 @@ namespace MemoriasTecidas.MundoV2
         // Segurar L para escutar os sons da cidade.
         public static bool Escutando()
         {
+            if (EscutaDeTeste)
+                return true;
 #if ENABLE_INPUT_SYSTEM
             var k = Keyboard.current;
             var g = Controle;
@@ -376,6 +386,11 @@ namespace MemoriasTecidas.MundoV2
         // Só é lido durante a luta, quando nenhum painel ou diálogo está aberto.
         public static bool Golpeou()
         {
+            if (GolpeDeTeste)
+            {
+                GolpeDeTeste = false;
+                return true;
+            }
 #if ENABLE_INPUT_SYSTEM
             var k = Keyboard.current;
             var g = Controle;

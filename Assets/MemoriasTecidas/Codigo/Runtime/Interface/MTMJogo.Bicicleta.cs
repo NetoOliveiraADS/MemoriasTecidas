@@ -13,6 +13,9 @@ namespace MemoriasTecidas.MundoV2
     {
         private const string PosesBicicleta = "MemoriasTecidas/HD2D/PersonagensRevisados/neto_bicicleta";
         private const string TipoBicicleta = "bicicleta";
+        // Tamanho das bicicletas do cenário. E o tamanho do Neto montado em relação à folha dele.
+        private const float EscalaBicicleta = .68f;
+        private const float EscalaNetoMontado = 1.1f;
 
         [Tooltip("Velocidade de bicicleta, em vezes a do andar (correr é multiplicadorCorrida).")]
         public float multiplicadorBicicleta = 2.3f;
@@ -65,6 +68,7 @@ namespace MemoriasTecidas.MundoV2
                     var raiz = sr.transform.parent.gameObject;
                     if (raiz.GetComponentInChildren<MTMPonto>(true) != null)
                         continue;
+                    raiz.transform.localScale *= EscalaBicicleta;
                     var go = new GameObject("Ponto_bicicleta");
                     go.transform.SetParent(raiz.transform, false);
                     var p = go.AddComponent<MTMPonto>();
@@ -101,7 +105,7 @@ namespace MemoriasTecidas.MundoV2
                     // ppu 0 = o da pose de caminhada: a folha já vem na escala do Neto andando.
                     var q = dados.quadros[i];
                     float ppu = q.ppu > 0f ? q.ppu : andar[i] != null ? andar[i].pixelsPerUnit : 100f;
-                    quadrosBicicleta[i] = Sprite.Create(textura, new Rect(q.x, q.y, q.largura, q.altura), new Vector2(q.pivotX, q.pivotY), Mathf.Max(1f, ppu), 0, SpriteMeshType.FullRect);
+                    quadrosBicicleta[i] = Sprite.Create(textura, new Rect(q.x, q.y, q.largura, q.altura), new Vector2(q.pivotX, q.pivotY), Mathf.Max(1f, ppu / EscalaNetoMontado), 0, SpriteMeshType.FullRect);
                     quadrosBicicleta[i].name = q.id;
                     quadrosBicicleta[i].hideFlags = HideFlags.DontSave;
                 }
@@ -226,7 +230,10 @@ namespace MemoriasTecidas.MundoV2
         private void AtualizarBicicleta()
         {
             if (!bicicletasPreparadas && regioes != null && atual != null)
+            {
                 PrepararBicicletas();
+                PrepararBancos();
+            }
             if (!DeBicicleta)
                 return;
 

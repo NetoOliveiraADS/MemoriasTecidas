@@ -370,6 +370,9 @@ namespace MemoriasTecidas.MundoV2
                 bool visivel = pessoa || tem && MTMMotorMissoes.HorarioCorreto(e, estado.relogio);
                 if (!string.IsNullOrEmpty(def.habilitarEvento))
                     visivel = estado.Tem(def.habilitarEvento);
+                // A rede própria na oficina virou a rede armada de deitar (MTMJogo.RedeArmada), no mesmo lugar.
+                if (def.id == IdRedePropriaOficina && RedeArmadaNaOficina)
+                    visivel = false;
                 if (def.visual == "sombra")
                 {
                     var arco = MissaoTecido(def.regiao == "rio" ? "m18" : "m23");

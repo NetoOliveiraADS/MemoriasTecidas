@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 13b5e157c69221443baba8d9646e70ac
+guid: 239d8f0b286dbb046b2f70291b08a882
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2067374298862637498
-    second: galeria_cheia1985_0
+      213: -4777549032921571515
+    second: retrato_prefeitura1965_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,8 +50,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 9
-  spritePivot: {x: 0.5, y: 0.0716}
-  spritePixelsToUnits: 220
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: galeria_cheia1985_0
+      name: retrato_prefeitura1965_0
       rect:
         serializedVersion: 2
-        x: 2
+        x: 0
         y: 0
-        width: 438
-        height: 402
+        width: 946
+        height: 440
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 64e258257063f43e0800000000000000
-      internalID: -2067374298862637498
+      spriteID: 54fd2b3977cb2bdb0800000000000000
+      internalID: -4777549032921571515
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      galeria_cheia1985_0: -2067374298862637498
+      retrato_prefeitura1965_0: -4777549032921571515
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
