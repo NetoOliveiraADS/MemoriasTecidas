@@ -55,6 +55,10 @@ Para quem quer estudar ou modificar o jogo:
 
 Para gerar o jogo para Windows, use o menu **Memorias Tecidas > Gerar build do Windows**. O executável sai em `Builds/Windows`, com um `LEIA-ME.txt` ao lado.
 
+## Documentação
+
+O **Game Design Document (GDD)** completo do jogo, com a história, os personagens, as mecânicas, as telas, a direção artística e o planejamento, está em [Docs/GDD - Memórias Tecidas.pdf](Docs/GDD%20-%20Mem%C3%B3rias%20Tecidas.pdf).
+
 ## Equipe
 
 - Francisca Isabele da Silva Pinheiro
