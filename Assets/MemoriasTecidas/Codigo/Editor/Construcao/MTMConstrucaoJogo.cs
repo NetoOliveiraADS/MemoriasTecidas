@@ -20,7 +20,7 @@ namespace MemoriasTecidas.MundoV2
     {
         public const string Nome = "Memórias Tecidas";
         public const string Empresa = "Equipe Memórias Tecidas";
-        public const string Versao = "3.0";
+        public const string Versao = "3.5";
         private const string Icone = "Assets/MemoriasTecidas/Arte/Icone/IconeMemoriasTecidas.png";
         private const string SaidaPadrao = "Builds/Windows/MemoriasTecidas.exe";
         private const string CreditosSons = "Assets/MemoriasTecidas/Resources/MemoriasTecidas/Sons/CREDITOS.txt";
