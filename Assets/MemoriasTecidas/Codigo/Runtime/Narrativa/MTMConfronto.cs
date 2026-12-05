@@ -390,6 +390,18 @@ namespace MemoriasTecidas.MundoV2
 
         public bool PodeGolpear { get { return Fase == MTMFaseConfronto.Luta && recarga <= 0f; } }
 
+        // Só para as fotos de teste: começa direto no cerco, como se as esquivas já tivessem sido feitas.
+        public bool PularParaCerco()
+        {
+            if (Fase != MTMFaseConfronto.Esquiva || dados.fogueiras == null || dados.fogueiras.Length == 0)
+                return false;
+            EsquivasFeitas = dados.esquivas;
+            Fase = MTMFaseConfronto.Cerco;
+            Estado = MTMEstadoInimigo.Cansado;
+            tempoEstado = 0f;
+            return true;
+        }
+
         // Qual fogueira deve ser acesa agora, ou -1 fora do cerco.
         public int ProximaFogueira
         {

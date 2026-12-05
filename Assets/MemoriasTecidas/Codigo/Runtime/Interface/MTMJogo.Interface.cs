@@ -325,7 +325,11 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
 
-            if (!pronto || atual == null || cameraDoMapa == null || (!interfaceVisivel && !Bloqueado))
+            if (!pronto || atual == null || cameraDoMapa == null)
+                return;
+            // Interface oculta (F1 ou o botão): fica só o botão de mostrar de novo.
+            bool oculta = !interfaceVisivel && !Bloqueado;
+            if (oculta && (inicioAbertoUI || painel.Length > 0 || falas != null))
                 return;
             if (painel != "bolsa")
                 buscaBolsaEmFoco = false;
@@ -354,7 +358,9 @@ namespace MemoriasTecidas.MundoV2
                 PrepararRolagemUI();
                 if (!inicioAbertoUI)
                     VinhetaUI();
-                if (inicioAbertoUI && painel.Length == 0)
+                if (oculta)
+                    BotaoMostrarHUD();
+                else if (inicioAbertoUI && painel.Length == 0)
                     InicioUI();
                 else if (falas != null)
                     DialogoUI();
@@ -606,7 +612,7 @@ namespace MemoriasTecidas.MundoV2
 
         private struct FonteEncontro
         {
-            public string id, titulo, lugar, fonte;
+            public string id, titulo, lugar, fonte, regiao;
         }
 
         private readonly List<FonteEncontro> fontesEncontros = new List<FonteEncontro>();
@@ -625,7 +631,7 @@ namespace MemoriasTecidas.MundoV2
                     continue;
                 foreach (var p in r.pontos)
                     if (p != null && p.dados != null && !string.IsNullOrEmpty(p.dados.fonte) && EncontroVivido(p) && vistos.Add(p.dados.id))
-                        fontesEncontros.Add(new FonteEncontro { id = p.dados.id, titulo = p.dados.nome, lugar = r.dados.nome, fonte = p.dados.fonte });
+                        fontesEncontros.Add(new FonteEncontro { id = p.dados.id, titulo = p.dados.nome, lugar = r.dados.nome, fonte = p.dados.fonte, regiao = r.dados.id });
             }
 
             return fontesEncontros;
@@ -676,12 +682,13 @@ namespace MemoriasTecidas.MundoV2
             TerminarRolagemUI();
             var escolhida = lista.Find(f => f.id == fonteSelecionada);
             Fundo(new Rect(434, 252, 784, 378), papelUI);
-            TextoTecido(new Rect(460, 272, 730, 34), escolhida.titulo, 24, textoPapelUI, true);
-            TextoTecido(new Rect(460, 312, 730, 18), (escolhida.lugar ?? "").ToUpperInvariant(), 12, terracotaUI, true);
-            LosangoCompacta(new Rect(460, 352, 10, 10), ouro);
-            TextoTecido(new Rect(478, 348, 700, 18), "FONTE", 12, terracotaUI, true);
+            ImagemRegistroUI(new Rect(946, 274, 244, 152), escolhida.regiao, escolhida.id);
+            TextoTecido(new Rect(460, 272, 460, 62), escolhida.titulo, 24, textoPapelUI, true);
+            TextoTecido(new Rect(460, 342, 460, 18), (escolhida.lugar ?? "").ToUpperInvariant(), 12, terracotaUI, true);
+            LosangoCompacta(new Rect(460, 412, 10, 10), ouro);
+            TextoTecido(new Rect(478, 408, 440, 18), "FONTE", 12, terracotaUI, true);
             float altura = AlturaTecido(escolhida.fonte, 700, 19);
-            rolagemDetalhe = IniciarRolagemUI(new Rect(460, 376, 730, 186), rolagemDetalhe, new Rect(0, 0, 704, Mathf.Max(186, altura)));
+            rolagemDetalhe = IniciarRolagemUI(new Rect(460, 440, 730, 126), rolagemDetalhe, new Rect(0, 0, 704, Mathf.Max(126, altura)));
             TextoTecido(new Rect(0, 0, 700, altura), escolhida.fonte, 19, textoPapelUI);
             TerminarRolagemUI();
             TextoTecido(new Rect(460, 576, 730, 38), "Os diálogos e as atividades são adaptações ficcionais e didáticas. As referências completas estão em Sobre o jogo › Créditos e referências.", 12, AlfaTecido(textoPapelUI, .8f));
@@ -701,8 +708,11 @@ namespace MemoriasTecidas.MundoV2
                 bool sel = p.id == pessoaSelecionada;
                 Rect r = new Rect(0, i * 66, 324, 56);
                 Fundo(r, sel ? tinta : papelUI);
-                TextoTecido(new Rect(14, r.y + 10, 296, 24), p.nome, 17, sel ? textoSuperficieUI : textoPapelUI, true);
-                TextoTecido(new Rect(14, r.y + 35, 296, 15), estado.Tem(p.evento) ? "ENCONTRO REGISTRADO" : "A CONHECER", 10, sel ? acentoTextoUI : terracotaUI, true);
+                var pontoLista = PontoTecido(p.regiao, p.id);
+                if (pontoLista != null && pontoLista.retrato != null)
+                    DesenharRetratoTecido(new Rect(8, r.y + 4, 46, 48), pontoLista.retrato, pontoLista.recorteRosto);
+                TextoTecido(new Rect(66, r.y + 10, 248, 24), p.nome, 17, sel ? textoSuperficieUI : textoPapelUI, true);
+                TextoTecido(new Rect(66, r.y + 35, 248, 15), estado.Tem(p.evento) ? "ENCONTRO REGISTRADO" : "A CONHECER", 10, sel ? acentoTextoUI : terracotaUI, true);
                 if (AcaoTecido(r, "pessoa:" + p.id))
                 {
                     pessoaSelecionada = p.id;

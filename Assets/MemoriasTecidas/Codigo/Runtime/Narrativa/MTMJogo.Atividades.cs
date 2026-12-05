@@ -233,7 +233,12 @@ namespace MemoriasTecidas.MundoV2
                 Rect r = new Rect(0, i * 74, 324, 64);
                 bool sel = p.id == pistaSelecionadaRoteiro;
                 Fundo(r, sel ? tinta : papelUI);
-                TextoTecido(new Rect(14, r.y + 10, 296, 44), p.ordem.ToString("00") + " · " + p.titulo, 16, sel ? textoSuperficieUI : textoPapelUI, true);
+                var mini = ImagemPista(p.id);
+                if (mini != null)
+                    GUI.DrawTexture(new Rect(8, r.y + 6, 52, 52), mini, ScaleMode.ScaleToFit, true);
+                else
+                    IconeTecido("diario", new Rect(16, r.y + 14, 36, 36), acentoTextoUI);
+                TextoTecido(new Rect(70, r.y + 10, 244, 44), p.ordem.ToString("00") + " · " + p.titulo, 16, sel ? textoSuperficieUI : textoPapelUI, true);
                 if (AcaoTecido(r, "pista:" + p.id))
                 {
                     pistaSelecionadaRoteiro = p.id;
@@ -244,11 +249,17 @@ namespace MemoriasTecidas.MundoV2
             TerminarRolagemUI();
             var escolhido = lista.Find(p => p.id == pistaSelecionadaRoteiro);
             Fundo(new Rect(434, 252, 784, 378), papelUI);
-            TextoTecido(new Rect(460, 272, 730, 50), escolhido.titulo, 25, textoPapelUI, true);
-            TextoTecido(new Rect(460, 326, 730, 24), escolhido.lugar, 15, terracotaUI, true);
-            float h = AlturaTecido(escolhido.texto, 700, 20);
-            rolagemDetalhe = IniciarRolagemUI(new Rect(460, 370, 730, 178), rolagemDetalhe, new Rect(0, 0, 704, Mathf.Max(178, h)));
-            TextoTecido(new Rect(0, 0, 700, h), escolhido.texto, 20, textoPapelUI);
+            var imagemPista = ImagemPista(escolhido.id);
+            Fundo(new Rect(460, 274, 230, 278), tinta);
+            if (imagemPista != null)
+                GUI.DrawTexture(new Rect(474, 288, 202, 250), imagemPista, ScaleMode.ScaleToFit, true);
+            else
+                IconeTecido("diario", new Rect(530, 368, 90, 90), acentoTextoUI);
+            TextoTecido(new Rect(716, 272, 474, 60), escolhido.titulo, 24, textoPapelUI, true);
+            TextoTecido(new Rect(716, 336, 474, 24), escolhido.lugar, 15, terracotaUI, true);
+            float h = AlturaTecido(escolhido.texto, 446, 18);
+            rolagemDetalhe = IniciarRolagemUI(new Rect(716, 370, 474, 182), rolagemDetalhe, new Rect(0, 0, 450, Mathf.Max(182, h)));
+            TextoTecido(new Rect(0, 0, 446, h), escolhido.texto, 18, textoPapelUI);
             TerminarRolagemUI();
             TextoTecido(new Rect(460, 576, 730, 38), "Pista ficcional da investigação. O significado final do símbolo ainda não foi revelado.", 13, terracotaUI);
         }
@@ -286,12 +297,14 @@ namespace MemoriasTecidas.MundoV2
             TerminarRolagemUI();
             var registro = etapas.Find(e => e.eventos[0] == registroSelecionadoRoteiro);
             Fundo(new Rect(434, 252, 784, 378), papelUI);
-            TextoTecido(new Rect(460, 270, 730, 52), registro.texto, 23, textoPapelUI, true);
+            ImagemRegistroUI(new Rect(460, 274, 244, 152), registro.regiao, registro.ponto);
+            TextoTecido(new Rect(728, 270, 462, 88), registro.texto, 22, textoPapelUI, true);
+            TextoTecido(new Rect(728, 366, 462, 22), NomeCurtoTecido(registro.regiao), 14, terracotaUI, true);
             string conteudo = registro.registro + "\n\n" + string.Join("\n\n", registro.falas ?? new string[0]);
             if (registro.falasConclusao != null && registro.falasConclusao.Length > 0)
                 conteudo += "\n\n" + string.Join("\n\n", registro.falasConclusao);
             float altura = AlturaTecido(conteudo, 700, 18);
-            rolagemDetalhe = IniciarRolagemUI(new Rect(460, 338, 730, 204), rolagemDetalhe, new Rect(0, 0, 704, Mathf.Max(204, altura)));
+            rolagemDetalhe = IniciarRolagemUI(new Rect(460, 440, 730, 112), rolagemDetalhe, new Rect(0, 0, 704, Mathf.Max(112, altura)));
             TextoTecido(new Rect(0, 0, 700, altura), conteudo, 18, textoPapelUI);
             TerminarRolagemUI();
             // A fonte do encontro em que a etapa acontece (a mesma da aba Fontes); sem ela, a assinatura do roteiro.

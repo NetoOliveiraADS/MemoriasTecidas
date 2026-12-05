@@ -171,7 +171,7 @@ namespace MemoriasTecidas.MundoV2
                 Fundo(r, ativo ? tinta : papelUI);
                 BordaTecido(r, ativo ? ouro : AlfaTecido(tinta, .15f), ativo ? 2 : 1);
                 Fundo(new Rect(r.x + 12, r.y + 12, 56, 56), ativo ? profundoUI : algodaoUI);
-                IconeTecido(item.id, new Rect(r.x + 16, r.y + 16, 48, 48), ativo ? acentoTextoUI : destaque);
+                ItemIlustradoUI(item.id, new Rect(r.x + 10, r.y + 10, 60, 60), ativo ? acentoTextoUI : destaque);
                 TextoTecido(new Rect(r.x + 100, r.y + 19, 90, 28), qtd.ToString("00"), 25, ativo ? textoSuperficieUI : textoPapelUI, true, TextAnchor.MiddleRight);
                 TextoTecido(new Rect(r.x + 78, r.y + 51, 112, 16), qtd == 0 ? "A REUNIR" : CategoriaBolsaTecido(item.categoria), 9, ativo ? acentoTextoUI : terracotaUI, true, TextAnchor.MiddleRight);
                 TextoTecido(new Rect(r.x + 14, r.y + 80, 180, 44), item.nome, 16, ativo ? textoSuperficieUI : textoPapelUI, true);
@@ -190,7 +190,7 @@ namespace MemoriasTecidas.MundoV2
             TextoTecido(new Rect(796, 224, 390, 18), CategoriaBolsaTecido(selecionado.categoria) + "  /  OBJETOS QUE CONTAM HISTÓRIAS", 10, acentoTextoUI, true);
             Fundo(new Rect(796, 258, 84, 84), profundoUI);
             CosturaTecido(new Rect(796, 258, 84, 84), AlfaTecido(ouro, .3f));
-            IconeTecido(selecionado.id, new Rect(805, 267, 66, 66), acentoTextoUI);
+            ItemIlustradoUI(selecionado.id, new Rect(797, 259, 82, 82), acentoTextoUI);
             TextoTecido(new Rect(900, 260, 292, 52), selecionado.nome, 22, textoSuperficieUI, true);
             int quantidade = MTMTrama.Quantidade(estado, selecionado.id), necessario = MTMAutoriaRoteiro.Receita(selecionado.id);
             string uso = necessario > 0 ? (estado.rede ? "Já teceu sua rede" : quantidade + " / " + necessario + " para a rede") : quantidade + " na bolsa";
@@ -236,7 +236,7 @@ namespace MemoriasTecidas.MundoV2
                 Rect r = new Rect(60 + i * 232, 300, 216, 192);
                 PainelTecido(r, prontoItem ? tinta : papelUI);
                 NoTecido(new Vector2(r.center.x, r.y), terracotaUI, 4);
-                IconeTecido(ids[i], new Rect(r.x + 76, r.y + 20, 64, 64), prontoItem ? acentoTextoUI : terracotaUI);
+                ItemIlustradoUI(ids[i], new Rect(r.x + 62, r.y + 10, 92, 92), prontoItem ? acentoTextoUI : terracotaUI);
                 TextoTecido(new Rect(r.x + 14, r.y + 101, 188, 43), item == null ? ids[i] : item.nome, 18, prontoItem ? textoSuperficieUI : textoPapelUI, true, TextAnchor.MiddleCenter);
                 TextoTecido(new Rect(r.x + 14, r.y + 151, 188, 24), estado.rede ? "TECIDO NA REDE" : qtd + " / " + precisa + (prontoItem ? "  ·  PRONTO" : "  ·  FALTA"), 13, prontoItem ? acentoTextoUI : terracotaUI, true, TextAnchor.MiddleCenter);
             }
@@ -321,7 +321,12 @@ namespace MemoriasTecidas.MundoV2
             }
 
             TextoTecido(new Rect(460, 268, 730, 18), MTMAutoriaRoteiro.Capitulo(escolhida).ToUpperInvariant(), 11, terracotaUI, true);
-            TextoTecido(new Rect(460, 298, 730, 63), escolhida.titulo, 25, textoPapelUI, true);
+            TextoTecido(new Rect(460, 298, 540, 63), escolhida.titulo, 25, textoPapelUI, true);
+            if (escolhida.etapas.Length > 0)
+            {
+                var proxima = Array.Find(escolhida.etapas, e => !MTMTrama.Concluida(estado, e)) ?? escolhida.etapas[0];
+                ImagemRegistroUI(new Rect(1016, 264, 174, 98), proxima.regiao, "");
+            }
             int feitas = MTMTrama.Progresso(estado, escolhida);
             NosProgressoTecido(new Rect(464, 374, 492, 12), feitas, escolhida.etapas.Length, ouro, AlfaTecido(claroUI, .3f));
             TextoTecido(new Rect(978, 368, 212, 24), feitas + " / " + escolhida.etapas.Length + " nós tecidos", 13, textoPapelUI, true, TextAnchor.MiddleRight);

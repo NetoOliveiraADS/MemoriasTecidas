@@ -289,6 +289,7 @@ namespace MemoriasTecidas.MundoV2
                 if (f != null)
                     Destroy(f.gameObject);
             fogueirasConfronto.Clear();
+            acendeuFogueira.Clear();
             inimigoConfronto = null;
             desenhoInimigo = sombraInimigo = null;
             quadrosLenda = null;
@@ -792,9 +793,28 @@ namespace MemoriasTecidas.MundoV2
                 go.transform.SetParent(regiao.transform, false);
                 go.transform.position = new Vector3(centroConfronto.x + f[i].x, centroConfronto.y + f[i].y, 0f);
                 var desenho = go.AddComponent<SpriteRenderer>();
-                desenho.sprite = SpriteFogueira(false);
-                desenho.spriteSortPoint = SpriteSortPoint.Pivot;
-                go.AddComponent<MTMOrdemY>();
+                var pintada = ArteFogueiraApagada();
+                if (pintada != null)
+                {
+                    // A roda de pedras é chão: fica sempre atrás de quem pisa perto dela.
+                    desenho.sprite = pintada;
+                    desenho.sortingOrder = Mathf.Clamp(Mathf.RoundToInt(-(go.transform.position.y + .6f) * 100f), -28000, 28000);
+                    var chama = new GameObject("Chama") { hideFlags = HideFlags.DontSave };
+                    chama.transform.SetParent(go.transform, false);
+                    chama.transform.localPosition = new Vector3(0f, -.1f, 0f);
+                    var desenhoChama = chama.AddComponent<SpriteRenderer>();
+                    desenhoChama.sprite = ArteChamaFogueira() ?? SpriteChamaFogueira();
+                    desenhoChama.enabled = false;
+                    chama.AddComponent<MTMOrdemY>();
+                    CriarFaiscas(go.transform, desenhoChama);
+                }
+                else
+                {
+                    desenho.sprite = SpriteFogueira(false);
+                    desenho.spriteSortPoint = SpriteSortPoint.Pivot;
+                    go.AddComponent<MTMOrdemY>();
+                }
+
                 fogueirasConfronto.Add(desenho);
             }
         }
@@ -808,8 +828,46 @@ namespace MemoriasTecidas.MundoV2
             {
                 bool acesa = sessaoConfronto.Fase != MTMFaseConfronto.Cerco || sessaoConfronto.Acesas.Contains(i);
                 float chama = acesa && !reduzir ? 1f + .07f * Mathf.Sin(Time.unscaledTime * 11f + i * 1.7f) : 1f;
-                fogueirasConfronto[i].sprite = SpriteFogueira(acesa);
-                fogueirasConfronto[i].transform.localScale = new Vector3(1f, chama, 1f);
+                var f = fogueirasConfronto[i];
+                if (f == null)
+                    continue;
+                if (f.transform.childCount > 0)
+                {
+                    // Arte pintada: as pedras e a lenha ficam paradas; só a chama tremula.
+                    var desenhoChama = f.transform.GetChild(0).GetComponent<SpriteRenderer>();
+                    var faiscas = f.transform.childCount > 1 ? f.transform.GetChild(1).GetComponent<ParticleSystem>() : null;
+                    // Ao acender, a chama nasce baixa e dá um sopro antes de assentar, soltando um punhado de faíscas.
+                    if (acesa && !desenhoChama.enabled)
+                    {
+                        acendeuFogueira[i] = Time.unscaledTime;
+                        if (faiscas != null && !reduzir)
+                            faiscas.Emit(14);
+                    }
+
+                    desenhoChama.enabled = acesa;
+                    float sopro = 1f, desde;
+                    if (!reduzir && acendeuFogueira.TryGetValue(i, out desde))
+                    {
+                        float t = (Time.unscaledTime - desde) / .45f;
+                        if (t < 1f)
+                            sopro = .2f + .8f * (1f - (1f - t) * (1f - t) * (1f - t)) + .2f * Mathf.Sin(Mathf.PI * t);
+                    }
+
+                    float balanco = acesa && !reduzir ? 2.2f * Mathf.Sin(Time.unscaledTime * 6.3f + i * 2.3f) + 1.1f * Mathf.Sin(Time.unscaledTime * 13.7f + i) : 0f;
+                    desenhoChama.transform.localScale = new Vector3((2f - chama) * Mathf.Min(1f, sopro), chama * sopro, 1f);
+                    desenhoChama.transform.localRotation = Quaternion.Euler(0f, 0f, balanco);
+                    if (faiscas != null)
+                    {
+                        var emissao = faiscas.emission;
+                        emissao.enabled = acesa && !reduzir;
+                        faiscas.GetComponent<ParticleSystemRenderer>().sortingOrder = desenhoChama.sortingOrder + 1;
+                    }
+
+                    continue;
+                }
+
+                f.sprite = SpriteFogueira(acesa);
+                f.transform.localScale = new Vector3(1f, chama, 1f);
             }
         }
 
@@ -1092,6 +1150,137 @@ namespace MemoriasTecidas.MundoV2
             var sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(.5f, 0f), h / alturaMundo);
             sprite.hideFlags = HideFlags.DontSave;
             return sprite;
+        }
+
+        // Roda de pedras com lenha e a chama (artes pintadas); sem elas, volta a fogueira desenhada por código.
+        private Sprite arteFogueiraApagada, arteChamaFogueira, chamaFogueira;
+        private bool arteFogueiraProcurada, arteChamaProcurada;
+        private Material materialFaiscas;
+        private readonly Dictionary<int, float> acendeuFogueira = new Dictionary<int, float>();
+
+        private Sprite ArteChamaFogueira()
+        {
+            if (!arteChamaProcurada)
+            {
+                arteChamaProcurada = true;
+                arteChamaFogueira = Resources.Load<Sprite>("MemoriasTecidas/Lendas/chama_fogueira");
+            }
+
+            return arteChamaFogueira;
+        }
+
+        // Faíscas que sobem da fogueira acesa, ondulando no ar e sumindo.
+        private void CriarFaiscas(Transform fogueira, SpriteRenderer chama)
+        {
+            var go = new GameObject("Faiscas") { hideFlags = HideFlags.DontSave };
+            go.transform.SetParent(fogueira, false);
+            go.transform.localPosition = new Vector3(0f, .25f, 0f);
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.loop = true;
+            main.useUnscaledTime = true;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(1f, 1.9f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(.45f, 1.05f);
+            main.startSize = new ParticleSystem.MinMaxCurve(.07f, .13f);
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, .95f, .7f), new Color(1f, .62f, .2f));
+            main.gravityModifier = -.04f;
+            main.maxParticles = 48;
+            var emissao = ps.emission;
+            emissao.rateOverTime = 9f;
+            emissao.enabled = false;
+            var forma = ps.shape;
+            forma.shapeType = ParticleSystemShapeType.Cone;
+            forma.angle = 16f;
+            forma.radius = .16f;
+            forma.rotation = new Vector3(-90f, 0f, 0f);
+            var ruido = ps.noise;
+            ruido.enabled = true;
+            ruido.strength = .35f;
+            ruido.frequency = 1.1f;
+            ruido.scrollSpeed = .6f;
+            var cor = ps.colorOverLifetime;
+            cor.enabled = true;
+            var some = new Gradient();
+            some.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(new Color(1f, .5f, .2f), 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, .08f), new GradientAlphaKey(.8f, .6f), new GradientAlphaKey(0f, 1f) });
+            cor.color = some;
+            var tamanho = ps.sizeOverLifetime;
+            tamanho.enabled = true;
+            tamanho.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, .3f));
+            // Shader próprio (Resources/MemoriasTecidas/Faisca): o de sprite não desenha partículas.
+            if (materialFaiscas == null)
+            {
+                var shader = Resources.Load<Shader>("MemoriasTecidas/Faisca");
+                if (shader == null)
+                {
+                    Destroy(go);
+                    return;
+                }
+
+                materialFaiscas = new Material(shader) { name = "Faiscas", hideFlags = HideFlags.DontSave };
+            }
+
+            var desenho = go.GetComponent<ParticleSystemRenderer>();
+            desenho.sharedMaterial = materialFaiscas;
+            desenho.sortingOrder = chama.sortingOrder + 1;
+            ps.Play();
+        }
+
+        private Sprite ArteFogueiraApagada()
+        {
+            if (!arteFogueiraProcurada)
+            {
+                arteFogueiraProcurada = true;
+                arteFogueiraApagada = Resources.Load<Sprite>("MemoriasTecidas/Lendas/fogueira_apagada");
+            }
+
+            return arteFogueiraApagada;
+        }
+
+        // Só a chama, para pôr em cima da lenha pintada: gota com miolo claro e duas línguas menores.
+        private Sprite SpriteChamaFogueira()
+        {
+            if (chamaFogueira != null)
+                return chamaFogueira;
+            const int w = 64, h = 96;
+            var pixels = new Color[w * h];
+            Action<float, float, float, float, float> lingua = (cx, base0, altura, larguraMax, curva) =>
+            {
+                for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++)
+                    {
+                        float t = (y - base0) / altura;
+                        if (t < 0f || t > 1f)
+                            continue;
+                        float largura = larguraMax * Mathf.Pow(Mathf.Sin(Mathf.PI * Mathf.Pow(t, .55f)), .85f);
+                        float d = Mathf.Abs(x - cx - curva * Mathf.Sin(t * 4.5f) * t) / Mathf.Max(.01f, largura);
+                        if (d >= 1f)
+                            continue;
+                        var antes = pixels[y * w + x];
+                        Color cor = new Color(.85f, .20f, .06f, 1f);
+                        cor = Color.Lerp(cor, new Color(1f, .56f, .12f, 1f), Mathf.Clamp01((.8f - d) * 3f) * (1f - t * .35f));
+                        cor = Color.Lerp(cor, new Color(1f, .92f, .62f, 1f), Mathf.Clamp01((.4f - d - t * .3f) * 4f));
+                        float a = Mathf.Clamp01((1f - d) * 3f) * Mathf.Clamp01((1f - t) * 4f + .2f);
+                        // Mistura "por cima" de verdade: a borda some no transparente sem escurecer.
+                        float saida = a + antes.a * (1f - a);
+                        if (saida <= 0f)
+                            continue;
+                        var nova = (cor * a + antes * antes.a * (1f - a)) / saida;
+                        nova.a = saida;
+                        pixels[y * w + x] = nova;
+                    }
+            };
+            lingua(20f, 6f, 60f, 11f, -3f);
+            lingua(44f, 6f, 54f, 10f, 3f);
+            lingua(32f, 2f, 92f, 19f, 2.5f);
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = "Fogueira_chama", hideFlags = HideFlags.DontSave, filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            tex.SetPixels(pixels);
+            tex.Apply(false, true);
+            chamaFogueira = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(.5f, .02f), 92f);
+            chamaFogueira.hideFlags = HideFlags.DontSave;
+            return chamaFogueira;
         }
 
         // Fogueira desenhada por código: lenha cruzada e, quando acesa, chama e clarão.

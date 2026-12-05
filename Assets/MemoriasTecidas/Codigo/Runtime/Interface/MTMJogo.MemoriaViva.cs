@@ -23,6 +23,8 @@ namespace MemoriasTecidas.MundoV2
         private readonly Dictionary<string, MTMFotoViva> fotosPorPonto = new Dictionary<string, MTMFotoViva>();
         private readonly Dictionary<string, MTMEntrevistaViva> entrevistasPorPonto = new Dictionary<string, MTMEntrevistaViva>();
         private readonly Dictionary<MTMPonto, SpriteRenderer> marcadoresVivos = new Dictionary<MTMPonto, SpriteRenderer>();
+        // Entrevistas: o ponto acompanha a pessoa quando ela anda (o desenho dela, não o lugar de onde saiu).
+        private readonly Dictionary<MTMPonto, KeyValuePair<Transform, Vector3>> pessoasVivas = new Dictionary<MTMPonto, KeyValuePair<Transform, Vector3>>();
         private readonly List<SomVivoCena> sonsVivos = new List<SomVivoCena>();
         private readonly Dictionary<string, float> escutaAcumulada = new Dictionary<string, float>();
         private Texture2D anelVivo, marcadorVivo;
@@ -95,7 +97,7 @@ namespace MemoriasTecidas.MundoV2
                 {
                     if (!RequerConhecido(e.id, e.requer, eventosDaTrama))
                         continue;
-                    var ponto = CriarPontoVivo(e.regiao, e.npc, e.dx, e.dy, PrefixoPontoVivo + e.id, e.titulo);
+                    var ponto = CriarPontoVivo(e.regiao, e.npc, e.dx, e.dy, PrefixoPontoVivo + e.id, e.titulo, true);
                     if (ponto != null)
                         entrevistasPorPonto[ponto.dados.id] = e;
                 }
@@ -124,7 +126,7 @@ namespace MemoriasTecidas.MundoV2
             return false;
         }
 
-        private MTMPonto CriarPontoVivo(string regiaoId, string ancoraId, float dx, float dy, string idPonto, string nome)
+        private MTMPonto CriarPontoVivo(string regiaoId, string ancoraId, float dx, float dy, string idPonto, string nome, bool pessoa = false)
         {
             var regiao = RegiaoTecido(regiaoId);
             var ancora = PontoTecido(regiaoId, ancoraId);
@@ -143,9 +145,21 @@ namespace MemoriasTecidas.MundoV2
             var marcador = new GameObject("Marcador") { hideFlags = HideFlags.DontSave };
             marcador.transform.SetParent(go.transform, false);
             marcador.transform.localPosition = new Vector3(0f, .9f, 0f);
+            if (pessoa)
+            {
+                // O losango fica sobre a cabeça da pessoa (e não solto no chão ao lado), e tudo anda com ela.
+                var ator = ancora.GetComponentInChildren<MTMAtorV22>(true);
+                Transform corpoPessoa = ator != null ? ator.transform : ancora.transform;
+                var desvio = new Vector3(dx, dy, 0f);
+                go.transform.position = corpoPessoa.position + desvio;
+                marcador.transform.localPosition = new Vector3(-dx, -dy + 2.25f, 0f);
+                pessoasVivas[ponto] = new KeyValuePair<Transform, Vector3>(corpoPessoa, desvio);
+            }
             var desenho = marcador.AddComponent<SpriteRenderer>();
             desenho.sprite = SpriteMarcadorVivo();
-            marcador.AddComponent<MTMOrdemY>();
+            // Sobre a cabeça, fica na frente da pessoa (ver AtualizarMarcadoresVivos); os outros, pela altura.
+            if (!pessoa)
+                marcador.AddComponent<MTMOrdemY>();
             marcadoresVivos[ponto] = desenho;
             var lista = new List<MTMPonto>(regiao.pontos ?? new MTMPonto[0]);
             lista.Add(ponto);
@@ -509,43 +523,72 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
 
-            Fundo(new Rect(0, 0, 1280, 720), new Color(.16f, .12f, .09f, .60f));
-            PainelTecido(new Rect(28, 32, 1224, 656), algodaoUI);
-            Fundo(new Rect(28, 32, 1224, 120), tinta);
-            TextoTecido(new Rect(58, 50, 1000, 22), "MEMÓRIA VIVA  /  ENTREVISTA", 13, acentoTextoUI, true);
-            TextoTecido(new Rect(58, 80, 1050, 40), ResumoHUDClaroUI(e.titulo, 1050, 40, 28), 28, textoSuperficieUI, true);
-            TextoTecido(new Rect(58, 122, 1050, 22), ResumoHUDClaroUI("Fonte: " + e.fonte, 1050, 22, 13), 13, AlfaTecido(textoSuperficieUI, .85f));
-            TramaFaixa(new Rect(28, 152, 1224, 8));
-            if (BotaoTecido(new Rect(1094, 54, 130, 38), "Sair") && quadroDaAcao != Time.frameCount)
+            // Fundo: a arte da conversa (Interface/Fundos/<id>) ou, sem ela, o lugar onde a pessoa está.
+            Rect tela = TelaInteiraUI();
+            var arteFundo = ArteInterface("Interface/Fundos/" + e.id);
+            bool fundoProprio = arteFundo != null;
+            if (!fundoProprio)
+                arteFundo = ImagemLugar(e.regiao);
+            Fundo(tela, new Color(.16f, .12f, .09f, 1f));
+            ImagemCheiaUI(tela, arteFundo);
+            if (!fundoProprio)
+                Fundo(tela, new Color(.1f, .06f, .03f, .62f));
+            Color escuro = new Color(.13f, .09f, .06f, .94f);
+            PainelTecido(new Rect(40, 22, 1200, 94), escuro);
+            TextoTecido(new Rect(64, 32, 900, 20), "MEMÓRIA VIVA  ·  ENTREVISTA", 13, acentoTextoUI, true);
+            TextoTecido(new Rect(64, 54, 1000, 36), ResumoHUDClaroUI(e.titulo, 1000, 36, 26), 26, textoSuperficieUI, true);
+            TextoTecido(new Rect(64, 92, 1000, 18), ResumoHUDClaroUI("Fonte: " + e.fonte, 1000, 18, 12), 12, AlfaTecido(textoSuperficieUI, .85f));
+            if (BotaoTecido(new Rect(1112, 40, 108, 38), "Sair") && quadroDaAcao != Time.frameCount)
             {
                 FecharMemoriaViva();
                 return;
             }
 
-            Fundo(new Rect(58, 178, 700, 334), papelUI);
-            string texto = transcricaoViva.Length == 0 ? "Escolha o que perguntar. Cada resposta muda a confiança entre vocês." : string.Join("\n\n", transcricaoViva);
-            float altura = AlturaTecido(texto, 660, 18);
-            rolagemDetalhe = IniciarRolagemUI(new Rect(78, 194, 668, 302), rolagemDetalhe, new Rect(0, 0, 660, Mathf.Max(302, altura)));
-            TextoTecido(new Rect(0, 0, 660, altura), texto, 18, textoPapelUI);
-            TerminarRolagemUI();
-            Fundo(new Rect(782, 178, 436, 334), papelUI);
-            TextoTecido(new Rect(806, 194, 390, 26), "Confiança", 20, textoPapelUI, true);
+            // O retrato e a confiança: um ponto de bordado aceso para cada passo.
+            var pessoa = PontoTecido(e.regiao, e.id.Replace("entrevista_", "npc_"));
+            Rect quadro = new Rect(58, 140, 290, 290);
+            Fundo(new Rect(quadro.x + 5, quadro.y + 8, quadro.width, quadro.height), new Color(0f, 0f, 0f, .4f));
+            Fundo(CrescerRede(quadro, 5f), new Color(.93f, .87f, .74f, 1f));
+            Fundo(quadro, tinta);
+            var lugar = ImagemLugar(e.regiao);
+            if (lugar != null)
+                ImagemCheiaUI(quadro, lugar, .35f);
+            if (pessoa != null && pessoa.retrato != null)
+                DesenharRetratoTecido(CrescerRede(quadro, -8f), pessoa.retrato, pessoa.recorteRosto);
+            else
+                IconeTecido("pessoa", new Rect(quadro.center.x - 60, quadro.center.y - 60, 120, 120), acentoTextoUI);
+            PainelTecido(new Rect(48, 446, 310, 72), escuro);
+            TextoTecido(new Rect(66, 452, 130, 28), "Confiança", 16, claroUI, true, TextAnchor.MiddleLeft);
             for (int i = 0; i < MTMSessaoEntrevista.ConfiancaMaxima; i++)
             {
-                Rect pip = new Rect(806 + i * 52, 230, 44, 18);
-                Fundo(pip, i < s.Confianca ? ouro : AlfaTecido(textoPapelUI, .18f));
+                var antes = GUI.matrix;
+                Vector2 c = new Vector2(212 + i * 42, 466);
+                GUIUtility.RotateAroundPivot(45f, c);
+                Fundo(new Rect(c.x - 11, c.y - 11, 22, 22), i < s.Confianca ? ouro : new Color(.36f, .27f, .19f, 1f));
+                GUI.matrix = antes;
             }
 
-            TextoTecido(new Rect(806, 262, 390, 26), "Perguntas restantes: " + s.Restantes, 16, textoPapelUI, true);
+            TextoTecido(new Rect(66, 486, 280, 24), "Perguntas restantes: " + s.Restantes, 14, claroUI, false, TextAnchor.MiddleLeft);
+
+            // A conversa, num balão ao lado do retrato.
+            Rect balao = new Rect(392, 135, 840, 383);
+            Fundo(new Rect(balao.x + 4, balao.y + 7, balao.width, balao.height), new Color(0f, 0f, 0f, .4f));
+            PainelTecido(balao, escuro);
+            bool inicio = transcricaoViva.Length == 0;
+            string texto = inicio ? "Escolha o que perguntar. Cada resposta muda a confiança entre vocês." : string.Join("\n\n", transcricaoViva);
+            float altura = AlturaTecido(texto, 770, 21);
+            rolagemDetalhe = IniciarRolagemUI(new Rect(424, 162, 788, 270), rolagemDetalhe, new Rect(0, 0, 776, Mathf.Max(270, altura)));
+            TextoTecido(new Rect(0, 0, 770, altura), texto, 21, claroUI);
+            TerminarRolagemUI();
             string dica = "Algumas perguntas só surgem quando a pessoa confia em você. Escutar em silêncio também conta.";
             if (s.PedemMaisConfianca() > 0)
                 dica = "Ainda há algo que parece não ser o momento de perguntar. Mais confiança pode abrir essa conversa.";
-            float alturaDica = Mathf.Max(80, AlturaTecido(dica, 390, 15));
-            TextoTecido(new Rect(806, 300, 390, alturaDica), dica, 15, textoPapelUI);
+            Fundo(new Rect(424, 450, 776, 1), AlfaTecido(ouro, .4f));
+            TextoTecido(new Rect(424, 458, 776, 48), dica, 14, acentoTextoUI, false, TextAnchor.MiddleLeft);
             if (s.Encerrada)
             {
-                TextoTecido(new Rect(58, 524, 1160, 26), "A conversa chegou ao fim.", 18, textoPapelUI, true);
-                if (BotaoTecido(new Rect(58, 560, 1160, 56), "Encerrar a conversa  →", true) && quadroDaAcao != Time.frameCount)
+                TextoTecido(new Rect(58, 528, 1160, 26), "A conversa chegou ao fim.", 18, claroUI, true);
+                if (BotaoTecido(new Rect(58, 562, 1160, 56), "Encerrar a conversa  →", true) && quadroDaAcao != Time.frameCount)
                 {
                     quadroDaAcao = Time.frameCount;
                     ConcluirEntrevistaViva();
@@ -556,7 +599,7 @@ namespace MemoriasTecidas.MundoV2
                 var opcoes = OpcoesVivas();
                 for (int i = 0; i < opcoes.Count; i++)
                 {
-                    Rect r = new Rect(58 + i % 2 * 592, 530 + i / 2 * 62, 576, 54);
+                    Rect r = new Rect(48 + i % 2 * 598, 536 + i / 2 * 62, 586, 54);
                     if (BotaoTecido(r, (i + 1) + " · " + opcoes[i].texto) && quadroDaAcao != Time.frameCount)
                     {
                         EscolherEntrevistaViva(i);
@@ -565,7 +608,8 @@ namespace MemoriasTecidas.MundoV2
                 }
             }
 
-            TextoTecido(new Rect(58, 662, 1160, 20), "Teclas 1 a 4 escolhem. Esc sai sem concluir; nada é perdido, você pode recomeçar.", 12, AlfaTecido(textoPapelUI, .8f));
+            PainelTecido(new Rect(290, 672, 700, 30), escuro, false);
+            TextoTecido(new Rect(290, 676, 700, 22), "Teclas 1 a 4 escolhem. Esc sai sem concluir; nada é perdido, você pode recomeçar.", 12, claroUI, false, TextAnchor.MiddleCenter);
         }
 
         // ---------- modo escuta ----------
@@ -579,6 +623,14 @@ namespace MemoriasTecidas.MundoV2
         {
             bool reduzir = apresentacao != null && apresentacao.reduzirMovimento;
             float pulso = reduzir ? 1f : 1f + .12f * Mathf.Sin(Time.unscaledTime * 3.2f);
+            foreach (var par in pessoasVivas)
+                if (par.Key != null && par.Value.Key != null)
+                {
+                    par.Key.transform.position = par.Value.Key.position + par.Value.Value;
+                    SpriteRenderer marca;
+                    if (marcadoresVivos.TryGetValue(par.Key, out marca) && marca != null)
+                        marca.sortingOrder = Mathf.Clamp(Mathf.RoundToInt(-par.Value.Key.position.y * 100f), -28000, 28000) + 5;
+                }
             foreach (var par in marcadoresVivos)
             {
                 var ponto = par.Key;
@@ -678,8 +730,8 @@ namespace MemoriasTecidas.MundoV2
                 // Junto dos atalhos, como mais uma tecla; recua quando o Neto anda.
                 float a = alfaAtalhosHUD;
                 float largura = 24f + 8f + LarguraTextoHUD("Escutar", 13, true);
-                // À noite a lanterna vira a quarta tecla (ver AtalhosHUD); o "Escutar" fica à esquerda dela.
-                int teclas = Escuridao > .05f ? 4 : 3;
+                // Depois do botão de ocultar (e, à noite, da lanterna; ver AtalhosHUD); o "Escutar" fica à esquerda dela.
+                int teclas = Escuridao > .05f ? 5 : 4;
                 float x = 1260 - teclas * 68f + 10f - 16f - largura;
                 TeclaHUD(x, 659, "L", a, 12, 22f);
                 TextoSombraHUD(new Rect(x + 30, 659, largura - 26, 22), "Escutar", 13, AlfaTecido(claro, a), true, TextAnchor.MiddleLeft);

@@ -62,6 +62,12 @@ namespace MemoriasTecidas.MundoV2
             get { return direcaoAtual; }
         }
 
+        // Só para as fotos de teste: vira o personagem parado para uma das 8 direções.
+        public void OlharPara(int direcao)
+        {
+            direcaoAtual = Mathf.Clamp(direcao, 0, 7);
+        }
+
         // Quadro exibido (direção * 4 + passo, no jogador).
         public int Quadro
         {

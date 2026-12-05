@@ -18,11 +18,14 @@ namespace MemoriasTecidas.MundoV2
         // Devolve true quando a atividade é um dos passos da rede (a tela toda é desenhada aqui).
         private bool RedeBancadaUI(MTMPuzzleTecido a)
         {
-            if (a == null || !a.id.StartsWith("rede_", StringComparison.Ordinal))
+            if (a == null || !(a.id.StartsWith("rede_", StringComparison.Ordinal) || a.id.StartsWith("tear_", StringComparison.Ordinal) || AtividadeIlustrada(a)))
                 return false;
             AcompanharPecasRede(a);
             Rect tela = TelaInteiraUI();
-            var madeira = ArteRede("fundo_bancada");
+            // Fundo próprio da atividade (Interface/Fundos/<id>); sem ele, a bancada da oficina.
+            var madeira = ArteInterface("Interface/Fundos/" + a.id);
+            if (madeira == null)
+                madeira = ArteRede("fundo_bancada");
             if (madeira != null)
                 GUI.DrawTexture(tela, madeira, ScaleMode.ScaleAndCrop, false);
             else
@@ -35,10 +38,13 @@ namespace MemoriasTecidas.MundoV2
                 switch (a.id)
                 {
                     case "rede_selecionar": BancadaSelecionar(a); break;
+                    case "tear_tutorial":
+                    case "tear_avancado":
                     case "rede_organizar": BancadaOrganizar(a); break;
                     case "rede_entrelacar": BancadaEntrelacar(a); break;
                     case "rede_montar": BancadaMontar(a); break;
                     case "rede_finalizar": BancadaFinalizar(a); break;
+                    default: BancadaIlustrada(a); break;
                 }
 
             RodapeBancada(a);
@@ -62,7 +68,7 @@ namespace MemoriasTecidas.MundoV2
             {
                 ultimaPecaRede = respostaAtividade.Count - 1;
                 inicioPecaRede = Time.unscaledTime;
-                TocarSom(a.id == "rede_organizar" || a.id == "rede_entrelacar" ? "tear_fio" : "ui_clique", .6f, .05f);
+                TocarSom(a.id == "rede_organizar" || a.id == "rede_entrelacar" || a.id.StartsWith("tear_", StringComparison.Ordinal) ? "tear_fio" : "ui_clique", .6f, .05f);
             }
             else if (respostaAtividade.Count < quantidadeNaBancada)
                 ultimaPecaRede = -1;
@@ -154,15 +160,16 @@ namespace MemoriasTecidas.MundoV2
             Rect r = new Rect(270, 18, 780, 112);
             PainelTecido(r, new Color(.13f, .09f, .06f, .94f));
             TextoTecido(new Rect(r.x + 24, r.y + 12, 500, 20), missaoAtividade.numero.ToString("00") + " · " + missaoAtividade.titulo, 13, acentoTextoUI, true);
-            TextoTecido(new Rect(r.x + 24, r.y + 32, 560, 36), a.titulo, 25, textoSuperficieUI, true);
+            TextoTecido(new Rect(r.x + 24, r.y + 32, 560, 36), a.titulo, a.titulo.Length > 32 ? 20 : 25, textoSuperficieUI, true);
             TextoTecido(new Rect(r.x + 24, r.y + 72, r.width - 48, 34), a.instrucao, 16, claroUI, false, TextAnchor.MiddleLeft);
 
             // Os cinco passos: um losango de linha para cada um.
             string[] passos = { "rede_selecionar", "rede_organizar", "rede_entrelacar", "rede_montar", "rede_finalizar" };
             int aqui = Array.IndexOf(passos, a.id);
             float x0 = r.xMax - 250f, y0 = r.y + 32f;
-            Fundo(new Rect(x0, y0 - 1f, 4 * 28f, 2f), AlfaTecido(ouro, .35f));
-            for (int i = 0; i < passos.Length; i++)
+            if (aqui >= 0)
+                Fundo(new Rect(x0, y0 - 1f, 4 * 28f, 2f), AlfaTecido(ouro, .35f));
+            for (int i = 0; aqui >= 0 && i < passos.Length; i++)
             {
                 float lado = i == aqui ? 16f : 11f;
                 Vector2 c = new Vector2(x0 + i * 28f, y0);

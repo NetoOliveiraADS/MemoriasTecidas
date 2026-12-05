@@ -20,6 +20,9 @@ namespace MemoriasTecidas.MundoV2
                 return DisponivelConfronto(p);
             if (p.dados.id == IdAmostraPrimeiroFio)
                 return aberturaMemorias != null && MTMVinculosRegiao.RegiaoAncestral(p.transform) == LocalPrimeiroFio();
+            // A procissão sai sozinha quando Neto chega perto: sem [E], que fazia o cortejo voltar ao começo.
+            if (EscoltaSemTecla(p))
+                return false;
             if (tramaTecida != null)
                 return DisponivelRoteiro(p);
             if (p.dados.noturno && (!Noite || !estado.Tem("andre")))

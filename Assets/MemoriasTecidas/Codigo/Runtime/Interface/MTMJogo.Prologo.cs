@@ -11,6 +11,9 @@ namespace MemoriasTecidas.MundoV2
         public string imagem;
         public int colunas = 1, linhas = 1, linha;
         public float de, para, chao, altura, inicio, duracao, fps = 10f;
+        // Folga transparente embaixo dos pés em cada quadro da linha (pixels da folha): o desenho desce essa
+        // folga para o pé mais baixo de cada quadro ficar sempre no chão, sem flutuar.
+        public float[] pes;
     }
 
     [Serializable]
@@ -534,7 +537,8 @@ namespace MemoriasTecidas.MundoV2
             int linha = Mathf.Clamp(c.linha, 0, linhas - 1);
             Rect uv = new Rect(quadro / (float)colunas, 1f - (linha + 1f) / linhas, 1f / colunas, 1f / linhas);
             float a = alfa * Mathf.Clamp01(p * 6f) * Mathf.Clamp01((1f - p) * 6f);
-            Rect r = new Rect(x - largura * .5f, c.chao - altura, largura, altura);
+            float folga = c.pes != null && quadro < c.pes.Length ? c.pes[quadro] * altura / (arte.height / (float)linhas) : 0f;
+            Rect r = new Rect(x - largura * .5f, c.chao - altura + folga, largura, altura);
             BrilhoAbertura(new Rect(x - largura * .42f, c.chao - 12f, largura * .84f, 22f), new Color(0f, 0f, 0f, .5f * a));
             Color antiga = GUI.color;
             // Contorno de luar (a cópia clara um pouco acima, do lado da lua) e o corpo escurecido pela noite.

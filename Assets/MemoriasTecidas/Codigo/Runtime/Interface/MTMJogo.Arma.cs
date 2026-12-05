@@ -387,6 +387,7 @@ namespace MemoriasTecidas.MundoV2
         private bool lanternaLigada = true, lanternaSemArte, avisoLanternaDado;
         private float alfaLanterna, anguloLanterna;
         private Vector2 pontaLanterna, direcaoLanterna = Vector2.down;
+        private int direcaoLanternaAnterior = -1;
 
         // A lanterna está na mão e acesa agora: a luz da noite sai do facho.
         private bool LanternaAcesa
@@ -595,8 +596,18 @@ namespace MemoriasTecidas.MundoV2
             Vector2 lente;
             bool naArte = LenteNaArte(corrida, indice, out lente);
             Vector2 mao = naArte ? lente : corrida ? MaoCorridaNeto[indice] : (quadro.texture != null && quadro.texture.height == 1086 ? MaoArmaNetoAnterior : MaoArmaNeto)[indice];
+            // De costas a lanterna fica na frente do corpo, escondida: a luz sai do meio dele, na altura da mão,
+            // e não do lado do quadril (onde só aparece a mão).
+            bool deCostas = direcao == 4;
+            if (deCostas)
+                mao = new Vector2(0f, mao.y);
             float escala = (visualNeto != null ? visualNeto.escalaVisual : 1f) / Mathf.Max(1f, quadro.pixelsPerUnit);
-            objetoLanterna.transform.localPosition = new Vector3(mao.x * escala, mao.y * escala + (visualNeto != null ? visualNeto.PuloAtual : 0f), 0f);
+            // A mão balança a cada passo; a origem da luz acompanha macio, sem pular de quadro em quadro.
+            Vector3 alvoMao = new Vector3(mao.x * escala, mao.y * escala + (visualNeto != null ? visualNeto.PuloAtual : 0f), 0f);
+            bool trocouDirecao = direcao != direcaoLanternaAnterior;
+            direcaoLanternaAnterior = direcao;
+            objetoLanterna.transform.localPosition = trocouDirecao || !objetoLanterna.activeInHierarchy ? alvoMao
+                : Vector3.Lerp(objetoLanterna.transform.localPosition, alvoMao, 1f - Mathf.Exp(-18f * Time.deltaTime));
 
             // Aponta para onde Neto olha, virando suave entre as 8 direções.
             bool reduzir = apresentacao != null && apresentacao.reduzirMovimento;
@@ -620,7 +631,8 @@ namespace MemoriasTecidas.MundoV2
             desenhoLanterna.color = new Color(1f, 1f, 1f, alfaLanterna);
 
             float forca = Mathf.Clamp01(noite * 1.2f) * alfaLanterna;
-            brilhoLanterna.color = new Color(1f, .93f, .76f, .85f * forca);
+            // De costas a lente fica atrás do corpo: sem o brilho dela aparecendo nas costas.
+            brilhoLanterna.color = new Color(1f, .93f, .76f, (deCostas && naArte ? 0f : .85f) * forca);
             Vector3 s = transform.lossyScale;
             objetoFacho.transform.position = new Vector3(pontaLanterna.x, pontaLanterna.y, 0f);
             objetoFacho.transform.rotation = Quaternion.Euler(0f, 0f, anguloLanterna);

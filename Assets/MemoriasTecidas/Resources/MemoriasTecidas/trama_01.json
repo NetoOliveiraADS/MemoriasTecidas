@@ -3806,8 +3806,8 @@
             "modeloObjeto": "caixotes",
             "visual": "objeto",
             "habilitarEvento": "",
-            "x": -23.0,
-            "y": -7.0,
+            "x": -5.3,
+            "y": 12.0,
             "andar": false,
             "patrulha": []
         },
@@ -3941,8 +3941,8 @@
             "modeloObjeto": "caixotes",
             "visual": "objeto",
             "habilitarEvento": "",
-            "x": -26.0,
-            "y": -7.0,
+            "x": 10.6,
+            "y": 3.2,
             "andar": false,
             "patrulha": []
         },

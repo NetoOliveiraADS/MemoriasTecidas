@@ -9,6 +9,8 @@ namespace MemoriasTecidas.MundoV2
         private readonly Dictionary<string, MTMPonto> pontosNovosRoteiro = new Dictionary<string, MTMPonto>();
         private readonly List<UnityEngine.Object> recursosRoteiro = new List<UnityEngine.Object>();
         private GameObject festaRoteiro;
+        // Ligue de novo para a praça voltar a ter bandeirinhas e lanternas depois da festa.
+        private static readonly bool EnfeitesDaFesta = false;
         private MTMMissaoTecido missaoEscolta, missaoAparicao;
         private MTMEtapaTecido etapaEscolta, etapaAparicao;
         private int passoEscolta;
@@ -297,6 +299,13 @@ namespace MemoriasTecidas.MundoV2
             var praca = RegiaoTecido("praca");
             festaRoteiro = new GameObject("Celebracao_da_praca");
             festaRoteiro.transform.SetParent(praca.transform, false);
+            // Enfeites da festa (bandeirinhas e lanternas) desligados por enquanto: a festa continua, com a música, mas a praça fica sem eles.
+            if (!EnfeitesDaFesta)
+            {
+                CriarSonsRioRoteiro();
+                AtualizarVisibilidadeRoteiro();
+                return;
+            }
             // Com a arte da festa, a praça ganha bandeirinhas e lanternas; sem ela, flores e postes copiados do cenário.
             var bandeirinhas = Resources.Load<Sprite>(PastaArteRoteiro + "festa_bandeirinhas");
             var lanternas = Resources.Load<Sprite>(PastaArteRoteiro + "festa_luminarias");
@@ -403,6 +412,9 @@ namespace MemoriasTecidas.MundoV2
 
         private void IniciarEscoltaRoteiro(MTMMissaoTecido m, MTMEtapaTecido e)
         {
+            // Já caminhando: não volta ao começo.
+            if (etapaEscolta == e)
+                return;
             missaoEscolta = m;
             etapaEscolta = e;
             passoEscolta = 1;
@@ -411,6 +423,46 @@ namespace MemoriasTecidas.MundoV2
             if (p != null && e.percurso != null && e.percurso.Length > 0)
                 p.transform.localPosition = new Vector3(e.percurso[0].x, e.percurso[0].y, 0);
             Avisar("Caminhe junto à comunidade. O grupo espera se você se afastar.");
+        }
+
+        // O ponto do cortejo enquanto a caminhada acontece ou está pronta para começar (no horário certo).
+        private bool EscoltaSemTecla(MTMPonto p)
+        {
+            if (etapaEscolta != null && p.dados.id == etapaEscolta.ponto)
+                return true;
+            if (tramaTecida == null || tramaTecida.missoes == null)
+                return false;
+            foreach (var m in tramaTecida.missoes)
+            {
+                if (!DisponivelTecido(m))
+                    continue;
+                var e = EtapaAtualTecido(m);
+                if (e != null && e.acao == "escolta" && e.ponto == p.dados.id && MTMMotorMissoes.HorarioCorreto(e, estado.relogio))
+                    return true;
+            }
+
+            return false;
+        }
+
+        // Neto chegou perto do cortejo: a caminhada começa.
+        private void ComecarEscoltaPerto()
+        {
+            if (etapaEscolta != null || tramaTecida.missoes == null)
+                return;
+            foreach (var m in tramaTecida.missoes)
+            {
+                if (!DisponivelTecido(m))
+                    continue;
+                var e = EtapaAtualTecido(m);
+                if (e == null || e.acao != "escolta" || e.regiao != atual.dados.id || !MTMMotorMissoes.HorarioCorreto(e, estado.relogio))
+                    continue;
+                var p = PontoTecido(e.regiao, e.ponto);
+                if (p != null && p.gameObject.activeInHierarchy && Vector2.Distance(transform.position, p.transform.position) < 4f)
+                {
+                    IniciarEscoltaRoteiro(m, e);
+                    return;
+                }
+            }
         }
 
         private void IniciarAparicaoRoteiro(MTMMissaoTecido m, MTMEtapaTecido e)
@@ -458,6 +510,7 @@ namespace MemoriasTecidas.MundoV2
 
             if (Bloqueado || atual == null)
                 return;
+            ComecarEscoltaPerto();
             if (etapaEscolta != null && atual.dados.id == etapaEscolta.regiao)
             {
                 var p = PontoTecido(etapaEscolta.regiao, etapaEscolta.ponto);

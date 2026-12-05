@@ -78,8 +78,8 @@
       "titulo": "Entre memórias e lendas",
       "texto": "Nem toda memória é tranquila. À noite, as lendas também andam pela cidade, e só quem tem coragem consegue ouvir o que elas guardam.",
       "corredores": [
-        { "imagem": "MemoriasTecidas/Lendas/mulher_cavalo_corrida", "colunas": 4, "linhas": 8, "linha": 2, "de": 1440, "para": -320, "chao": 474, "altura": 236, "inicio": 0.8, "duracao": 4.6, "fps": 10 },
-        { "imagem": "MemoriasTecidas/Lendas/curupira", "colunas": 8, "linhas": 8, "linha": 6, "de": -140, "para": 1420, "chao": 412, "altura": 146, "inicio": 4.4, "duracao": 4.2, "fps": 14 }
+        { "imagem": "MemoriasTecidas/Lendas/mulher_cavalo_corrida", "colunas": 4, "linhas": 8, "linha": 2, "de": 1440, "para": -320, "chao": 474, "altura": 236, "inicio": 0.8, "duracao": 4.6, "fps": 10, "pes": [9, 8, 27, 34] },
+        { "imagem": "MemoriasTecidas/Lendas/curupira", "colunas": 8, "linhas": 8, "linha": 6, "de": -140, "para": 1420, "chao": 448, "altura": 146, "inicio": 4.4, "duracao": 4.2, "fps": 14, "pes": [19, 18, 26, 37, 22, 16, 22, 35] }
       ]
     },
     {

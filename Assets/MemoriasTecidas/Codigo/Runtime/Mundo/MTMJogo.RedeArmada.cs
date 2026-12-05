@@ -106,6 +106,8 @@ namespace MemoriasTecidas.MundoV2
         private void PrepararRedesArmadas()
         {
             redesArmadasPreparadas = true;
+            PrepararPortaSala();
+            AfastarPlacasDoCaminho();
             if (!RedeArmadaLigada)
                 return;
             MTMRedeArmadaArte medidas = null;

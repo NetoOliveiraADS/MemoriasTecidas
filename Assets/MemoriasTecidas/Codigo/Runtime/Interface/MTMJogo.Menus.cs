@@ -394,10 +394,6 @@ namespace MemoriasTecidas.MundoV2
                 "SoundBible: Lisa Redfern e ezwa. Domínio público.",
                 "0 A.D. © Wildfire Games (wildfiregames.com): cavalo, escudo e mercado. CC BY-SA 3.0.",
                 "Som por som: \"Creditos dos sons.txt\", na pasta do jogo."
-            }),
-            ("LETRAS", new[]
-            {
-                "DejaVu Sans e DejaVu Serif, do projeto DejaVu Fonts. Licença livre."
             })
         };
 
@@ -413,6 +409,10 @@ namespace MemoriasTecidas.MundoV2
                 "O Povo, sobre Emília Freitas: \"De renegada a rainha\" (02/03/2021), \"Pioneira na ficção especulativa brasileira, Emília Freitas completa 170 anos\" (13/01/2025) e a reportagem sobre o filme (18/08/2026).",
                 "Lenda da assombração: Ah Duvido, \"Lendas urbanas – parte 5\" (2017), e Fantastipedia, \"Assombração de Jaguaruana\".",
                 "Exposição do Memorial da Carnaúba: referências do Memorial da Carnaúba e do MAUC/UFC."
+            }),
+            ("LETRAS", new[]
+            {
+                "DejaVu Sans e DejaVu Serif, do projeto DejaVu Fonts. Licença livre."
             })
         };
 

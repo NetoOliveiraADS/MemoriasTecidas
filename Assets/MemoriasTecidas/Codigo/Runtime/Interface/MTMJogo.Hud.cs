@@ -178,9 +178,12 @@ namespace MemoriasTecidas.MundoV2
                 if (AcaoTecido(r, "hud:atalho:" + ids[i])) AlternarPainel(ids[i]);
             }
 
+            // Ocultar a interface, junto dos outros atalhos (o F1 faz o mesmo).
+            BotaoOcultarHUD(new Rect(1260 - 4 * 68f + 10f, 642, 58, 58), a);
+
             // Lanterna: ao escurecer aparece ao lado dos atalhos, com a tecla (F ou RB) e acesa ou apagada.
             if (Escuridao > .05f)
-                LanternaHUD(new Rect(1260 - 4 * 68f + 10f, 642, 58, 58), a);
+                LanternaHUD(new Rect(1260 - 5 * 68f + 10f, 642, 58, 58), a);
 
             // Dica de controles só até a primeira conversa; depois o jogador já sabe andar.
             if (!estado.Tem(EventoPrimeiraConversa))
@@ -262,7 +265,7 @@ namespace MemoriasTecidas.MundoV2
                 return;
             Vector2 apoio = CoordenadaHUDCompacta(proj);
             string acao = AcaoProximaHUD();
-            float texto = Mathf.Min(260f, LarguraTextoHUD(acao, 15, true));
+            float texto = Mathf.Min(340f, LarguraTextoHUD(acao, 15, true));
             bool destaque = perto == alvoGuia;
             if (destaque)
             {
