@@ -10,7 +10,7 @@ namespace MemoriasTecidas.MundoV2
         private readonly List<UnityEngine.Object> recursosRoteiro = new List<UnityEngine.Object>();
         private GameObject festaRoteiro;
         // Ligue de novo para a praça voltar a ter bandeirinhas e lanternas depois da festa.
-        private static readonly bool EnfeitesDaFesta = false;
+        private static readonly bool EnfeitesDaFesta = true;
         private MTMMissaoTecido missaoEscolta, missaoAparicao;
         private MTMEtapaTecido etapaEscolta, etapaAparicao;
         private int passoEscolta;
@@ -306,26 +306,7 @@ namespace MemoriasTecidas.MundoV2
                 AtualizarVisibilidadeRoteiro();
                 return;
             }
-            // Com a arte da festa, a praça ganha bandeirinhas e lanternas; sem ela, flores e postes copiados do cenário.
-            var bandeirinhas = Resources.Load<Sprite>(PastaArteRoteiro + "festa_bandeirinhas");
-            var lanternas = Resources.Load<Sprite>(PastaArteRoteiro + "festa_luminarias");
-            for (int i = 0; i < 6; i++)
-            {
-                var arteFesta = i % 2 == 0 ? bandeirinhas : lanternas;
-                if (arteFesta == null)
-                {
-                    CopiarObjetoRoteiro(festaRoteiro.transform, i % 2 == 0 ? "arbusto_florido" : "poste_praca", new Vector2(-12 + i * 4, -14));
-                    continue;
-                }
-
-                var enfeite = new GameObject("Enfeite da festa");
-                enfeite.transform.SetParent(festaRoteiro.transform, false);
-                enfeite.transform.localPosition = new Vector2(-12 + i * 4, -14);
-                var srFesta = enfeite.AddComponent<SpriteRenderer>();
-                srFesta.sprite = arteFesta;
-                srFesta.spriteSortPoint = SpriteSortPoint.Pivot;
-                enfeite.AddComponent<MTMOrdemY>();
-            }
+            CriarEnfeitesFesta(festaRoteiro.transform);
             CriarSonsRioRoteiro();
             AtualizarVisibilidadeRoteiro();
         }

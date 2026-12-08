@@ -29,6 +29,8 @@ namespace MemoriasTecidas.MundoV2
         public const string Teceu = "abertura_fio_teceu";
         public const string Memoria = "abertura_fio_memoria";
         public const string Adiou = "abertura_fio_adiou";
+        // A última amostra do tear (a diagonal da rede) é opcional: este marco diz que ela foi tecida.
+        public const string AmostraExtra = "abertura_fio_extra";
         public static int Etapa(MTMEstado estado)
         {
             if (estado.Tem(Memoria))

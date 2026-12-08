@@ -16,6 +16,8 @@ namespace MemoriasTecidas.MundoV2
         private float inicioPassagemTear, erroTearAte, acertoTearAte;
         private int pedalPassagemTear, corPassagemTear, linhaPassagemTear;
         private bool nivelTearPronto;
+        private int pedalSobMouseTear = -1;
+        private float vitrineTearDesde;
         private Texture2D texFioVertical, texFioHorizontal, texMadeiraTear;
 
         private static readonly Color MadeiraClaraTear = new Color(.55f, .36f, .22f);
@@ -172,7 +174,9 @@ namespace MemoriasTecidas.MundoV2
             TramaHUD(new Rect(fundo.x + 1, fundo.y + 14, 5, fundo.height - 28));
 
             // Cabeçalho.
-            TextoTecido(new Rect(52, 34, 600, 20), "O PRIMEIRO FIO · AMOSTRA " + (s.Nivel + 1) + " DE " + tearDados.niveis.Length, 12, OuroHUD, true);
+            bool amostraExtra = UltimaAmostraExtra(s) && s.Nivel == s.TotalNiveis - 1;
+            int obrigatorias = UltimaAmostraExtra(s) ? s.TotalNiveis - 1 : s.TotalNiveis;
+            TextoTecido(new Rect(52, 34, 600, 20), amostraExtra ? "O PRIMEIRO FIO · AMOSTRA EXTRA (OPCIONAL)" : "O PRIMEIRO FIO · AMOSTRA " + (s.Nivel + 1) + " DE " + obrigatorias, 12, OuroHUD, true);
             TextoTecido(new Rect(52, 54, 700, 36), nivel.nome, 28, CremeHUD, true);
             for (int i = 0; i < tearDados.niveis.Length; i++)
             {
@@ -192,6 +196,13 @@ namespace MemoriasTecidas.MundoV2
 
             TextoTecido(new Rect(52, 94, 1180, 40), ResumoHUDClaroUI(nivel.explicacao, 1180, 40, 15), 15, CremeFracoHUD);
 
+            // Pedal sob o mouse: o tear já mostra quais fios ele levantaria, antes do clique.
+            pedalSobMouseTear = -1;
+            if (!s.PedalAutomatico && !passandoTear && !nivelTearPronto)
+                for (int p = 0; p < nivel.pedais.Length; p++)
+                    if (RetanguloPedalTear(p).Contains(Event.current.mousePosition))
+                        pedalSobMouseTear = p;
+
             Rect tear = new Rect(52, 140, 720, 404);
             TearUI(tear, s, nivel);
             AmostraReferenciaUI(new Rect(796, 140, 436, 404), new Rect(tear.x + 104, tear.y + 52, tear.width - 208, tear.height - 104), s, nivel);
@@ -202,6 +213,56 @@ namespace MemoriasTecidas.MundoV2
             }
 
             ControlesTearUI(s, nivel);
+            GuiaPrimeiraLinhaTearUI(s, nivel);
+        }
+
+        private static Rect RetanguloPedalTear(int pedal)
+        {
+            return new Rect(52 + pedal * 132, 580, 122, 76);
+        }
+
+        // Na primeira linha de cada amostra, um balão diz o que fazer agora e aponta para o botão certo.
+        private void GuiaPrimeiraLinhaTearUI(MTMSessaoTear s, MTMTearNivel nivel)
+        {
+            if (passandoTear || s.NivelPronto || s.Terminou || s.LinhasFeitas > 0)
+                return;
+            int passo = PassoTear(s);
+            int pedais = nivel.pedais.Length;
+            float inicioFios = 52 + pedais * 132 + 24;
+            string texto;
+            float alvoX;
+            if (passo == 1)
+            {
+                texto = s.Pedal < 0
+                    ? "O pedal levanta alguns fios em pé (veja as setas no tear). Escolha o pedal que deixa os fios em pé nos mesmos lugares da linha marcada na amostra."
+                    : "Esse pedal levanta outros fios. Compare os fios em pé com a linha marcada na amostra e troque de pedal.";
+                alvoX = 52 + pedais * 66 - 5;
+            }
+            else if (passo == 2)
+            {
+                texto = s.Cor < 0
+                    ? "Olhe a linha marcada na amostra: qual é a cor do fio deitado? Escolha essa cor aqui embaixo."
+                    : "Quase! A cor do fio deitado ainda não é a da amostra. Experimente outra cor.";
+                alvoX = inicioFios + tearDados.cores.Length * 46 - 4;
+            }
+            else
+            {
+                texto = "Pronto, a linha do tear ficou igual à da amostra. Agora passe a lançadeira para tecer.";
+                alvoX = 984 + 124;
+            }
+
+            texto = TextoParaControle(texto);
+            const float largura = 460f, altura = 62f;
+            Rect r = new Rect(Mathf.Clamp(alvoX - largura * .5f, 40f, 1240f - largura), 482, largura, altura);
+            PainelHUD(r, 1f, true);
+            TextoTecido(new Rect(r.x + 16, r.y + 6, r.width - 32, r.height - 12), texto, 14, CremeHUD, true, TextAnchor.MiddleCenter);
+            bool pulso = !(apresentacao != null && apresentacao.reduzirMovimento);
+            float desce = pulso ? Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3.2f)) * 3f : 0f;
+            PrepararTexturasHUD();
+            Color antiga = GUI.color;
+            GUI.color = OuroHUD;
+            GUI.DrawTexture(new Rect(alvoX - 12, r.yMax + 1 + desce, 24, 12), texPontaHUD);
+            GUI.color = antiga;
         }
 
         private void TearIndisponivelUI()
@@ -227,6 +288,20 @@ namespace MemoriasTecidas.MundoV2
             // Fios da urdidura, de trave a trave.
             for (int c = 0; c < colunas; c++)
                 PontoTear(new Rect(tecido.x + c * w, area.y + 30, w, area.height - 60), Color.Lerp(CorTear(nivel.urdidura[c]), Color.black, .25f), true, .9f);
+
+            // Fios que o pedal (escolhido, ou sob o mouse) levanta: a coluna acende e ganha uma seta na trave de cima.
+            int pedalDestaque = passandoTear ? pedalPassagemTear : pedalSobMouseTear >= 0 ? pedalSobMouseTear : s.Pedal;
+            if (pedalDestaque >= 0 && !s.NivelPronto && !s.Terminou)
+            {
+                bool soPrevia = !passandoTear && pedalSobMouseTear >= 0 && pedalSobMouseTear != s.Pedal;
+                for (int c = 0; c < colunas; c++)
+                {
+                    if (!MTMTear.Levanta(nivel, pedalDestaque, c))
+                        continue;
+                    Fundo(new Rect(tecido.x + c * w + w * .1f, area.y + 36, w * .8f, area.height - 72), AlfaTecido(OuroHUD, soPrevia ? .10f : .17f));
+                    TextoTecido(new Rect(tecido.x + c * w, area.y + 9, w, 28), "▲", 16, AlfaTecido(CremeHUD, soPrevia ? .65f : 1f), true, TextAnchor.MiddleCenter);
+                }
+            }
 
             // Linhas já tecidas.
             int feitas = s.LinhasFeitas;
@@ -374,8 +449,9 @@ namespace MemoriasTecidas.MundoV2
         private void AmostraReferenciaUI(Rect area, Rect tecidoTear, MTMSessaoTear s, MTMTearNivel nivel)
         {
             ArredondadoHUD(area, algodaoUI);
-            TextoTecido(new Rect(area.x + 22, area.y + 14, area.width - 44, 20), "AMOSTRA DE DONA FELICIANA", 12, acentoTextoUI, true);
-            TextoTecido(new Rect(area.x + 22, area.y + 32, area.width - 44, 20), "Copie linha por linha, de cima para baixo", 13, textoPapelUI);
+            // Título e instrução acima da moldura da amostra (que começa 8 px antes da primeira linha).
+            TextoTecido(new Rect(area.x + 22, area.y + 8, area.width - 44, 18), "AMOSTRA DE DONA FELICIANA", 12, acentoTextoUI, true);
+            TextoTecido(new Rect(area.x + 22, area.y + 25, area.width - 44, 18), "Copie linha por linha, de cima para baixo", 13, textoPapelUI);
             int total = nivel.solucao.Length, colunas = nivel.urdidura.Length;
             Rect grade = new Rect(area.x + 64, tecidoTear.y, area.width - 110, tecidoTear.height);
             ArredondadoHUD(new Rect(grade.x - 8, grade.y - 8, grade.width + 16, grade.height + 16), new Color(.25f, .18f, .13f, 1f));
@@ -474,7 +550,9 @@ namespace MemoriasTecidas.MundoV2
                 bool escolhido = s.Pedal == p;
                 bool sugerido = !automatico && s.DicaNaLinha >= 1 && s.PedalDaDica() == p;
                 float alfa = automatico && !escolhido ? .4f : 1f;
-                Rect r = new Rect(52 + p * 132, 580 + (escolhido ? 4 : 0), 122, 76);
+                Rect r = RetanguloPedalTear(p);
+                if (escolhido)
+                    r.y += 4;
                 MadeiraTear(r, AlfaTecido(escolhido ? Color.Lerp(MadeiraClaraTear, Color.white, .15f) : MadeiraClaraTear, alfa));
                 if (escolhido || sugerido)
                     BordaTecido(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), sugerido && !escolhido ? CremeHUD : OuroHUD, 3);
@@ -549,9 +627,9 @@ namespace MemoriasTecidas.MundoV2
 
             if (BotaoTecido(passar, "Passar a lançadeira  " + AtalhoUI("E"), combina, livre && s.Pedal >= 0 && s.Cor >= 0))
                 PassarOuConcluirPrimeiroFio();
-            if (BotaoTecido(new Rect(984, 634, 120, 34), "Dica " + AtalhoUI("H"), false, livre && !s.NivelPronto))
+            if (BotaoTecido(new Rect(984, 634, 100, 34), "Dica " + AtalhoUI("H"), false, livre && !s.NivelPronto))
                 DicaTear();
-            if (BotaoTecido(new Rect(1112, 634, 120, 34), "Desfazer " + AtalhoUI("U"), false, livre && s.LinhasFeitas > 0))
+            if (BotaoTecido(new Rect(1090, 634, 142, 34), "Desfazer " + AtalhoUI("U"), false, livre && s.LinhasFeitas > 0))
                 DesfazerPrimeiroFio();
 
             // Orientação do passo da vez, sempre visível.
@@ -559,14 +637,101 @@ namespace MemoriasTecidas.MundoV2
                 TextoTecido(new Rect(52, 676, 920, 22), OrientacaoTear(s, nivel), 14, combina ? OuroHUD : s.Diferencas() > 0 ? Color.Lerp(PerigoHUD, CremeHUD, .45f) : CremeHUD, true);
         }
 
+        // A última amostra só é obrigatória quando o tear tem menos de três; com três ou mais, ela é extra.
+        private bool UltimaAmostraExtra(MTMSessaoTear s)
+        {
+            return s.TotalNiveis >= 3;
+        }
+
+        // Fim da parte obrigatória (ou da amostra extra): a vitrine com as amostras prontas em destaque.
+        private bool VitrineTear(MTMSessaoTear s)
+        {
+            return s.Terminou || (UltimaAmostraExtra(s) && s.Nivel >= s.TotalNiveis - 2 && !estado.Tem(MTMPrimeiroFio.Teceu));
+        }
+
         private void NivelProntoTearUI(Rect tear, MTMSessaoTear s, MTMTearNivel nivel)
         {
+            if (VitrineTear(s))
+            {
+                VitrineTearUI(s, nivel);
+                return;
+            }
+
             Rect r = new Rect(tear.x + 90, tear.center.y - 70, tear.width - 180, 140);
             PainelHUD(r, 1f, true);
             TextoTecido(new Rect(r.x + 20, r.y + 18, r.width - 40, 30), nivel.nome + " pronto!", 22, OuroHUD, true, TextAnchor.MiddleCenter);
             TextoTecido(new Rect(r.x + 30, r.y + 52, r.width - 60, 40), ResumoHUDClaroUI(nivel.conclusao, r.width - 60, 40, 14), 14, CremeHUD, false, TextAnchor.MiddleCenter);
             bool ultima = s.Terminou;
             if (BotaoTecido(new Rect(r.center.x - 130, r.yMax - 48, 260, 38), (ultima ? "Mostrar a Dona Feliciana  " : "Próxima amostra  ") + AtalhoUI("E"), true))
+                AvancarNivelTear();
+        }
+
+        private void VitrineTearUI(MTMSessaoTear s, MTMTearNivel nivel)
+        {
+            bool reduzir = apresentacao != null && apresentacao.reduzirMovimento;
+            float tempo = reduzir ? 99f : Time.unscaledTime - vitrineTearDesde;
+            bool extra = estado.Tem(MTMPrimeiroFio.Teceu);
+            bool oferecerExtra = !extra && !s.Terminou && UltimaAmostraExtra(s);
+
+            Fundo(new Rect(0, 0, 1280, 720), new Color(.05f, .03f, .02f, .55f * Mathf.Clamp01(tempo * 3f)));
+            Rect r = new Rect(150, 95, 980, 530);
+            PainelHUD(r, 1f, true);
+            TextoTecido(new Rect(r.x + 30, r.y + 26, r.width - 60, 36), extra ? "Amostra extra pronta!" : "Sua primeira amostra está pronta!", 28, OuroHUD, true, TextAnchor.MiddleCenter);
+            TextoTecido(new Rect(r.x + 30, r.y + 66, r.width - 60, 22),
+                extra ? "Agora você teceu as três amostras de Dona Feliciana." : "Linha por linha, cada passagem no seu lugar.", 15, CremeFracoHUD, false, TextAnchor.MiddleCenter);
+
+            // As amostras feitas, lado a lado, aparecendo uma de cada vez.
+            int quantas = s.Nivel + 1;
+            const float celula = 30f, altura = 36f, vao = 44f;
+            int maisLinhas = 1;
+            for (int i = 0; i < quantas; i++)
+                maisLinhas = Mathf.Max(maisLinhas, tearDados.niveis[i].solucao.Length);
+            float larguraTotal = 0f;
+            for (int i = 0; i < quantas; i++)
+                larguraTotal += tearDados.niveis[i].urdidura.Length * celula + (i > 0 ? vao : 0f);
+            float x = r.center.x - larguraTotal * .5f;
+            float topo = r.y + 112;
+            for (int i = 0; i < quantas; i++)
+            {
+                var n = tearDados.niveis[i];
+                float aparece = reduzir ? 1f : Mathf.Clamp01((tempo - .15f - i * .3f) / .45f);
+                float sobe = (1f - Mathf.SmoothStep(0f, 1f, aparece)) * 14f;
+                Rect grade = new Rect(x, topo + (maisLinhas - n.solucao.Length) * altura * .5f + sobe, n.urdidura.Length * celula, n.solucao.Length * altura);
+                if (aparece > 0f)
+                {
+                    ArredondadoHUD(new Rect(grade.x - 10, grade.y - 10, grade.width + 20, grade.height + 20), AlfaTecido(OuroHUD, .5f * aparece));
+                    ArredondadoHUD(new Rect(grade.x - 8, grade.y - 8, grade.width + 16, grade.height + 16), new Color(.25f, .18f, .13f, aparece));
+                    var nivelI = n;
+                    TecidoTear(grade, nivelI, nivelI.solucao.Length, l => MTMTear.Alvo(nivelI, l), l =>
+                    {
+                        int p, c;
+                        MTMTear.Solucao(nivelI, l, out p, out c);
+                        return p;
+                    }, aparece);
+                    float base_ = topo + maisLinhas * altura + 16;
+                    TextoTecido(new Rect(grade.x - 20, base_, grade.width + 40, 22), n.nome, 15, AlfaTecido(CremeHUD, aparece), true, TextAnchor.MiddleCenter);
+                    if (UltimaAmostraExtra(s) && i == s.TotalNiveis - 1)
+                        TextoTecido(new Rect(grade.x - 20, base_ + 20, grade.width + 40, 18), "amostra extra", 12, AlfaTecido(OuroHUD, aparece), true, TextAnchor.MiddleCenter);
+                }
+
+                x += grade.width + vao;
+            }
+
+            float textoY = topo + maisLinhas * altura + 62;
+            TextoTecido(new Rect(r.x + 60, textoY, r.width - 120, 44), ResumoHUDClaroUI(nivel.conclusao, r.width - 120, 44, 16), 16, CremeHUD, false, TextAnchor.MiddleCenter);
+            if (oferecerExtra)
+                TextoTecido(new Rect(r.x + 60, textoY + 46, r.width - 120, 40),
+                    "Ainda há uma amostra extra, a diagonal da rede. Ela é opcional: você pode tecer agora ou voltar ao tear depois.", 14, OuroHUD, true, TextAnchor.MiddleCenter);
+
+            float botaoY = r.yMax - 66;
+            if (oferecerExtra)
+            {
+                if (BotaoTecido(new Rect(r.center.x - 316, botaoY, 320, 44), "Mostrar a Dona Feliciana  " + AtalhoUI("E"), true))
+                    AvancarNivelTear();
+                if (BotaoTecido(new Rect(r.center.x + 16, botaoY, 300, 44), "Tecer a amostra extra"))
+                    TecerAmostraExtra();
+            }
+            else if (BotaoTecido(new Rect(r.center.x - 170, botaoY, 340, 44), (extra ? "Guardar a amostra  " : "Mostrar a Dona Feliciana  ") + AtalhoUI("E"), true))
                 AvancarNivelTear();
         }
 
@@ -609,6 +774,7 @@ namespace MemoriasTecidas.MundoV2
                     TocarSom("vitoria", .7f, 0f);
                     acertoTearAte = Time.unscaledTime + .6f;
                     nivelTearPronto = true;
+                    vitrineTearDesde = Time.unscaledTime;
                     retornoPrimeiroFio = "";
                     break;
             }
@@ -622,9 +788,17 @@ namespace MemoriasTecidas.MundoV2
                 return;
             quadroDaAcao = Time.frameCount;
             nivelTearPronto = false;
+            // Fim da parte obrigatória (ou de tudo, antes de concluir a abertura): mostra a Dona Feliciana.
+            if (!estado.Tem(MTMPrimeiroFio.Teceu) && VitrineTear(sessaoTear))
+            {
+                if (!ConcluirTearPrimeiroFio())
+                    nivelTearPronto = true;
+                return;
+            }
+
             if (sessaoTear.Terminou)
             {
-                ConcluirTearPrimeiroFio();
+                ConcluirAmostraExtra();
                 return;
             }
 
@@ -633,20 +807,43 @@ namespace MemoriasTecidas.MundoV2
             GuardarPassagensPrimeiroFio();
         }
 
+        private void TecerAmostraExtra()
+        {
+            if (quadroDaAcao == Time.frameCount)
+                return;
+            quadroDaAcao = Time.frameCount;
+            nivelTearPronto = false;
+            sessaoTear.ProximoNivel();
+            retornoPrimeiroFio = "";
+            GuardarPassagensPrimeiroFio();
+        }
+
+        private void ConcluirAmostraExtra()
+        {
+            estado.Concluir(MTMPrimeiroFio.AmostraExtra);
+            Salvar();
+            LimparPrimeiroFio();
+            painel = "";
+            Avisar("Amostra extra guardada: a diagonal da rede, o começo do losango das redes de Jaguaruana.");
+        }
+
         // Fim do tear: registra o primeiro fio com a amostra de referência da abertura.
-        private void ConcluirTearPrimeiroFio()
+        private bool ConcluirTearPrimeiroFio()
         {
             if (aberturaMemorias == null)
-                return;
+                return false;
             var amostra = new List<int>(aberturaMemorias.padrao);
             if (!MTMPrimeiroFio.Avancar(estado, aberturaMemorias, MTMPrimeiroFio.Teceu, amostra))
-                return;
+                return false;
+            if (sessaoTear != null && sessaoTear.Terminou)
+                estado.Concluir(MTMPrimeiroFio.AmostraExtra);
             estado.amostraPrimeiroFio = amostra;
             Salvar();
             AtualizarAmostraPrimeiroFio();
             LimparPrimeiroFio();
             painel = "";
             Abrir("O primeiro fio", aberturaMemorias.fonte, aberturaMemorias.conclusao, null);
+            return true;
         }
     }
 }

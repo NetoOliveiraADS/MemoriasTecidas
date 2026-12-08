@@ -47,7 +47,7 @@ namespace MemoriasTecidas.MundoV2
                 return RegiaoLiberadaRoteiro(d.destino) ? "Ir para " + NomeMapaGuia(d.destino) : "Caminho fechado por enquanto";
             if (d.tipo == "descanso") return "Descansar";
             if (d.id == IdAmostraPrimeiroFio)
-                return estado.Tem(MTMPrimeiroFio.Teceu) ? "Rever amostra" : "Observar tecido";
+                return AmostraExtraPendente() ? "Tecer a amostra extra" : estado.Tem(MTMPrimeiroFio.Teceu) ? "Rever amostra" : "Observar tecido";
             bool pessoa = tramaTecida != null && tramaTecida.personagens != null &&
                 System.Array.Exists(tramaTecida.personagens, x => x != null && x.id == d.id);
             if (pessoa) return "Conversar";

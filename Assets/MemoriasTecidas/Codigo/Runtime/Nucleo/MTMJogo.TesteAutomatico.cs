@@ -482,7 +482,18 @@ namespace MemoriasTecidas.MundoV2
                     jornadaIniciadaUI = true;
                     possuiJornadaUI = true;
                     painel = "";
-                    string lugar = qual == "tear" ? "entrada" : "praca";
+                    bool tear = qual == "tear" || qual == "tear_extra";
+                    // O tear do primeiro fio pede a amostra já observada (senão não conclui no fim);
+                    // "tear_extra": a abertura já concluída, e o tear abre direto na amostra extra.
+                    if (tear)
+                    {
+                        estado.Concluir(MTMPrimeiroFio.Convite);
+                        estado.Concluir(MTMPrimeiroFio.Observou);
+                        if (qual == "tear_extra")
+                            estado.Concluir(MTMPrimeiroFio.Teceu);
+                    }
+
+                    string lugar = tear ? "entrada" : "praca";
                     estado.Concluir("visitou_" + lugar);
                     IrParaPontoSeguro(lugar);
                     estado.relogio = .45f;
@@ -494,7 +505,7 @@ namespace MemoriasTecidas.MundoV2
                         painel = "bolsa";
                     else if (qual == "receita")
                         painel = "receita";
-                    else if (qual == "tear")
+                    else if (tear)
                         AbrirPrimeiroFio();
                     else if (qual == "atividade")
                         AbrirAtividadeRoteiro(m08, ordem);

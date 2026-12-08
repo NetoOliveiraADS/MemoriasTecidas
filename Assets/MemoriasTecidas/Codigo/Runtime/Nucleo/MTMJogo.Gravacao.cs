@@ -13,7 +13,7 @@ namespace MemoriasTecidas.MundoV2
     public sealed partial class MTMJogo
     {
         private const int QuadrosPorSegundoGravacao = 15;
-        private bool gravandoTeste, pilotoTeste;
+        private bool gravandoTeste, pilotoTeste, pilotoViuTearPronto;
 
         private IEnumerator GravarQuadros(string pasta, float segundos)
         {
@@ -152,6 +152,14 @@ namespace MemoriasTecidas.MundoV2
                 return .2f;
             if (nivelTearPronto || sessaoTear.Terminou)
             {
+                // A amostra pronta (e a vitrine do fim) fica 3 s na tela antes de seguir.
+                if (!pilotoViuTearPronto)
+                {
+                    pilotoViuTearPronto = true;
+                    return 3f;
+                }
+
+                pilotoViuTearPronto = false;
                 PassarOuConcluirPrimeiroFio();
                 return 1.4f;
             }

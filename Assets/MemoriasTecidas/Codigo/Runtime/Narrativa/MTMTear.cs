@@ -305,6 +305,25 @@ namespace MemoriasTecidas.MundoV2
             AjustarPedal();
         }
 
+        // Vai direto a uma amostra, do começo (a amostra extra, tecida depois de concluir a abertura).
+        public void IrParaNivel(int nivel)
+        {
+            if (nivel < 0 || nivel >= dados.niveis.Length || nivel == Nivel)
+                return;
+            Nivel = nivel;
+            feitas.Clear();
+            Terminou = false;
+            Pedal = Cor = -1;
+            ErrosNaLinha = DicaNaLinha = 0;
+            UltimaErrada = null;
+            AjustarPedal();
+        }
+
+        public int TotalNiveis
+        {
+            get { return dados.niveis.Length; }
+        }
+
         public bool NivelPronto
         {
             get { return feitas.Count >= NivelAtual.solucao.Length; }

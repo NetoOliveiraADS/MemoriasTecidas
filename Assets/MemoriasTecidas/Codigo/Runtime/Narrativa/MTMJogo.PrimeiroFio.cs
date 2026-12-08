@@ -271,9 +271,22 @@ namespace MemoriasTecidas.MundoV2
             }
 
             int passo = MTMPrimeiroFio.Etapa(estado);
+            // Depois da abertura, a amostra ao lado reabre o tear na amostra extra, enquanto ela não for tecida.
+            if (amostra && passo >= 3 && AmostraExtraPendente())
+            {
+                AbrirPrimeiroFio();
+                return true;
+            }
+
             if (pessoa && passo == 4)
             {
-                Abrir("Dona Feliciana", aberturaMemorias.fonte, new[] { "O motivo do nosso encontro já está na sua rede. Que outras histórias você encontrou pelo caminho?", ObjetivoTecido() }, null);
+                var falasDepois = new List<string> { "O motivo do nosso encontro já está na sua rede. Que outras histórias você encontrou pelo caminho?" };
+                if (AmostraExtraPendente())
+                    falasDepois.Add(amostraComFeliciana
+                        ? "Se quiser, ainda dá para tecer a diagonal da rede, a amostra extra. Vou deixar o tear pronto para você."
+                        : "Se quiser, a diagonal da rede, a amostra extra, continua esperando no tear ao lado.");
+                falasDepois.Add(ObjetivoTecido());
+                Abrir("Dona Feliciana", aberturaMemorias.fonte, falasDepois.ToArray(), amostraComFeliciana && AmostraExtraPendente() ? (Action)AbrirPrimeiroFio : null);
                 return true;
             }
 
@@ -327,6 +340,13 @@ namespace MemoriasTecidas.MundoV2
             return true;
         }
 
+        // A última amostra do tear é opcional; fica disponível depois da abertura até ser tecida.
+        private bool AmostraExtraPendente()
+        {
+            return aberturaMemorias != null && estado.Tem(MTMPrimeiroFio.Teceu) && !estado.Tem(MTMPrimeiroFio.AmostraExtra) &&
+                   CarregarTear() && tearDados.niveis.Length >= 3;
+        }
+
         private void AbrirPrimeiroFio()
         {
             LimparPrimeiroFio();
@@ -335,6 +355,9 @@ namespace MemoriasTecidas.MundoV2
                 if (estado.tearPrimeiroFio == null)
                     estado.tearPrimeiroFio = new List<int>();
                 sessaoTear.Restaurar(estado.tearPrimeiroFio);
+                // Abertura já concluída: o tear volta direto na amostra extra (a última).
+                if (estado.Tem(MTMPrimeiroFio.Teceu) && sessaoTear.Nivel < sessaoTear.TotalNiveis - 1)
+                    sessaoTear.IrParaNivel(sessaoTear.TotalNiveis - 1);
                 nivelTearPronto = sessaoTear.NivelPronto;
             }
 
