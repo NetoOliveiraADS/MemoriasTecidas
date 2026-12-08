@@ -16,8 +16,10 @@ masterizado a partir de gravações do Freesound:
   passo_cascalho*  do pacote "Gravel Footsteps" de Ali_6868 (freesound.org/people/Ali_6868/packs/21608), CC0.
   Licença CC BY 3.0: creativecommons.org/licenses/by/3.0/
 
+amb_vento    "wind1", vento sintetizado de Luke.RUSTLTD (opengameart.org/content/wind1), CC0.
+             Nivelado e com a emenda do loop suavizada. Fundo em todo o jogo.
+
 Blanket (github.com/rafaelmardojai/blanket), sons de terceiros:
-  amb_vento    "Wind" de felix.blume (freesound.org/s/217506), CC0. Ambiente em uso no jogo todo.
   amb_dia      "Birds" de kvgarlic (freesound.org/s/156826), CC0;
                "Wind" de felix.blume (freesound.org/s/217506), CC0.
   amb_noite    "Crickets Chirping At Night" de Lisa Redfern (soundbible.com), domínio público.
@@ -25,6 +27,8 @@ Blanket (github.com/rafaelmardojai/blanket), sons de terceiros:
   amb_cidade   "City" de gezortenplotz (freesound.org/s/44796), CC BY 3.0.
   fogueira     "Fireplace" de ezwa (soundbible.com), domínio público.
   golpe_ar*    feito a partir de "Wind" de felix.blume (CC0).
+  Os ambientes (amb_*) tocam em loop; a emenda de cada um foi suavizada com 2 s de transição.
+  amb_rio no rio e na beira; amb_dia no mato e amb_cidade na cidade durante o dia; amb_noite à noite.
 
 0 A.D. (play0ad.com), © Wildfire Games (www.wildfiregames.com),
 licença Creative Commons Attribution-ShareAlike 3.0

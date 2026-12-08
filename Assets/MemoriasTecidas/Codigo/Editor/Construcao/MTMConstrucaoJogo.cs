@@ -318,6 +318,7 @@ namespace MemoriasTecidas.MundoV2
             t.AppendLine("- Freesound, pelo app Blanket (github.com/rafaelmardojai/blanket): felix.blume, kvgarlic e gluckose (CC0);");
             t.AppendLine("  gezortenplotz (CC BY 3.0).");
             t.AppendLine("- SoundBible: Lisa Redfern e ezwa. Domínio público.");
+            t.AppendLine("- Vento: \"wind1\", de Luke.RUSTLTD (OpenGameArt). CC0.");
             t.AppendLine("- 0 A.D. © Wildfire Games, www.wildfiregames.com: cavalo, escudo e mercado. CC BY-SA 3.0.");
             t.AppendLine();
             t.AppendLine("Letras");

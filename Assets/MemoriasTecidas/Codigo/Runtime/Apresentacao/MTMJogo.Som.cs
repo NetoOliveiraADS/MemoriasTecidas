@@ -13,9 +13,9 @@ namespace MemoriasTecidas.MundoV2
 
         private readonly Dictionary<string, AudioClip[]> sons = new Dictionary<string, AudioClip[]>();
         private AudioSource efeitosSom, galopeSom, escutaSom;
-        private readonly AudioSource[] musicaSom = new AudioSource[2], ambienteSom = new AudioSource[2];
-        private int musicaAtiva, ambienteAtivo;
-        private string musicaTocando, ambienteTocando, painelAnteriorSom = "";
+        private readonly AudioSource[] musicaSom = new AudioSource[2], ambienteSom = new AudioSource[2], lugarSom = new AudioSource[2];
+        private int musicaAtiva, ambienteAtivo, lugarAtivo;
+        private string musicaTocando, ambienteTocando, lugarTocando, painelAnteriorSom = "";
         private float volumeMusica = .7f, volumeEfeitos = 1f;
         private float passoAcumulado, proximoAssobio;
         private int ultimoPasso = -1;
@@ -38,6 +38,7 @@ namespace MemoriasTecidas.MundoV2
             {
                 musicaSom[i] = NovaFonteSom(raiz, true);
                 ambienteSom[i] = NovaFonteSom(raiz, true);
+                lugarSom[i] = NovaFonteSom(raiz, true);
             }
 
             somPronto = true;
@@ -114,10 +115,16 @@ namespace MemoriasTecidas.MundoV2
             float alvoMusica = volumeMusica * (abertura ? .55f : inicioAbertoUI ? .7f : lutando ? .34f : menu || falas != null ? .2f : .16f);
             TrocarLoop(musicaSom, ref musicaAtiva, ref musicaTocando, musica, alvoMusica, abertura || inicioAbertoUI || lutando ? 1.5f : 6f, dt);
 
-            // Ambiente: por enquanto só o vento, em todo lugar. Quase nada na tela inicial.
-            // (amb_cidade, amb_dia, amb_noite e amb_rio continuam na pasta para quando voltarem.)
-            const string ambiente = "amb_vento";
-            TrocarLoop(ambienteSom, ref ambienteAtivo, ref ambienteTocando, ambiente, volumeEfeitos * (abertura ? .4f : inicioAbertoUI ? .12f : menu ? .3f : .6f), 3f, dt);
+            // Ambiente em duas camadas. O vento fica em todo lugar (quase nada na tela inicial e dentro dos
+            // prédios); por cima dele, o som do lugar: água no rio e na beira, cidade ou mato de dia e
+            // grilos à noite. Na abertura, nos interiores e nas lutas só o vento.
+            string lugar = abertura || inicioAbertoUI || lutando ? "" : AmbienteDoLugar();
+            bool dentro = atual != null && atual.dados != null && atual.dados.interior;
+            float vento = abertura ? .4f : inicioAbertoUI ? .12f : dentro ? .15f : lugar.Length > 0 ? .38f : .6f;
+            TrocarLoop(ambienteSom, ref ambienteAtivo, ref ambienteTocando, "amb_vento", volumeEfeitos * vento * (menu && !abertura && !inicioAbertoUI ? .5f : 1f), 3f, dt);
+            // Sem som do lugar, a camada só desce até sumir (fica com o último som, em silêncio).
+            float alvoLugar = lugar.Length == 0 ? 0f : volumeEfeitos * (menu ? .25f : .5f);
+            TrocarLoop(lugarSom, ref lugarAtivo, ref lugarTocando, lugar.Length > 0 ? lugar : lugarTocando, alvoLugar, 4f, dt);
 
             // Painéis: um toque ao abrir.
             if (painel != painelAnteriorSom)
@@ -130,6 +137,21 @@ namespace MemoriasTecidas.MundoV2
             AtualizarPassosSom(menu, dt);
             AtualizarTearSom();
             AtualizarConfrontoSom(lutando, dt);
+        }
+
+        // Som do lugar por cima do vento. Vazio = só o vento (interiores).
+        private string AmbienteDoLugar()
+        {
+            if (atual == null || atual.dados == null || atual.dados.interior)
+                return "";
+            string id = atual.dados.id ?? "";
+            if (id == "rio" || id == "beira")
+                return "amb_rio";
+            if (Escuridao > .5f)
+                return "amb_noite";
+            // A cidade do jogo não tem gente nem carros andando: de dia ela fica só com o vento.
+            bool mato = id == "sitio" || id == "serra" || id == "carnaubal" || id == "vila" || id == "fabrica";
+            return mato ? "amb_dia" : "";
         }
 
         // Música do momento fora das lutas. Sem o arquivo da festa ou da noite, fica a de exploração.
