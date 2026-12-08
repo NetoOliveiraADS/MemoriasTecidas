@@ -52,7 +52,7 @@ namespace MemoriasTecidas.MundoV2
             if (riscado)
             {
                 var m = GUI.matrix;
-                GUIUtility.RotateAroundPivot(-35f, r.center);
+                GirarEmVolta(-35f, r.center);
                 Fundo(new Rect(r.x - 2, r.center.y - 1.5f, r.width + 4, 3), cor);
                 GUI.matrix = m;
             }

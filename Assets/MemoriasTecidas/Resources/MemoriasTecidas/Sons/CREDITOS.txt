@@ -5,9 +5,16 @@ Gravações reais, recortadas, misturadas e niveladas para o jogo.
 
 Kenney (www.kenney.nl), licença CC0 1.0 (domínio público)
   Pacotes "Impact Sounds", "RPG Audio" e "UI Audio".
-  passo_terra*, passo_pedra*, golpe_acerto* (madeira + impacto), dano*,
+  passo_pedra*, golpe_acerto* (madeira + impacto), dano*,
   lancadeira* (tecido + madeira), tear_erro, tear_pedal* (madeira), tear_fio* (pano),
   ui_clique, dialogo, ui_abrir*.
+
+Pacote "Footsteps on different surfaces", de congusbongus (opengameart.org/content/footsteps-on-different-surfaces),
+masterizado a partir de gravações do Freesound:
+  passo_terra*     de "footstep-grass.wav" de swuing (freesound.org/s/38874), CC BY 3.0.
+  passo_madeira*   de "footstep-wood.wav" de swuing (freesound.org/s/38876), CC BY 3.0.
+  passo_cascalho*  do pacote "Gravel Footsteps" de Ali_6868 (freesound.org/people/Ali_6868/packs/21608), CC0.
+  Licença CC BY 3.0: creativecommons.org/licenses/by/3.0/
 
 Blanket (github.com/rafaelmardojai/blanket), sons de terceiros:
   amb_vento    "Wind" de felix.blume (freesound.org/s/217506), CC0. Ambiente em uso no jogo todo.

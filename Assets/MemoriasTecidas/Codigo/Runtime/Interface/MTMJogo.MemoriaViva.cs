@@ -563,7 +563,7 @@ namespace MemoriasTecidas.MundoV2
             {
                 var antes = GUI.matrix;
                 Vector2 c = new Vector2(212 + i * 42, 466);
-                GUIUtility.RotateAroundPivot(45f, c);
+                GirarEmVolta(45f, c);
                 Fundo(new Rect(c.x - 11, c.y - 11, 22, 22), i < s.Confianca ? ouro : new Color(.36f, .27f, .19f, 1f));
                 GUI.matrix = antes;
             }

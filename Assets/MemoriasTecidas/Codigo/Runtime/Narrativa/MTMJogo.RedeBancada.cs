@@ -107,7 +107,7 @@ namespace MemoriasTecidas.MundoV2
             var matriz = GUI.matrix;
             var cor = GUI.color;
             if (angulo != 0f)
-                GUIUtility.RotateAroundPivot(angulo, r.center);
+                GirarEmVolta(angulo, r.center);
             GUI.color = new Color(.1f, .04f, .01f, .42f * alfa);
             GUI.DrawTexture(new Rect(r.x + altura * .7f, r.y + altura, r.width, r.height), t, ScaleMode.ScaleToFit, true);
             GUI.color = new Color(1f, 1f, 1f, alfa);
@@ -174,7 +174,7 @@ namespace MemoriasTecidas.MundoV2
                 float lado = i == aqui ? 16f : 11f;
                 Vector2 c = new Vector2(x0 + i * 28f, y0);
                 var matriz = GUI.matrix;
-                GUIUtility.RotateAroundPivot(45f, c);
+                GirarEmVolta(45f, c);
                 Fundo(new Rect(c.x - lado / 2f, c.y - lado / 2f, lado, lado), i <= aqui ? ouro : new Color(.33f, .25f, .18f, 1f));
                 GUI.matrix = matriz;
             }
@@ -298,7 +298,7 @@ namespace MemoriasTecidas.MundoV2
                 if (emPe)
                 {
                     var matriz = GUI.matrix;
-                    GUIUtility.RotateAroundPivot(90f, r.center);
+                    GirarEmVolta(90f, r.center);
                     GUI.DrawTextureWithTexCoords(new Rect(r.center.x - r.height / 2f, r.center.y - r.width / 2f, r.height, r.width), t, new Rect(.3f, .53f, .42f, .05f));
                     GUI.matrix = matriz;
                 }
@@ -459,7 +459,7 @@ namespace MemoriasTecidas.MundoV2
             }
 
             var matriz = GUI.matrix;
-            GUIUtility.RotateAroundPivot(90f, r.center);
+            GirarEmVolta(90f, r.center);
             GUI.DrawTextureWithTexCoords(new Rect(r.center.x - r.height / 2f, r.center.y - r.width / 2f, r.height, r.width), t, new Rect(inicio, 0f, parte, 1f), true);
             GUI.matrix = matriz;
         }

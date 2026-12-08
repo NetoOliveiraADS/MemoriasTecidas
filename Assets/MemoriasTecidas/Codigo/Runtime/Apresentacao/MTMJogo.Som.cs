@@ -19,6 +19,7 @@ namespace MemoriasTecidas.MundoV2
         private float volumeMusica = .7f, volumeEfeitos = 1f;
         private float passoAcumulado, proximoAssobio;
         private int ultimoPasso = -1;
+        private readonly MTMDetectorSolo soloDoPasso = new MTMDetectorSolo();
         private MTMEstadoInimigo estadoAnteriorSom;
         private bool somPronto;
 
@@ -225,8 +226,36 @@ namespace MemoriasTecidas.MundoV2
             if (passoAcumulado < passada)
                 return;
             passoAcumulado -= passada;
-            // Um passo só em todo lugar (o da cidade); o de terra soava estranho.
-            TocarSom("passo_pedra", rapidez > 4.2f ? .75f : .6f, .08f);
+            float volume = rapidez > 4.2f ? .75f : .6f;
+            string som = SomDoPasso(corpo != null ? (Vector3)corpo.position : Vector3.zero, out float ajuste);
+            TocarSom(som, volume * ajuste, .08f);
+        }
+
+        // O passo segue o chão sob os pés: terra e grama, cascalho na Serra, madeira nas pontes e
+        // pedra na cidade e nos interiores. O ajuste iguala o volume dos pacotes ao passo da cidade.
+        private string SomDoPasso(Vector3 pe, out float ajuste)
+        {
+            string nome = soloDoPasso.Nome(atual, pe);
+            if (nome.Contains("ponte") || nome.Contains("madeira") || nome.Contains("deque"))
+            {
+                ajuste = .66f;
+                return "passo_madeira";
+            }
+
+            if (nome.Contains("serra"))
+            {
+                ajuste = 1.3f;
+                return "passo_cascalho";
+            }
+
+            if (nome.Contains("areia") || nome.Contains("terra") || nome.Contains("grama") || nome.Contains("vegetacao") || nome.Contains("rural") || nome.Contains("margem"))
+            {
+                ajuste = .7f;
+                return "passo_terra";
+            }
+
+            ajuste = 1f;
+            return "passo_pedra";
         }
 
         private void AtualizarConfrontoSom(bool lutando, float dt)

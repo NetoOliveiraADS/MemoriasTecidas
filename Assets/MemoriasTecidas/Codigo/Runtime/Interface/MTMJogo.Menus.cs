@@ -392,7 +392,8 @@ namespace MemoriasTecidas.MundoV2
             }),
             ("SONS", new[]
             {
-                "Kenney (kenney.nl): passos, golpes, tear e interface. CC0.",
+                "Kenney (kenney.nl): passos na pedra, golpes, tear e interface. CC0.",
+                "Passos na terra, madeira e cascalho: congusbongus, swuing (CC BY 3.0) e Ali_6868 (CC0).",
                 "Freesound, pelo app Blanket: felix.blume, kvgarlic e gluckose (CC0); gezortenplotz (CC BY 3.0).",
                 "SoundBible: Lisa Redfern e ezwa. Domínio público.",
                 "0 A.D. © Wildfire Games (wildfiregames.com): cavalo, escudo e mercado. CC BY-SA 3.0.",

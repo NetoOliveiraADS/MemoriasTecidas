@@ -127,7 +127,7 @@ namespace MemoriasTecidas.MundoV2
                 {
                     // A imagem do fio é horizontal: gira 90° em volta do centro para o fio vertical.
                     var matriz = GUI.matrix;
-                    GUIUtility.RotateAroundPivot(90f, r.center);
+                    GirarEmVolta(90f, r.center);
                     GUI.DrawTexture(new Rect(r.center.x - r.height / 2f, r.center.y - r.width / 2f, r.height, r.width), t, ScaleMode.StretchToFill, true);
                     GUI.matrix = matriz;
                 }
