@@ -12,7 +12,10 @@ namespace MemoriasTecidas.MundoV2
         private const string ChaveSom = "MemoriasTecidas.Som.";
 
         private readonly Dictionary<string, AudioClip[]> sons = new Dictionary<string, AudioClip[]>();
-        private AudioSource efeitosSom, galopeSom, escutaSom;
+        private AudioSource efeitosSom, galopeSom, escutaSom, bicicletaSom, aguaSom;
+        private MTMRegiao regiaoAgua;
+        private readonly List<MTMSuperficieV23> aguasDoLugar = new List<MTMSuperficieV23>();
+        private float bicicletaAndando;
         private readonly AudioSource[] musicaSom = new AudioSource[2], ambienteSom = new AudioSource[2], lugarSom = new AudioSource[2];
         private int musicaAtiva, ambienteAtivo, lugarAtivo;
         private string musicaTocando, ambienteTocando, lugarTocando, painelAnteriorSom = "";
@@ -34,6 +37,8 @@ namespace MemoriasTecidas.MundoV2
             efeitosSom.volume = 1f;
             galopeSom = NovaFonteSom(raiz, true);
             escutaSom = NovaFonteSom(raiz, true);
+            bicicletaSom = NovaFonteSom(raiz, true);
+            aguaSom = NovaFonteSom(raiz, true);
             for (int i = 0; i < 2; i++)
             {
                 musicaSom[i] = NovaFonteSom(raiz, true);
@@ -115,16 +120,19 @@ namespace MemoriasTecidas.MundoV2
             float alvoMusica = volumeMusica * (abertura ? .55f : inicioAbertoUI ? .7f : lutando ? .34f : menu || falas != null ? .2f : .16f);
             TrocarLoop(musicaSom, ref musicaAtiva, ref musicaTocando, musica, alvoMusica, abertura || inicioAbertoUI || lutando ? 1.5f : 6f, dt);
 
-            // Ambiente em duas camadas. O vento fica em todo lugar (quase nada na tela inicial e dentro dos
-            // prédios); por cima dele, o som do lugar: água no rio e na beira, cidade ou mato de dia e
-            // grilos à noite. Na abertura, nos interiores e nas lutas só o vento.
+            // Ambiente em camadas. O vento fica em todo lugar (quase nada na tela inicial e dentro dos
+            // prédios); por cima dele, o som do lugar: pássaros no mato de dia e grilos à noite. A água do
+            // rio é uma camada à parte, que depende da distância até a margem. Na abertura, nos interiores
+            // e nas lutas só o vento.
             string lugar = abertura || inicioAbertoUI || lutando ? "" : AmbienteDoLugar();
             bool dentro = atual != null && atual.dados != null && atual.dados.interior;
             float vento = abertura ? .4f : inicioAbertoUI ? .12f : dentro ? .15f : lugar.Length > 0 ? .38f : .6f;
             TrocarLoop(ambienteSom, ref ambienteAtivo, ref ambienteTocando, "amb_vento", volumeEfeitos * vento * (menu && !abertura && !inicioAbertoUI ? .5f : 1f), 3f, dt);
             // Sem som do lugar, a camada só desce até sumir (fica com o último som, em silêncio).
-            float alvoLugar = lugar.Length == 0 ? 0f : volumeEfeitos * (menu ? .25f : .5f);
+            // Os pássaros ficam ao longe: mais baixos que os grilos da noite.
+            float alvoLugar = lugar.Length == 0 ? 0f : volumeEfeitos * (menu ? .25f : .5f) * (lugar == "amb_dia" ? .55f : 1f);
             TrocarLoop(lugarSom, ref lugarAtivo, ref lugarTocando, lugar.Length > 0 ? lugar : lugarTocando, alvoLugar, 4f, dt);
+            AtualizarAguaSom(abertura || inicioAbertoUI || lutando, menu, dt);
 
             // Painéis: um toque ao abrir.
             if (painel != painelAnteriorSom)
@@ -135,6 +143,7 @@ namespace MemoriasTecidas.MundoV2
             }
 
             AtualizarPassosSom(menu, dt);
+            AtualizarBicicletaSom(menu, dt);
             AtualizarTearSom();
             AtualizarConfrontoSom(lutando, dt);
         }
@@ -145,13 +154,74 @@ namespace MemoriasTecidas.MundoV2
             if (atual == null || atual.dados == null || atual.dados.interior)
                 return "";
             string id = atual.dados.id ?? "";
-            if (id == "rio" || id == "beira")
-                return "amb_rio";
             if (Escuridao > .5f)
                 return "amb_noite";
             // A cidade do jogo não tem gente nem carros andando: de dia ela fica só com o vento.
-            bool mato = id == "sitio" || id == "serra" || id == "carnaubal" || id == "vila" || id == "fabrica";
+            bool mato = id == "sitio" || id == "serra" || id == "carnaubal" || id == "vila" || id == "fabrica" || id == "rio" || id == "beira";
             return mato ? "amb_dia" : "";
+        }
+
+        // Água do rio: some de longe e cresce conforme o Neto chega perto da margem. Cheia até 1,5 unidade
+        // da água, sumindo de vez a 16 unidades. Só onde há água desenhada (rio e beira).
+        private void AtualizarAguaSom(bool desligar, bool menu, float dt)
+        {
+            if (aguaSom == null)
+                return;
+            if (regiaoAgua != atual)
+            {
+                regiaoAgua = atual;
+                aguasDoLugar.Clear();
+                if (atual != null && (atual.dados == null || !atual.dados.interior))
+                    foreach (var s in atual.GetComponentsInChildren<MTMSuperficieV23>(true))
+                        if (s.agua)
+                            aguasDoLugar.Add(s);
+            }
+
+            float alvo = 0f;
+            if (!desligar && aguasDoLugar.Count > 0 && corpo != null)
+            {
+                float d = DistanciaAgua(corpo.position);
+                float perto = 1f - Mathf.InverseLerp(1.5f, 16f, d);
+                alvo = volumeEfeitos * (menu ? .3f : .62f) * perto * perto;
+            }
+
+            if (alvo > 0f && !aguaSom.isPlaying)
+            {
+                var lista = SonsDe("amb_rio");
+                if (lista.Length > 0)
+                {
+                    aguaSom.clip = lista[0];
+                    aguaSom.Play();
+                }
+            }
+
+            aguaSom.volume = Mathf.MoveTowards(aguaSom.volume, alvo, dt * .6f);
+            if (aguaSom.isPlaying && aguaSom.volume <= .001f && alvo <= 0f)
+                aguaSom.Stop();
+        }
+
+        // Menor distância (no mundo) do ponto até a água do lugar; zero dentro dela.
+        private float DistanciaAgua(Vector2 mundo)
+        {
+            float menor = float.PositiveInfinity;
+            foreach (var s in aguasDoLugar)
+            {
+                if (s == null || !s.isActiveAndEnabled)
+                    continue;
+                Vector2[] pontos = s.Pontos();
+                Vector2 local = s.transform.InverseTransformPoint(mundo);
+                if (MTMCalculosMovimento.DentroPoligono(local, pontos))
+                    return 0f;
+                for (int i = 0, j = pontos.Length - 1; i < pontos.Length; j = i++)
+                {
+                    Vector2 a = s.transform.TransformPoint(pontos[j]), b = s.transform.TransformPoint(pontos[i]);
+                    Vector2 ab = b - a;
+                    float u = Mathf.Clamp01(Vector2.Dot(mundo - a, ab) / Mathf.Max(.0001f, ab.sqrMagnitude));
+                    menor = Mathf.Min(menor, Vector2.Distance(mundo, a + ab * u));
+                }
+            }
+
+            return menor;
         }
 
         // Música do momento fora das lutas. Sem o arquivo da festa ou da noite, fica a de exploração.
@@ -251,6 +321,45 @@ namespace MemoriasTecidas.MundoV2
             float volume = rapidez > 4.2f ? .75f : .6f;
             string som = SomDoPasso(corpo != null ? (Vector3)corpo.position : Vector3.zero, out float ajuste);
             TocarSom(som, volume * ajuste, .08f);
+        }
+
+        // De bicicleta: o chiado dos pneus e a corrente acompanham a rapidez (mais alto e um pouco mais agudo
+        // quanto mais rápido). Ao parar depois de pedalar um pouco, a catraca roda sozinha até parar.
+        private void AtualizarBicicletaSom(bool menu, float dt)
+        {
+            if (bicicletaSom == null)
+                return;
+            bool pedalando = PedalandoBicicleta && !menu && falas == null && corpo != null;
+            float maxima = Mathf.Max(.1f, velocidade * multiplicadorBicicleta);
+            float rapidez = pedalando ? Mathf.Clamp01(corpo.linearVelocity.magnitude / maxima) : 0f;
+            if (rapidez > .15f)
+            {
+                if (!bicicletaSom.isPlaying)
+                {
+                    var lista = SonsDe("bicicleta_rodar");
+                    if (lista.Length > 0)
+                    {
+                        bicicletaSom.clip = lista[0];
+                        bicicletaSom.time = Random.Range(0f, lista[0].length * .9f);
+                        bicicletaSom.Play();
+                    }
+                }
+
+                bicicletaAndando += dt;
+            }
+            else
+            {
+                if (bicicletaAndando > .6f && pedalando)
+                    TocarSom("bicicleta_catraca", .7f, .04f);
+                bicicletaAndando = 0f;
+            }
+
+            float alvo = volumeEfeitos * (inicioAbertoUI ? 0f : .55f) * rapidez;
+            // Sobe rápido ao arrancar e desce rápido ao parar, sem estalo.
+            bicicletaSom.volume = Mathf.MoveTowards(bicicletaSom.volume, alvo, dt * 3f);
+            bicicletaSom.pitch = .88f + .24f * rapidez;
+            if (bicicletaSom.isPlaying && bicicletaSom.volume <= .001f && alvo <= 0f)
+                bicicletaSom.Stop();
         }
 
         // O passo segue o chão sob os pés: terra e grama, cascalho na Serra, madeira nas pontes e

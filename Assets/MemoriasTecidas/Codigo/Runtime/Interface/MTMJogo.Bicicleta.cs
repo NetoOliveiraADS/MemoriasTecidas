@@ -170,7 +170,7 @@ namespace MemoriasTecidas.MundoV2
             bicicleta.SetActive(false);
             Reposicionar(bicicleta.transform.position);
             AplicarPosesBicicleta(true);
-            TocarSom("ui_clique", .7f, .05f);
+            TocarSom("bicicleta_campainha", .5f, .03f);
             Avisar("De bicicleta! Aperte E longe de outras pessoas e objetos para descer.");
         }
 
