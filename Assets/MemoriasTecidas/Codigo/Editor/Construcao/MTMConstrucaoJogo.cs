@@ -315,11 +315,10 @@ namespace MemoriasTecidas.MundoV2
             t.AppendLine("- Kenney, www.kenney.nl: passos na pedra, golpes, tear e interface. CC0 1.0.");
             t.AppendLine("- Passos na terra, na madeira e no cascalho: pacote \"Footsteps on different surfaces\", de congusbongus");
             t.AppendLine("  (OpenGameArt), com gravações de swuing (CC BY 3.0) e Ali_6868 (CC0), do Freesound.");
-            t.AppendLine("- Freesound, pelo app Blanket (github.com/rafaelmardojai/blanket): felix.blume, kvgarlic e gluckose (CC0);");
-            t.AppendLine("  gezortenplotz (CC BY 3.0).");
+            t.AppendLine("- Freesound, pelo app Blanket (github.com/rafaelmardojai/blanket): felix.blume, kvgarlic e gluckose (CC0).");
             t.AppendLine("- SoundBible: Lisa Redfern e ezwa. Domínio público.");
             t.AppendLine("- Vento: \"wind1\", de Luke.RUSTLTD (OpenGameArt). CC0.");
-            t.AppendLine("- 0 A.D. © Wildfire Games, www.wildfiregames.com: cavalo, escudo e mercado. CC BY-SA 3.0.");
+            t.AppendLine("- 0 A.D. © Wildfire Games, www.wildfiregames.com: cavalo e escudo. CC BY-SA 3.0.");
             t.AppendLine();
             t.AppendLine("Letras");
             t.AppendLine("- DejaVu Sans e DejaVu Serif, projeto DejaVu Fonts (dejavu-fonts.github.io). Licença livre.");

@@ -27,11 +27,10 @@ Blanket (github.com/rafaelmardojai/blanket), sons de terceiros:
                "Wind" de felix.blume (freesound.org/s/217506), CC0.
   amb_noite    "Crickets Chirping At Night" de Lisa Redfern (soundbible.com), domínio público.
   amb_rio      "Stream" de gluckose (freesound.org/s/333987), CC0.
-  amb_cidade   "City" de gezortenplotz (freesound.org/s/44796), CC BY 3.0.
   fogueira     "Fireplace" de ezwa (soundbible.com), domínio público.
   golpe_ar*    feito a partir de "Wind" de felix.blume (CC0).
   Os ambientes (amb_*) tocam em loop; a emenda de cada um foi suavizada com 2 s de transição.
-  amb_dia (abafado acima de 4,5 kHz, para soar distante) no mato e na beira do rio de dia; amb_noite à noite; amb_rio cresce perto da água. amb_cidade fora de uso.
+  amb_dia (abafado acima de 4,5 kHz, para soar distante) no mato e na beira do rio de dia; amb_noite à noite; amb_rio cresce perto da água.
 
 0 A.D. (play0ad.com), © Wildfire Games (www.wildfiregames.com),
 licença Creative Commons Attribution-ShareAlike 3.0
@@ -39,7 +38,6 @@ licença Creative Commons Attribution-ShareAlike 3.0
   galope       passos de cavalo montado (mstep110 a mstep115).
   empina*      relinchos (horse_attack1 a 3) com cascos.
   golpe_aparado*  impactos em escudo de madeira (shield_wood).
-  amb_cidade   mistura com "amb_trade_10" (mercado) e "civ_dog_bark" (latido).
   Estes arquivos modificados continuam sob CC BY-SA 3.0.
 
 Sintetizados para o projeto (sem gravação de terceiros):
