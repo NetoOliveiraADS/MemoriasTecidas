@@ -42,6 +42,7 @@ namespace MemoriasTecidas.MundoV2
             if (chegouDestinoGuiado)
                 destinoGuiadoTecido = "";
             MTMContatoCenario.Preparar(atual);
+            MTMBordaTerra.Preparar(atual);
             PrepararAmostraPrimeiroFio();
             Reposicionar(chegada);
             bool primeiraVisita = !estado.Tem("visitou_" + id);

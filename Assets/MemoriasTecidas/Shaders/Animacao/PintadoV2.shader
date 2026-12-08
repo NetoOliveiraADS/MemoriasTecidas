@@ -13,6 +13,8 @@ Shader "MemoriasTecidas/VidaV22/Pintado"
         _MTM_Relevo("Relevo pintado",Range(0,1))=0
         _MTM_ArteOriginal("Acabamento original",Float)=0
         _MTM_RecorteOriginal("Limites da arte",Vector)=(0,0,1,1)
+        [PerRendererData] _MTM_BordaTerra("Faixa de terra (xmin, ymin, xmax, ymax no mundo)",Vector)=(0,0,0,0)
+        [PerRendererData] _MTM_BordaLados("Lados com borda irregular (esq, baixo, dir, cima)",Vector)=(0,0,0,0)
     }
     SubShader
     {
@@ -28,6 +30,7 @@ Shader "MemoriasTecidas/VidaV22/Pintado"
             #include "UnityCG.cginc"
             #include "Assets/MemoriasTecidas/Shaders/Includes/MTMIluminacao.cginc"
             #include "Assets/MemoriasTecidas/Shaders/Includes/MTMDetalheOriginal.cginc"
+            #include "Assets/MemoriasTecidas/Shaders/Includes/MTMBordaTerra.cginc"
             sampler2D _MainTex;float4 _MainTex_TexelSize,_Color,_MTM_Base;
             float _Efeito,_Sombra,_Agua,_CorteAlfa,_MTM_Relevo,_MTM_ArteOriginal;
             float4 _MTM_RecorteOriginal;
@@ -47,6 +50,7 @@ Shader "MemoriasTecidas/VidaV22/Pintado"
                 if(_MTM_ArteOriginal>.5&&_Sombra<.5)
                     amostra=MTMDetalharOriginal(_MainTex,uv,amostra,_MainTex_TexelSize,_MTM_RecorteOriginal,0,_Agua);
                 float4 c=amostra*i.color;
+                c.a*=MTMBordaTerra(i.world);
                 clip(c.a-_CorteAlfa);
                 if(_Sombra>.5)return float4(i.color.rgb,c.a);
                 if(_MTM_ArteOriginal<.5&&_MTM_Relevo>.001&&_MTV_Quality>1.5)
