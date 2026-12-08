@@ -13,8 +13,8 @@ A proposta de Memórias Tecidas é instigar a curiosidade e despertar o interess
 
 ### Instalação
 
-1. Baixe o arquivo `.zip` do jogo para Windows na aba **Releases** deste repositório.
-2. Clique com o botão direito no arquivo e escolha **Extrair tudo**.
+1. Baixe o arquivo `MemoriasTecidas.rar` na aba **Releases** deste repositório.
+2. Extraia o arquivo. No Windows 11, clique com o botão direito e escolha **Extrair tudo**. No Windows 10, use um programa gratuito como o [7-Zip](https://www.7-zip.org) ou o WinRAR.
 3. Abra a pasta extraída e dê dois cliques em `MemoriasTecidas.exe`.
 
 Deixe a pasta `MemoriasTecidas_Data` e os outros arquivos sempre junto do executável. Se o Windows mostrar o aviso "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**.
