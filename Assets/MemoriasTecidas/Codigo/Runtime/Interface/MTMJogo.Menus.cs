@@ -374,6 +374,9 @@ namespace MemoriasTecidas.MundoV2
                 painel = "creditos";
                 LimparFocoUI();
             }
+
+            // A mesma versão do executável e do LEIA-ME (bundleVersion, definida na construção da build).
+            TextoTecido(new Rect(846, 616, 220, 40), "Versão " + Application.version, 14, AlfaTecido(textoPapelUI, .8f), false, TextAnchor.MiddleRight);
         }
 
         // Créditos por assunto: o que foi usado, de quem é e de onde veio. Os endereços completos ficam no LEIA-ME.
