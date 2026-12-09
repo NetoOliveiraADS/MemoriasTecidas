@@ -49,7 +49,7 @@ namespace MemoriasTecidas.MundoV2
         {
             get
             {
-                return inicioAbertoUI || falas != null || painel.Length > 0 || ChegadaSegurando;
+                return inicioAbertoUI || falas != null || painel.Length > 0 || ChegadaSegurando || fasePassagem == 1;
             }
         }
 
@@ -204,6 +204,13 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
 
+            // Escurecendo para trocar de lugar: nada de teclas, só espera a troca.
+            if (fasePassagem == 1)
+            {
+                AtualizarPassagem();
+                return;
+            }
+
             if (ChegadaSegurando && (MTMEntrada.Apertou('e') || MTMEntrada.ConfirmouMenu()))
                 PularEsperaChegada();
             if (MTMEntrada.Apertou('m'))
@@ -238,6 +245,8 @@ namespace MemoriasTecidas.MundoV2
             if (AtualizarDeitadoNaRede())
                 return;
             movimento = MTMEntrada.Movimento();
+            if (AtualizarPassagem())
+                return;
             if (movimento.sqrMagnitude < .0001f && corpo != null)
                 corpo.linearVelocity = Vector2.zero;
             multiplicador = PedalandoBicicleta ? multiplicadorBicicleta : MTMEntrada.Correndo() ? multiplicadorCorrida : 1f;
@@ -266,6 +275,14 @@ namespace MemoriasTecidas.MundoV2
         private void LateUpdate()
         {
             AtualizarCameraFluida();
+            // Só nas fotos do teste (":inteiro"): a câmera mostra a região toda.
+            if (vistaInteiraTeste && atual != null && cameraDoMapa != null)
+            {
+                Vector2 d = DimensoesCamera();
+                cameraDoMapa.orthographicSize = Mathf.Max(d.y * .5f, d.x * .5f / Mathf.Max(.1f, cameraDoMapa.aspect));
+                cameraDoMapa.transform.position = atual.transform.position + new Vector3(0f, 0f, cameraDoMapa.transform.position.z - atual.transform.position.z);
+            }
+
             AtualizarLanterna();
             EsconderAnelGuiaSeParado();
         }

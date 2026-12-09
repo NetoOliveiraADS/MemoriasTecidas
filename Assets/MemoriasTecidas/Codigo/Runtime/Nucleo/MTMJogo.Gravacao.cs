@@ -14,6 +14,7 @@ namespace MemoriasTecidas.MundoV2
     {
         private const int QuadrosPorSegundoGravacao = 15;
         private bool gravandoTeste, pilotoTeste, pilotoViuTearPronto;
+        private Vector2 pilotoAndar;
 
         private IEnumerator GravarQuadros(string pasta, float segundos)
         {
@@ -71,7 +72,7 @@ namespace MemoriasTecidas.MundoV2
                 }
 
                 if (!EmConfronto)
-                    MTMEntrada.MovimentoDeTeste = null;
+                    MTMEntrada.MovimentoDeTeste = pilotoAndar.sqrMagnitude > 0f && falas == null ? pilotoAndar : (Vector2?)null;
                 if (falas != null && Time.time >= proximaTecla)
                 {
                     proximaTecla = Time.time + 1.6f;

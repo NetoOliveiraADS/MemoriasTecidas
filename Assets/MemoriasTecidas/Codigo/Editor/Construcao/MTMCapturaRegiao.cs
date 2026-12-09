@@ -68,6 +68,19 @@ namespace MemoriasTecidas.MundoV2
                 File.WriteAllBytes(saida, tex.EncodeToPNG());
                 Debug.Log("Captura: " + Path.GetFullPath(saida) + " (região " + regiaoId + ", " + largura + " x " + altura + ")");
 
+                // "-colisores arquivo": a caixa de cada colisor sólido da região (para ver por onde dá para andar).
+                var colisores = Argumento("-colisores");
+                if (!string.IsNullOrEmpty(colisores))
+                {
+                    var texto = new StringBuilder();
+                    Physics2D.SyncTransforms();
+                    foreach (var c in alvo.GetComponentsInChildren<Collider2D>(false))
+                        if (c.enabled && !c.isTrigger)
+                            texto.AppendLine(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.00}	{1:0.00}	{2:0.00}	{3:0.00}	{4}",
+                                c.bounds.min.x, c.bounds.min.y, c.bounds.max.x, c.bounds.max.y, c.name));
+                    File.WriteAllText(colisores, texto.ToString());
+                }
+
                 var medir = Argumento("-medir");
                 if (!string.IsNullOrEmpty(medir))
                     MedirPrefabs(medir);

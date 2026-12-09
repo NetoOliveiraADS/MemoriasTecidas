@@ -24,7 +24,7 @@ namespace MemoriasTecidas.MundoV2
 
         // Verdadeiro nas execuções de teste e de fotos: elas mudam zoom, lanterna e telas à vontade, e nada disso
         // pode ficar gravado nas preferências do jogador (ver as funções Salvar...Preferencias e AlternarLanterna).
-        private bool execucaoDeTeste;
+        private bool execucaoDeTeste, vistaInteiraTeste;
 
         private void PrepararTesteAutomatico()
         {
@@ -92,6 +92,16 @@ namespace MemoriasTecidas.MundoV2
                     float.TryParse(partesFoto[i].Substring(7), NumberStyles.Float, CultureInfo.InvariantCulture, out gravarFoto);
                 else if (partesFoto[i] == "piloto")
                     pilotoTeste = true;
+                // ":inteiro": a câmera mostra a região toda (para planejar o cenário).
+                else if (partesFoto[i] == "inteiro")
+                    vistaInteiraTeste = true;
+                // ":andar=x,y": o piloto empurra o Neto nessa direção (para gravar uma passagem entre lugares).
+                else if (partesFoto[i].StartsWith("andar=", StringComparison.Ordinal))
+                {
+                    string[] xy = partesFoto[i].Substring(6).Split(',');
+                    pilotoTeste = true;
+                    pilotoAndar = new Vector2(float.Parse(xy[0], CultureInfo.InvariantCulture), float.Parse(xy[1], CultureInfo.InvariantCulture));
+                }
                 // ":lanterna=0" ou ":lanterna=1": a lanterna do Neto desligada ou ligada (só nesta execução).
                 else if (partesFoto[i].StartsWith("lanterna=", StringComparison.Ordinal))
                     lanternaLigada = partesFoto[i].EndsWith("1", StringComparison.Ordinal);
@@ -482,6 +492,29 @@ namespace MemoriasTecidas.MundoV2
                     jornadaIniciadaUI = true;
                     possuiJornadaUI = true;
                     painel = "";
+                    // "passagens": lista no log cada saída, a chegada dela e onde fica a passagem de volta.
+                    if (qual == "passagens")
+                        foreach (var r in regioes)
+                        {
+                            if (r == null || r.pontos == null)
+                                continue;
+                            foreach (var p in r.pontos)
+                            {
+                                if (p == null || p.dados == null || p.dados.tipo != "saida")
+                                    continue;
+                                var destino = Array.Find(regioes, x => x != null && x.dados.id == p.dados.destino);
+                                MTMPonto volta = destino == null || destino.pontos == null ? null
+                                    : Array.Find(destino.pontos, x => x != null && x.dados != null && x.dados.tipo == "saida" && x.dados.destino == r.dados.id);
+                                Vector2 chegada = new Vector2(p.dados.chegadaX, p.dados.chegadaY);
+                                Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                                    "[Passagem] {0} -> {1} | saida {2} em ({3:0.0};{4:0.0}) | chegada ({5:0.0};{6:0.0}) | volta {7} em ({8:0.0};{9:0.0}) dist {10:0.0} | centro destino ({11:0.0};{12:0.0}) interior={13}",
+                                    r.dados.id, p.dados.destino, p.dados.id, p.transform.position.x, p.transform.position.y, chegada.x, chegada.y,
+                                    volta != null ? volta.dados.id : "-", volta != null ? volta.transform.position.x : 0f, volta != null ? volta.transform.position.y : 0f,
+                                    volta != null ? Vector2.Distance(chegada, volta.transform.position) : -1f,
+                                    destino != null ? destino.transform.position.x : 0f, destino != null ? destino.transform.position.y : 0f, destino != null && destino.dados.interior));
+                            }
+                        }
+
                     // "caminhantes": só a conferência dos moradores que andam pela Rua do Comércio, três vezes, no log.
                     if (qual == "caminhantes")
                         for (int vez = 0; vez < 3; vez++)
@@ -877,6 +910,7 @@ namespace MemoriasTecidas.MundoV2
 
                 TestarMoradores(Anotar);
                 TestarPlacasNoCaminho(Anotar);
+                TestarLigacoes(Anotar);
                 TestarPontosDasPessoas(Anotar);
                 TestarFalasSemBastidores(Anotar);
                 yield return TestarConversaDePerto("mercado", "npc_feirante", Anotar);

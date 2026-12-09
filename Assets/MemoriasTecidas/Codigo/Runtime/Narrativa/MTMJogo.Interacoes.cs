@@ -75,7 +75,7 @@ namespace MemoriasTecidas.MundoV2
             quadroDaAcao = Time.frameCount;
             if (d.tipo == "saida")
             {
-                IrPara(d.destino, new Vector2(d.chegadaX, d.chegadaY));
+                PassarPor(ponto);
                 return;
             }
 

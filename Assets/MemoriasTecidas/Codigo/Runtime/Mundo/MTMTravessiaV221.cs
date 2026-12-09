@@ -78,7 +78,7 @@ namespace MemoriasTecidas.MundoV2
             if (!pronto || Bloqueado || ponto == null || ponto.dados == null || ponto.dados.tipo != "saida" || !Disponivel(ponto))
                 return false;
             quadroDaAcao = Time.frameCount;
-            return IrPara(ponto.dados.destino, new Vector2(ponto.dados.chegadaX, ponto.dados.chegadaY));
+            return PassarPor(ponto);
         }
     }
 }

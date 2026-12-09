@@ -368,6 +368,7 @@ namespace MemoriasTecidas.MundoV2
                     PainelUI();
                 else
                     HUDCompacta();
+                PassagemUI();
                 FinalizarFocoUI();
             }
             finally

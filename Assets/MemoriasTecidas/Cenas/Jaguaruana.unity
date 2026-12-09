@@ -1987,88 +1987,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4605066290151978528, guid: 0bea3457a5de0b040aadb142f93f660b, type: 3}
   m_PrefabInstance: {fileID: 30056294}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &32167540
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 32167541}
-  - component: {fileID: 32167542}
-  - component: {fileID: 32167543}
-  m_Layer: 0
-  m_Name: Interacao_praca_para_rua
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &32167541
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 32167540}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.7, y: 28.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1573656137}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &32167542
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 32167540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
-  dados:
-    id: praca_para_rua
-    nome: "Rua do Com\xE9rcio"
-    tipo: saida
-    destino: rua
-    evento: 
-    condicao: 
-    fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
-    legenda: 
-    falas: []
-    x: 16.7
-    y: 28.2
-    chegadaX: -34.3
-    chegadaY: -4.799999
-    noturno: 0
-  retrato: {fileID: 0}
-  recorteRosto:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  alcance: 2.2
---- !u!114 &32167543
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 32167540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
-  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  vida: {fileID: 413900451}
 --- !u!1001 &33647358
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2655,88 +2573,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2071060366877712562, guid: 9cf5b91f109b71d44b03bfc31388108a, type: 3}
   m_PrefabInstance: {fileID: 36791251}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &37208210
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 37208211}
-  - component: {fileID: 37208212}
-  - component: {fileID: 37208213}
-  m_Layer: 0
-  m_Name: Interacao_carnaubal_para_praca
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &37208211
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 37208210}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -25.650002, y: -6.8500004, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2137029683}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &37208212
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 37208210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
-  dados:
-    id: carnaubal_para_praca
-    nome: "Pra\xE7a Matriz"
-    tipo: saida
-    destino: praca
-    evento: 
-    condicao: 
-    fonte: 
-    legenda: 
-    falas: []
-    x: -25.650002
-    y: -6.8500004
-    chegadaX: 0.20000076
-    chegadaY: -25.3
-    noturno: 0
-  retrato: {fileID: 0}
-  recorteRosto:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  alcance: 2.2
---- !u!114 &37208213
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 37208210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
-  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  vida: {fileID: 413900451}
 --- !u!1001 &39360196
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3182,6 +3018,7 @@ Transform:
   m_Children:
   - {fileID: 1742903441}
   - {fileID: 1960019864}
+  - {fileID: 691185489}
   m_Father: {fileID: 795224881}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &54543688
@@ -4083,6 +3920,88 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
   idPonto: pdf_bau
+--- !u!1 &86134694
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 86134695}
+  - component: {fileID: 86134697}
+  - component: {fileID: 86134696}
+  m_Layer: 0
+  m_Name: Interacao_fabrica_para_carnaubal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &86134695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86134694}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -15.3, y: 13.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1256804764}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &86134696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86134694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
+  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  vida: {fileID: 413900451}
+--- !u!114 &86134697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86134694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
+  dados:
+    id: fabrica_para_carnaubal
+    nome: Carnaubal
+    tipo: saida
+    destino: carnaubal
+    evento: 
+    condicao: 
+    fonte: 
+    legenda: 
+    falas: []
+    x: -15.3
+    y: 13.5
+    chegadaX: 0
+    chegadaY: -13.4
+    noturno: 0
+  retrato: {fileID: 0}
+  recorteRosto:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  alcance: 2.2
 --- !u!1 &86229645
 GameObject:
   m_ObjectHideFlags: 0
@@ -6208,6 +6127,157 @@ Transform:
   - {fileID: 739624457}
   m_Father: {fileID: 1584008949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &146728452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 146728453}
+  - component: {fileID: 146728456}
+  - component: {fileID: 146728455}
+  - component: {fileID: 146728454}
+  m_Layer: 0
+  m_Name: "Placa \xB7 Vila das Tecel\xE3s"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &146728453
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146728452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.7, y: -21.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8254988984}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &146728454
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146728452}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4995, y: 0.0512}
+    oldSize: {x: 2.79375, y: 3.1875}
+    newSize: {x: 2.79375, y: 3.1875}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.46, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!114 &146728455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146728452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
+--- !u!212 &146728456
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146728452}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 478
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 93e9090266c9493f9b24e89de2de6936, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.79375, y: 3.1875}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
 --- !u!1 &149655285
 GameObject:
   m_ObjectHideFlags: 0
@@ -6891,88 +6961,6 @@ MonoBehaviour:
   fixarCorpo: 1
   ventoNoCabelo: 0.004
   respiracao: 0
---- !u!1 &159194933
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 159194934}
-  - component: {fileID: 159194935}
-  - component: {fileID: 159194936}
-  m_Layer: 0
-  m_Name: Interacao_rio_para_sitio
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &159194934
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 159194933}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 33.2, y: -16.8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 770151438}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &159194935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 159194933}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
-  dados:
-    id: rio_para_sitio
-    nome: "S\xEDtio do Algod\xE3o"
-    tipo: saida
-    destino: sitio
-    evento: 
-    condicao: 
-    fonte: 
-    legenda: 
-    falas: []
-    x: 33.2
-    y: -16.8
-    chegadaX: -23.150002
-    chegadaY: -6.8500004
-    noturno: 0
-  retrato: {fileID: 0}
-  recorteRosto:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  alcance: 2.2
---- !u!114 &159194936
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 159194933}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
-  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  vida: {fileID: 413900451}
 --- !u!1001 &161070058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8817,7 +8805,7 @@ GameObject:
   - component: {fileID: 189533378}
   - component: {fileID: 189533379}
   m_Layer: 0
-  m_Name: Interacao_serra_para_sitio
+  m_Name: Interacao_serra_para_beira
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8851,10 +8839,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: serra_para_sitio
-    nome: "S\xEDtio do Algod\xE3o"
+    id: serra_para_beira
+    nome: "Beira-Rio \xB7 Polo de Lazer"
     tipo: saida
-    destino: sitio
+    destino: beira
     evento: 
     condicao: 
     fonte: 
@@ -8862,8 +8850,8 @@ MonoBehaviour:
     falas: []
     x: -0.15000153
     y: -14.650002
-    chegadaX: -0.15000153
-    chegadaY: -13.35
+    chegadaX: 0.20000076
+    chegadaY: 18.800001
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -8970,7 +8958,7 @@ GameObject:
   - component: {fileID: 193202109}
   - component: {fileID: 193202110}
   m_Layer: 0
-  m_Name: Interacao_mercado_para_praca
+  m_Name: Interacao_mercado_para_entrada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9004,10 +8992,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: mercado_para_praca
-    nome: "Pra\xE7a Matriz"
+    id: mercado_para_entrada
+    nome: Entrada da cidade
     tipo: saida
-    destino: praca
+    destino: entrada
     evento: 
     condicao: 
     fonte: 
@@ -9015,8 +9003,8 @@ MonoBehaviour:
     falas: []
     x: -36
     y: -6
-    chegadaX: 15.200001
-    chegadaY: -26.8
+    chegadaX: 33.6
+    chegadaY: -6
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -9523,7 +9511,7 @@ Transform:
   m_GameObject: {fileID: 218683697}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.20000076, y: -22.8, z: 0}
+  m_LocalPosition: {x: 0.2, y: 23.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9543,7 +9531,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
     id: rio_para_beira
-    nome: Beira-Rio
+    nome: "Beira-Rio \xB7 Polo de Lazer"
     tipo: saida
     destino: beira
     evento: 
@@ -9551,10 +9539,10 @@ MonoBehaviour:
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
     legenda: 
     falas: []
-    x: 0.20000076
-    y: -22.8
-    chegadaX: 0.20000076
-    chegadaY: 18.7
+    x: 0.2
+    y: 23.5
+    chegadaX: 0.2
+    chegadaY: -19.1
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -11427,6 +11415,157 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 256413773}
   m_Mesh: {fileID: 0}
+--- !u!1 &256923694
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 256923695}
+  - component: {fileID: 256923698}
+  - component: {fileID: 256923697}
+  - component: {fileID: 256923696}
+  m_Layer: 0
+  m_Name: "Placa \xB7 Pra\xE7a Matriz"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &256923695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256923694}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.500001, y: 7.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1036439593}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &256923696
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256923694}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4995, y: 0.0512}
+    oldSize: {x: 2.79375, y: 3.1875}
+    newSize: {x: 2.79375, y: 3.1875}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.46, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!114 &256923697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256923694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
+--- !u!212 &256923698
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256923694}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 34
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 20f2a2fa13d94d5eb1f1d8b323c6eea5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.79375, y: 3.1875}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
 --- !u!1001 &259751136
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19312,7 +19451,7 @@ GameObject:
   - component: {fileID: 316241757}
   - component: {fileID: 316241758}
   m_Layer: 0
-  m_Name: Interacao_vila_para_carnaubal
+  m_Name: Interacao_vila_para_sitio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19346,10 +19485,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: vila_para_carnaubal
-    nome: Carnaubal
+    id: vila_para_sitio
+    nome: "S\xEDtio do Algod\xE3o"
     tipo: saida
-    destino: carnaubal
+    destino: sitio
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -19357,8 +19496,8 @@ MonoBehaviour:
     falas: []
     x: -35.25
     y: -6.950001
-    chegadaX: 0
-    chegadaY: -13.2
+    chegadaX: 23.5
+    chegadaY: -6.9
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -31935,10 +32074,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: vila_para_carnaubal
-      nome: Carnaubal
+    - id: vila_para_sitio
+      nome: "S\xEDtio do Algod\xE3o"
       tipo: saida
-      destino: carnaubal
+      destino: sitio
       evento: 
       condicao: 
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -31946,13 +32085,13 @@ MonoBehaviour:
       falas: []
       x: -35.25
       y: -6.950001
-      chegadaX: 0
-      chegadaY: -13.2
+      chegadaX: 23.5
+      chegadaY: -6.9
       noturno: 0
-    - id: vila_para_beira
-      nome: Beira-Rio
+    - id: vila_para_rio
+      nome: Rio Serafim / Jaguaribe
       tipo: saida
-      destino: beira
+      destino: rio
       evento: 
       condicao: 
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -31960,8 +32099,8 @@ MonoBehaviour:
       falas: []
       x: 35.25
       y: -5.950001
-      chegadaX: -26.3
-      chegadaY: -15.799999
+      chegadaX: -30.4
+      chegadaY: -16.8
       noturno: 0
     - id: tear_quintal
       nome: Tear do quintal
@@ -31981,6 +32120,20 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
+    - id: vila_para_entrada
+      nome: Entrada da cidade
+      tipo: saida
+      destino: entrada
+      evento: 
+      condicao: 
+      fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+      legenda: 
+      falas: []
+      x: 6
+      y: 18.5
+      chegadaX: 0
+      chegadaY: -20.1
+      noturno: 0
     agua: []
   pontos:
   - {fileID: 1332991962}
@@ -31989,89 +32142,8 @@ MonoBehaviour:
   - {fileID: 74493588}
   - {fileID: 316241757}
   - {fileID: 1913449080}
+  - {fileID: 1343001512}
   aparicoes: []
---- !u!1 &373932116
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 373932117}
-  - component: {fileID: 373932118}
-  - component: {fileID: 373932119}
-  m_Layer: 0
-  m_Name: Interacao_carnaubal_para_rio
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &373932117
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 373932116}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 25.849998, y: -6.8500004, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2137029683}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &373932118
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 373932116}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
-  dados:
-    id: carnaubal_para_rio
-    nome: Rio Serafim / Jaguaribe
-    tipo: saida
-    destino: rio
-    evento: 
-    condicao: 
-    fonte: 
-    legenda: 
-    falas: []
-    x: 25.849998
-    y: -6.8500004
-    chegadaX: -30.3
-    chegadaY: -16.8
-    noturno: 0
-  retrato: {fileID: 0}
-  recorteRosto:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  alcance: 2.2
---- !u!114 &373932119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 373932116}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
-  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  vida: {fileID: 413900451}
 --- !u!1 &375866842
 GameObject:
   m_ObjectHideFlags: 0
@@ -33269,6 +33341,8 @@ MonoBehaviour:
     rede: 0
     amostraPrimeiroFio: 
     tearPrimeiroFio: 
+    bandaRecorde: 0
+    bandaEstrelas: 0
     marcos: []
     versaoRoteiro: 0
     colecao: []
@@ -36054,6 +36128,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 917981962}
+  - {fileID: 1637404620}
   m_Father: {fileID: 1818768092}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &468323751
@@ -37050,7 +37125,7 @@ GameObject:
   - component: {fileID: 494897669}
   - component: {fileID: 494897670}
   m_Layer: 0
-  m_Name: Interacao_entrada_para_praca
+  m_Name: Interacao_entrada_para_mercado
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37084,10 +37159,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: entrada_para_praca
-    nome: "Pra\xE7a Matriz"
+    id: entrada_para_mercado
+    nome: Mercado Municipal
     tipo: saida
-    destino: praca
+    destino: mercado
     evento: 
     condicao: 
     fonte: 
@@ -37095,8 +37170,8 @@ MonoBehaviour:
     falas: []
     x: 36
     y: -6
-    chegadaX: -14.799999
-    chegadaY: -26.8
+    chegadaX: -33.6
+    chegadaY: -6
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -37151,7 +37226,6 @@ Transform:
   m_Children:
   - {fileID: 193202108}
   - {fileID: 662296603}
-  - {fileID: 1864673456}
   - {fileID: 1886206646}
   m_Father: {fileID: 1147200841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -40968,10 +41042,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: rio_para_carnaubal
-      nome: Carnaubal
+    - id: rio_para_vila
+      nome: "Vila das Tecel\xE3s"
       tipo: saida
-      destino: carnaubal
+      destino: vila
       evento: 
       condicao: 
       fonte: 
@@ -40979,25 +41053,11 @@ MonoBehaviour:
       falas: []
       x: -32.8
       y: -16.8
-      chegadaX: 22.849998
-      chegadaY: -6.8500004
-      noturno: 0
-    - id: rio_para_sitio
-      nome: "S\xEDtio do Algod\xE3o"
-      tipo: saida
-      destino: sitio
-      evento: 
-      condicao: 
-      fonte: 
-      legenda: 
-      falas: []
-      x: 33.2
-      y: -16.8
-      chegadaX: -23.150002
-      chegadaY: -6.8500004
+      chegadaX: 32.85
+      chegadaY: -5.950001
       noturno: 0
     - id: rio_para_beira
-      nome: Beira-Rio
+      nome: "Beira-Rio \xB7 Polo de Lazer"
       tipo: saida
       destino: beira
       evento: 
@@ -41005,17 +41065,16 @@ MonoBehaviour:
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
       legenda: 
       falas: []
-      x: 0.20000076
-      y: -22.8
-      chegadaX: 0.20000076
-      chegadaY: 18.7
+      x: 0.2
+      y: 23.5
+      chegadaX: 0.2
+      chegadaY: -19.1
       noturno: 0
     agua: []
   pontos:
   - {fileID: 1081214357}
   - {fileID: 192451742}
   - {fileID: 1086873909}
-  - {fileID: 159194935}
   - {fileID: 218683699}
   aparicoes:
   - {fileID: 1387117480}
@@ -46899,6 +46958,7 @@ Transform:
   m_Children:
   - {fileID: 316241756}
   - {fileID: 1913449079}
+  - {fileID: 1343001510}
   m_Father: {fileID: 373883587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &576292626
@@ -50323,7 +50383,7 @@ GameObject:
   - component: {fileID: 652392443}
   - component: {fileID: 652392444}
   m_Layer: 0
-  m_Name: Interacao_entrada_para_largo
+  m_Name: Interacao_entrada_para_fabrica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50357,10 +50417,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: entrada_para_largo
-    nome: "Av. Sim\xE3o de G\xF3is"
+    id: entrada_para_fabrica
+    nome: "P\xE1tio da f\xE1brica"
     tipo: saida
-    destino: largo
+    destino: fabrica
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -50368,8 +50428,8 @@ MonoBehaviour:
     falas: []
     x: -36
     y: -6
-    chegadaX: -40.8
-    chegadaY: -6
+    chegadaX: 23.449999
+    chegadaY: -6.6500015
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -50672,7 +50732,7 @@ GameObject:
   - component: {fileID: 662296604}
   - component: {fileID: 662296605}
   m_Layer: 0
-  m_Name: Interacao_mercado_para_fabrica
+  m_Name: Interacao_mercado_para_rua
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50706,10 +50766,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: mercado_para_fabrica
-    nome: "P\xE1tio da f\xE1brica"
+    id: mercado_para_rua
+    nome: "Rua do Com\xE9rcio"
     tipo: saida
-    destino: fabrica
+    destino: rua
     evento: 
     condicao: 
     fonte: 
@@ -50717,8 +50777,8 @@ MonoBehaviour:
     falas: []
     x: 36
     y: -6
-    chegadaX: -23.150002
-    chegadaY: -6.6500015
+    chegadaX: -34.399998
+    chegadaY: -4.799999
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -51057,6 +51117,88 @@ MonoBehaviour:
     width: 0.46266168
     height: 0.34858072
   alcance: 1.45
+--- !u!1 &672258750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 672258751}
+  - component: {fileID: 672258753}
+  - component: {fileID: 672258752}
+  m_Layer: 0
+  m_Name: Interacao_beira_para_rio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &672258751
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672258750}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.2, y: -21.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1051738618}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &672258752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672258750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
+  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  vida: {fileID: 413900451}
+--- !u!114 &672258753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672258750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
+  dados:
+    id: beira_para_rio
+    nome: Rio Serafim / Jaguaribe
+    tipo: saida
+    destino: rio
+    evento: 
+    condicao: 
+    fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+    legenda: 
+    falas: []
+    x: 0.2
+    y: -21.5
+    chegadaX: 0.2
+    chegadaY: 21.1
+    noturno: 0
+  retrato: {fileID: 0}
+  recorteRosto:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  alcance: 2.2
 --- !u!1001 &674362444
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51888,6 +52030,170 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4605066290151978528, guid: 0bea3457a5de0b040aadb142f93f660b, type: 3}
   m_PrefabInstance: {fileID: 689526241}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &691185488
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 691185489}
+  - component: {fileID: 691185491}
+  - component: {fileID: 691185490}
+  m_Layer: 0
+  m_Name: Interacao_rua_para_praca
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &691185489
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691185488}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 18.2, y: 8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 51270269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &691185490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691185488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
+  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  vida: {fileID: 413900451}
+--- !u!114 &691185491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691185488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
+  dados:
+    id: rua_para_praca
+    nome: "Pra\xE7a Matriz"
+    tipo: saida
+    destino: praca
+    evento: 
+    condicao: 
+    fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+    legenda: 
+    falas: []
+    x: 18.2
+    y: 8
+    chegadaX: 16.7
+    chegadaY: -26.4
+    noturno: 0
+  retrato: {fileID: 0}
+  recorteRosto:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  alcance: 2.2
+--- !u!1 &693354836
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 693354837}
+  - component: {fileID: 693354839}
+  - component: {fileID: 693354838}
+  m_Layer: 0
+  m_Name: Interacao_entrada_para_largo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &693354837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 693354836}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 9, y: 22.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1677126211}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &693354838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 693354836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
+  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  vida: {fileID: 413900451}
+--- !u!114 &693354839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 693354836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
+  dados:
+    id: entrada_para_largo
+    nome: "Avenida Sim\xE3o de G\xF3is (Centro)"
+    tipo: saida
+    destino: largo
+    evento: 
+    condicao: 
+    fonte: 
+    legenda: 
+    falas: []
+    x: 9
+    y: 22.5
+    chegadaX: -41.6
+    chegadaY: -6
+    noturno: 0
+  retrato: {fileID: 0}
+  recorteRosto:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  alcance: 2.2
 --- !u!1 &693770853
 GameObject:
   m_ObjectHideFlags: 0
@@ -53348,7 +53654,7 @@ GameObject:
   - component: {fileID: 729056203}
   - component: {fileID: 729056204}
   m_Layer: 0
-  m_Name: Interacao_beira_para_rio
+  m_Name: Interacao_beira_para_serra
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53382,10 +53688,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: beira_para_rio
-    nome: Rio Serafim / Jaguaribe
+    id: beira_para_serra
+    nome: Serra Dantas
     tipo: saida
-    destino: rio
+    destino: serra
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -53393,8 +53699,8 @@ MonoBehaviour:
     falas: []
     x: 0.20000076
     y: 21.2
-    chegadaX: 0.20000076
-    chegadaY: -20.3
+    chegadaX: -0.15000153
+    chegadaY: -12.250002
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -55491,7 +55797,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1086873908}
-  - {fileID: 159194934}
   - {fileID: 218683698}
   m_Father: {fileID: 555167264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -56960,19 +57265,19 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: rua_para_praca
-      nome: "Pra\xE7a Matriz"
+    - id: rua_para_beira
+      nome: "Beira-Rio \xB7 Polo de Lazer"
       tipo: saida
-      destino: praca
+      destino: beira
       evento: 
       condicao: 
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
       legenda: 
       falas: []
-      x: -36.8
+      x: 37.2
       y: -4.799999
-      chegadaX: 15.700001
-      chegadaY: 25.7
+      chegadaX: -26.4
+      chegadaY: -15.799999
       noturno: 0
     - id: rua_para_mercado
       nome: Mercado Municipal
@@ -56985,8 +57290,8 @@ MonoBehaviour:
       falas: []
       x: 37.2
       y: -4.799999
-      chegadaX: -33.017586
-      chegadaY: 6.840172
+      chegadaX: 33.6
+      chegadaY: -6
       noturno: 0
     - id: rua_expositor
       nome: "Mostru\xE1rio de redes"
@@ -57026,6 +57331,20 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
+    - id: rua_para_praca
+      nome: "Pra\xE7a Matriz"
+      tipo: saida
+      destino: praca
+      evento: 
+      condicao: 
+      fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+      legenda: 
+      falas: []
+      x: 18.2
+      y: 8
+      chegadaX: 16.7
+      chegadaY: -26.4
+      noturno: 0
     agua: []
   pontos:
   - {fileID: 1197601654}
@@ -57034,6 +57353,7 @@ MonoBehaviour:
   - {fileID: 2063103960}
   - {fileID: 1742903442}
   - {fileID: 1960019865}
+  - {fileID: 691185491}
   aparicoes: []
 --- !u!114 &795224883
 MonoBehaviour:
@@ -59161,6 +59481,157 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 317448470114514893, guid: bfa40e5c51ae0b740adf0ecda0b9eb7a, type: 3}
   m_PrefabInstance: {fileID: 829340115}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &830960520
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 830960521}
+  - component: {fileID: 830960524}
+  - component: {fileID: 830960523}
+  - component: {fileID: 830960522}
+  m_Layer: 0
+  m_Name: "Placa \xB7 Carnaubal"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &830960521
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830960520}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18, y: 12.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5690665588}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &830960522
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830960520}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.492, y: 0.0385}
+    oldSize: {x: 2.825, y: 2.84375}
+    newSize: {x: 2.825, y: 2.84375}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.44, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!114 &830960523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830960520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
+--- !u!212 &830960524
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830960520}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 338
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 8870e9a186df45be96186497e9ca43ba, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.825, y: 2.84375}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
 --- !u!1001 &831582433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60919,6 +61390,157 @@ MonoBehaviour:
   - {x: 6.2, y: 0.9}
   deslocamentos:
   - {x: 0, y: 0.3}
+--- !u!1 &873125988
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 873125989}
+  - component: {fileID: 873125992}
+  - component: {fileID: 873125991}
+  - component: {fileID: 873125990}
+  m_Layer: 0
+  m_Name: "Placa \xB7 Avenida Sim\xE3o de G\xF3is (Centro)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &873125989
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873125988}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.3, y: 21.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8254988984}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &873125990
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873125988}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4995, y: 0.0512}
+    oldSize: {x: 2.79375, y: 3.1875}
+    newSize: {x: 2.79375, y: 3.1875}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.46, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!114 &873125991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873125988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
+--- !u!212 &873125992
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873125988}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 478
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 054662408dc5482b95529fa4d1f95ad7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.79375, y: 3.1875}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
 --- !u!1 &873222743
 GameObject:
   m_ObjectHideFlags: 0
@@ -61016,7 +61638,7 @@ GameObject:
   - component: {fileID: 875202148}
   - component: {fileID: 875202149}
   m_Layer: 0
-  m_Name: Interacao_praca_para_entrada
+  m_Name: Interacao_praca_para_largo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61050,10 +61672,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: praca_para_entrada
-    nome: Entrada da cidade
+    id: praca_para_largo
+    nome: "Avenida Sim\xE3o de G\xF3is (Centro)"
     tipo: saida
-    destino: entrada
+    destino: largo
     evento: 
     condicao: 
     fonte: 
@@ -61061,7 +61683,7 @@ MonoBehaviour:
     falas: []
     x: -16.3
     y: -28.8
-    chegadaX: 32.8
+    chegadaX: 41.6
     chegadaY: -6
     noturno: 0
   retrato: {fileID: 0}
@@ -61239,88 +61861,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 877039061}
   m_Mesh: {fileID: 0}
---- !u!1 &880219695
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 880219696}
-  - component: {fileID: 880219697}
-  - component: {fileID: 880219698}
-  m_Layer: 0
-  m_Name: Interacao_praca_para_largo
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &880219696
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880219695}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -16.3, y: 28.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1573656137}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &880219697
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880219695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
-  dados:
-    id: praca_para_largo
-    nome: "Av. Sim\xE3o de G\xF3is"
-    tipo: saida
-    destino: largo
-    evento: 
-    condicao: 
-    fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
-    legenda: 
-    falas: []
-    x: -16.3
-    y: 28.2
-    chegadaX: 40.8
-    chegadaY: -6
-    noturno: 0
-  retrato: {fileID: 0}
-  recorteRosto:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  alcance: 2.2
---- !u!114 &880219698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880219695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
-  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  vida: {fileID: 413900451}
 --- !u!1 &886799811
 GameObject:
   m_ObjectHideFlags: 0
@@ -62791,7 +63331,7 @@ GameObject:
   - component: {fileID: 917981964}
   - component: {fileID: 917981963}
   m_Layer: 0
-  m_Name: Interacao_v24_prefeitura_para_mercado
+  m_Name: Interacao_prefeitura_para_mercado
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62806,7 +63346,7 @@ Transform:
   m_GameObject: {fileID: 917981961}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -36, y: -6, z: 0}
+  m_LocalPosition: {x: 0, y: -25.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -62839,7 +63379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: v24_prefeitura_para_mercado
+    id: prefeitura_para_mercado
     nome: Mercado Municipal
     tipo: saida
     destino: mercado
@@ -62848,10 +63388,10 @@ MonoBehaviour:
     fonte: 
     legenda: 
     falas: []
-    x: -36
-    y: -6
-    chegadaX: 0
-    chegadaY: -6
+    x: 0
+    y: -25.5
+    chegadaX: 16
+    chegadaY: 23.1
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -64688,20 +65228,6 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: carnaubal_para_praca
-      nome: "Pra\xE7a Matriz"
-      tipo: saida
-      destino: praca
-      evento: 
-      condicao: 
-      fonte: 
-      legenda: 
-      falas: []
-      x: -25.650002
-      y: -6.8500004
-      chegadaX: 0.20000076
-      chegadaY: -25.3
-      noturno: 0
     - id: carnaubal_para_museu
       nome: "Memorial da Carna\xFAba"
       tipo: saida
@@ -64716,24 +65242,10 @@ MonoBehaviour:
       chegadaX: -0.050001144
       chegadaY: -6.1500006
       noturno: 0
-    - id: carnaubal_para_rio
-      nome: Rio Serafim / Jaguaribe
+    - id: carnaubal_para_fabrica
+      nome: "P\xE1tio da f\xE1brica"
       tipo: saida
-      destino: rio
-      evento: 
-      condicao: 
-      fonte: 
-      legenda: 
-      falas: []
-      x: 25.849998
-      y: -6.8500004
-      chegadaX: -30.3
-      chegadaY: -16.8
-      noturno: 0
-    - id: carnaubal_para_vila
-      nome: "Vila das Tecel\xE3s"
-      tipo: saida
-      destino: vila
+      destino: fabrica
       evento: 
       condicao: 
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -64741,15 +65253,13 @@ MonoBehaviour:
       falas: []
       x: 0
       y: -15.8
-      chegadaX: -32.75
-      chegadaY: -6.950001
+      chegadaX: -15.3
+      chegadaY: 11.1
       noturno: 0
     agua: []
   pontos:
   - {fileID: 1638827811}
-  - {fileID: 37208212}
   - {fileID: 916325185}
-  - {fileID: 373932118}
   - {fileID: 1083473354}
   aparicoes: []
 --- !u!1 &963434657
@@ -66086,8 +66596,8 @@ MonoBehaviour:
       falas: []
       x: -44
       y: -6
-      chegadaX: -32.8
-      chegadaY: -6
+      chegadaX: 9
+      chegadaY: 20.1
       noturno: 0
     - id: largo_para_praca
       nome: "Pra\xE7a Matriz"
@@ -66100,8 +66610,8 @@ MonoBehaviour:
       falas: []
       x: 44
       y: -6
-      chegadaX: -15.299999
-      chegadaY: 25.7
+      chegadaX: -16.3
+      chegadaY: -26.4
       noturno: 0
     - id: largo_calcadas
       nome: "Hist\xF3rias de cal\xE7ada"
@@ -67572,7 +68082,6 @@ Transform:
   m_Children:
   - {fileID: 7461485846}
   - {fileID: 8492410819}
-  - {fileID: 4116702210}
   m_Father: {fileID: 555167264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1018255066
@@ -73450,6 +73959,7 @@ Transform:
   m_Children:
   - {fileID: 7416768643}
   - {fileID: 3120837431}
+  - {fileID: 256923695}
   m_Father: {fileID: 795224881}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1036599147
@@ -74338,10 +74848,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: praca_para_entrada
-      nome: Entrada da cidade
+    - id: praca_para_largo
+      nome: "Avenida Sim\xE3o de G\xF3is (Centro)"
       tipo: saida
-      destino: entrada
+      destino: largo
       evento: 
       condicao: 
       fonte: 
@@ -74349,36 +74859,8 @@ MonoBehaviour:
       falas: []
       x: -16.3
       y: -28.8
-      chegadaX: 32.8
+      chegadaX: 41.6
       chegadaY: -6
-      noturno: 0
-    - id: praca_para_mercado
-      nome: Mercado Municipal
-      tipo: saida
-      destino: mercado
-      evento: 
-      condicao: 
-      fonte: 
-      legenda: 
-      falas: []
-      x: 16.7
-      y: -28.8
-      chegadaX: -32.8
-      chegadaY: -6
-      noturno: 0
-    - id: praca_para_carnaubal
-      nome: Carnaubal
-      tipo: saida
-      destino: carnaubal
-      evento: 
-      condicao: 
-      fonte: 
-      legenda: 
-      falas: []
-      x: 0.20000076
-      y: -27.8
-      chegadaX: -23.150002
-      chegadaY: -6.8500004
       noturno: 0
     - id: praca_para_rua
       nome: "Rua do Com\xE9rcio"
@@ -74386,27 +74868,27 @@ MonoBehaviour:
       destino: rua
       evento: 
       condicao: 
-      fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+      fonte: 
       legenda: 
       falas: []
       x: 16.7
-      y: 28.2
-      chegadaX: -34.3
-      chegadaY: -4.799999
+      y: -28.8
+      chegadaX: 18.2
+      chegadaY: 5.6
       noturno: 0
-    - id: praca_para_largo
-      nome: "Av. Sim\xE3o de G\xF3is"
+    - id: praca_para_prefeitura
+      nome: "Prefeitura e Pra\xE7a"
       tipo: saida
-      destino: largo
+      destino: prefeitura
       evento: 
       condicao: 
-      fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+      fonte: 
       legenda: 
       falas: []
-      x: -16.3
-      y: 28.2
-      chegadaX: 40.8
-      chegadaY: -6
+      x: 0.20000076
+      y: -27.8
+      chegadaX: -36
+      chegadaY: 22.4
       noturno: 0
     agua: []
   pontos:
@@ -74419,8 +74901,6 @@ MonoBehaviour:
   - {fileID: 875202148}
   - {fileID: 1671738646}
   - {fileID: 1869480122}
-  - {fileID: 32167542}
-  - {fileID: 880219697}
   aparicoes: []
 --- !u!114 &1047323132
 MonoBehaviour:
@@ -74560,7 +75040,7 @@ Transform:
   m_GameObject: {fileID: 1049381680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.3, y: 12.0, z: 0}
+  m_LocalPosition: {x: -5.3, y: 12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -74579,6 +75059,88 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
   idPonto: pdf_caixa
+--- !u!1 &1050408542
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1050408543}
+  - component: {fileID: 1050408545}
+  - component: {fileID: 1050408544}
+  m_Layer: 0
+  m_Name: Interacao_entrada_para_vila
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1050408543
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050408542}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -22.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1677126211}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1050408544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050408542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
+  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  vida: {fileID: 413900451}
+--- !u!114 &1050408545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050408542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
+  dados:
+    id: entrada_para_vila
+    nome: "Vila das Tecel\xE3s"
+    tipo: saida
+    destino: vila
+    evento: 
+    condicao: 
+    fonte: 
+    legenda: 
+    falas: []
+    x: 0
+    y: -22.5
+    chegadaX: 6
+    chegadaY: 16.1
+    noturno: 0
+  retrato: {fileID: 0}
+  recorteRosto:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  alcance: 2.2
 --- !u!1001 &1050779857
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74828,6 +75390,7 @@ Transform:
   m_Children:
   - {fileID: 2080877820}
   - {fileID: 729056202}
+  - {fileID: 672258751}
   m_Father: {fileID: 1584008949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1051836559
@@ -76030,52 +76593,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7527815255855681893, guid: 862008b01318c0048a10ef9733a8e8f4, type: 3}
   m_PrefabInstance: {fileID: 1074946667}
   m_PrefabAsset: {fileID: 0}
---- !u!61 &1077699563
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3513204878}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4995, y: 0.0512}
-    oldSize: {x: 2.79375, y: 3.1875}
-    newSize: {x: 2.79375, y: 3.1875}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.46, y: 0.24}
-  m_EdgeRadius: 0
 --- !u!1001 &1077745435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76646,7 +77163,7 @@ GameObject:
   - component: {fileID: 1083473354}
   - component: {fileID: 1083473355}
   m_Layer: 0
-  m_Name: Interacao_carnaubal_para_vila
+  m_Name: Interacao_carnaubal_para_fabrica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76680,10 +77197,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: carnaubal_para_vila
-    nome: "Vila das Tecel\xE3s"
+    id: carnaubal_para_fabrica
+    nome: "P\xE1tio da f\xE1brica"
     tipo: saida
-    destino: vila
+    destino: fabrica
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -76691,8 +77208,8 @@ MonoBehaviour:
     falas: []
     x: 0
     y: -15.8
-    chegadaX: -32.75
-    chegadaY: -6.950001
+    chegadaX: -15.3
+    chegadaY: 11.1
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -76937,7 +77454,7 @@ GameObject:
   - component: {fileID: 1086873909}
   - component: {fileID: 1086873910}
   m_Layer: 0
-  m_Name: Interacao_rio_para_carnaubal
+  m_Name: Interacao_rio_para_vila
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76971,10 +77488,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: rio_para_carnaubal
-    nome: Carnaubal
+    id: rio_para_vila
+    nome: "Vila das Tecel\xE3s"
     tipo: saida
-    destino: carnaubal
+    destino: vila
     evento: 
     condicao: 
     fonte: 
@@ -76982,8 +77499,8 @@ MonoBehaviour:
     falas: []
     x: -32.8
     y: -16.8
-    chegadaX: 22.849998
-    chegadaY: -6.8500004
+    chegadaX: 32.85
+    chegadaY: -5.950001
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -80183,10 +80700,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: mercado_para_praca
-      nome: "Pra\xE7a Matriz"
+    - id: mercado_para_entrada
+      nome: Entrada da cidade
       tipo: saida
-      destino: praca
+      destino: entrada
       evento: 
       condicao: 
       fonte: 
@@ -80194,22 +80711,8 @@ MonoBehaviour:
       falas: []
       x: -36
       y: -6
-      chegadaX: 15.200001
-      chegadaY: -26.8
-      noturno: 0
-    - id: mercado_para_fabrica
-      nome: "P\xE1tio da f\xE1brica"
-      tipo: saida
-      destino: fabrica
-      evento: 
-      condicao: 
-      fonte: 
-      legenda: 
-      falas: []
-      x: 36
-      y: -6
-      chegadaX: -23.150002
-      chegadaY: -6.6500015
+      chegadaX: 33.6
+      chegadaY: -6
       noturno: 0
     - id: mercado_para_rua
       nome: "Rua do Com\xE9rcio"
@@ -80217,12 +80720,12 @@ MonoBehaviour:
       destino: rua
       evento: 
       condicao: 
-      fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+      fonte: 
       legenda: 
       falas: []
-      x: -36
-      y: 8
-      chegadaX: 34.7
+      x: 36
+      y: -6
+      chegadaX: -34.399998
       chegadaY: -4.799999
       noturno: 0
     - id: patio_cargas
@@ -80244,7 +80747,7 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: v24_mercado_para_prefeitura
+    - id: mercado_para_prefeitura
       nome: "Prefeitura e Pra\xE7a"
       tipo: saida
       destino: prefeitura
@@ -80253,10 +80756,10 @@ MonoBehaviour:
       fonte: 
       legenda: 
       falas: []
-      x: 36
-      y: 8
-      chegadaX: -32.8
-      chegadaY: -6
+      x: 16
+      y: 25.5
+      chegadaX: 0
+      chegadaY: -23.1
       noturno: 0
     agua: []
   pontos:
@@ -80267,7 +80770,6 @@ MonoBehaviour:
   - {fileID: 832320938}
   - {fileID: 193202109}
   - {fileID: 662296604}
-  - {fileID: 1864673457}
   - {fileID: 1886206648}
   aparicoes: []
 --- !u!114 &1147200843
@@ -84235,7 +84737,7 @@ GameObject:
   - component: {fileID: 1243118280}
   - component: {fileID: 1243118281}
   m_Layer: 0
-  m_Name: Interacao_fabrica_para_sitio
+  m_Name: Interacao_fabrica_para_entrada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84269,10 +84771,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: fabrica_para_sitio
-    nome: "S\xEDtio do Algod\xE3o"
+    id: fabrica_para_entrada
+    nome: Entrada da cidade
     tipo: saida
-    destino: sitio
+    destino: entrada
     evento: 
     condicao: 
     fonte: 
@@ -84280,8 +84782,8 @@ MonoBehaviour:
     falas: []
     x: 25.849998
     y: -6.6500015
-    chegadaX: 22.849998
-    chegadaY: 4.6499996
+    chegadaX: -33.6
+    chegadaY: -6
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -84495,6 +84997,7 @@ Transform:
   - {fileID: 1422565715}
   - {fileID: 1978690825}
   - {fileID: 1243118279}
+  - {fileID: 86134695}
   m_Father: {fileID: 2109803069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1257321838
@@ -85054,8 +85557,8 @@ MonoBehaviour:
     falas: []
     x: 44
     y: -6
-    chegadaX: -15.299999
-    chegadaY: 25.7
+    chegadaX: -16.3
+    chegadaY: -26.4
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -91661,10 +92164,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: entrada_para_praca
-      nome: "Pra\xE7a Matriz"
+    - id: entrada_para_mercado
+      nome: Mercado Municipal
       tipo: saida
-      destino: praca
+      destino: mercado
       evento: 
       condicao: 
       fonte: 
@@ -91672,13 +92175,13 @@ MonoBehaviour:
       falas: []
       x: 36
       y: -6
-      chegadaX: -14.799999
-      chegadaY: -26.8
+      chegadaX: -33.6
+      chegadaY: -6
       noturno: 0
-    - id: entrada_para_largo
-      nome: "Av. Sim\xE3o de G\xF3is"
+    - id: entrada_para_fabrica
+      nome: "P\xE1tio da f\xE1brica"
       tipo: saida
-      destino: largo
+      destino: fabrica
       evento: 
       condicao: 
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -91686,8 +92189,8 @@ MonoBehaviour:
       falas: []
       x: -36
       y: -6
-      chegadaX: -40.8
-      chegadaY: -6
+      chegadaX: 23.449999
+      chegadaY: -6.6500015
       noturno: 0
     - id: v24_esculturas
       nome: Esculturas da entrada
@@ -91706,6 +92209,34 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
+    - id: entrada_para_largo
+      nome: "Avenida Sim\xE3o de G\xF3is (Centro)"
+      tipo: saida
+      destino: largo
+      evento: 
+      condicao: 
+      fonte: 
+      legenda: 
+      falas: []
+      x: 9
+      y: 22.5
+      chegadaX: -41.6
+      chegadaY: -6
+      noturno: 0
+    - id: entrada_para_vila
+      nome: "Vila das Tecel\xE3s"
+      tipo: saida
+      destino: vila
+      evento: 
+      condicao: 
+      fonte: 
+      legenda: 
+      falas: []
+      x: 0
+      y: -22.5
+      chegadaX: 6
+      chegadaY: 16.1
+      noturno: 0
     agua: []
   pontos:
   - {fileID: 311354294}
@@ -91714,6 +92245,8 @@ MonoBehaviour:
   - {fileID: 188143342}
   - {fileID: 494897669}
   - {fileID: 652392443}
+  - {fileID: 693354839}
+  - {fileID: 1050408545}
   aparicoes: []
 --- !u!114 &1315970777
 MonoBehaviour:
@@ -92716,8 +93249,8 @@ MonoBehaviour:
     falas: []
     x: -44
     y: -6
-    chegadaX: -32.8
-    chegadaY: -6
+    chegadaX: 9
+    chegadaY: 20.1
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -93102,6 +93635,88 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6611805451439907803, guid: a758ef9f710841d46bc161ae0fc44712, type: 3}
   m_PrefabInstance: {fileID: 1341065929}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1343001509
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1343001510}
+  - component: {fileID: 1343001512}
+  - component: {fileID: 1343001511}
+  m_Layer: 0
+  m_Name: Interacao_vila_para_entrada
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1343001510
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343001509}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6, y: 18.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 576154104}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1343001511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343001509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
+  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  vida: {fileID: 413900451}
+--- !u!114 &1343001512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343001509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
+  dados:
+    id: vila_para_entrada
+    nome: Entrada da cidade
+    tipo: saida
+    destino: entrada
+    evento: 
+    condicao: 
+    fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+    legenda: 
+    falas: []
+    x: 6
+    y: 18.5
+    chegadaX: 0
+    chegadaY: -20.1
+    noturno: 0
+  retrato: {fileID: 0}
+  recorteRosto:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  alcance: 2.2
 --- !u!1 &1343386897
 GameObject:
   m_ObjectHideFlags: 0
@@ -94820,18 +95435,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8537683298180041434, guid: 402826abd7a691a4ebe79331fa237253, type: 3}
   m_PrefabInstance: {fileID: 1375647186}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1375763539
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3295415454}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
 --- !u!1 &1378180551
 GameObject:
   m_ObjectHideFlags: 0
@@ -95575,36 +96178,22 @@ MonoBehaviour:
       falas: []
       x: 25.849998
       y: 4.6499996
-      chegadaX: 22.849998
+      chegadaX: -23.250002
       chegadaY: -6.6500015
       noturno: 0
-    - id: sitio_para_rio
-      nome: Rio Serafim / Jaguaribe
+    - id: sitio_para_vila
+      nome: "Vila das Tecel\xE3s"
       tipo: saida
-      destino: rio
+      destino: vila
       evento: 
       condicao: 
       fonte: 
       legenda: 
       falas: []
-      x: -25.650002
-      y: -6.8500004
-      chegadaX: 30.7
-      chegadaY: -16.8
-      noturno: 0
-    - id: sitio_para_serra
-      nome: Serra Dantas
-      tipo: saida
-      destino: serra
-      evento: 
-      condicao: 
-      fonte: 
-      legenda: 
-      falas: []
-      x: -0.15000153
-      y: -15.85
-      chegadaX: -0.15000153
-      chegadaY: -12.150002
+      x: 25.9
+      y: -6.9
+      chegadaX: -32.85
+      chegadaY: -6.950001
       noturno: 0
     agua: []
   pontos:
@@ -95617,7 +96206,6 @@ MonoBehaviour:
   - {fileID: 1518908637}
   - {fileID: 1518027096}
   - {fileID: 1458291149}
-  - {fileID: 1905419819}
   aparicoes: []
 --- !u!1001 &1384342593
 PrefabInstance:
@@ -98039,7 +98627,7 @@ GameObject:
   - component: {fileID: 1422565716}
   - component: {fileID: 1422565717}
   m_Layer: 0
-  m_Name: Interacao_fabrica_para_mercado
+  m_Name: Interacao_fabrica_para_sitio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98073,10 +98661,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: fabrica_para_mercado
-    nome: Mercado Municipal
+    id: fabrica_para_sitio
+    nome: "S\xEDtio do Algod\xE3o"
     tipo: saida
-    destino: mercado
+    destino: sitio
     evento: 
     condicao: 
     fonte: 
@@ -98084,8 +98672,8 @@ MonoBehaviour:
     falas: []
     x: -25.650002
     y: -6.6500015
-    chegadaX: 32.8
-    chegadaY: -6
+    chegadaX: 23.449999
+    chegadaY: 4.6499996
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -99324,6 +99912,157 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1349578761348519153, guid: 38be1b4e5f804de43963ffa417633803, type: 3}
   m_PrefabInstance: {fileID: 1450457330}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1453493436
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1453493437}
+  - component: {fileID: 1453493440}
+  - component: {fileID: 1453493439}
+  - component: {fileID: 1453493438}
+  m_Layer: 0
+  m_Name: "Placa \xB7 Pra\xE7a Matriz"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1453493437
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453493436}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -38.7, y: 24.199999, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2932398553}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1453493438
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453493436}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4995, y: 0.0512}
+    oldSize: {x: 2.79375, y: 3.1875}
+    newSize: {x: 2.79375, y: 3.1875}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.46, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!114 &1453493439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453493436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
+--- !u!212 &1453493440
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453493436}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 340
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: fb122e0e5beb45f6ad1a3a841657a307, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.79375, y: 3.1875}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
 --- !u!1001 &1453661082
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99678,7 +100417,7 @@ GameObject:
   - component: {fileID: 1458291149}
   - component: {fileID: 1458291150}
   m_Layer: 0
-  m_Name: Interacao_sitio_para_rio
+  m_Name: Interacao_sitio_para_vila
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99693,7 +100432,7 @@ Transform:
   m_GameObject: {fileID: 1458291147}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -25.650002, y: -6.8500004, z: 0}
+  m_LocalPosition: {x: 25.9, y: -6.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -99712,19 +100451,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: sitio_para_rio
-    nome: Rio Serafim / Jaguaribe
+    id: sitio_para_vila
+    nome: "Vila das Tecel\xE3s"
     tipo: saida
-    destino: rio
+    destino: vila
     evento: 
     condicao: 
     fonte: 
     legenda: 
     falas: []
-    x: -25.650002
-    y: -6.8500004
-    chegadaX: 30.7
-    chegadaY: -16.8
+    x: 25.9
+    y: -6.9
+    chegadaX: -32.85
+    chegadaY: -6.950001
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -106014,7 +106753,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1917
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 2b777ab596234c6297109e5b5dce7e05, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 588e8f1740084005b0a667c766463212, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -106876,25 +107615,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 687217431975405047, guid: 663973fe5880a9c4483f41cc5eff2f5d, type: 3}
   m_PrefabInstance: {fileID: 1501737046}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1502468700
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7820798517}
-  - component: {fileID: 7118955392}
-  - component: {fileID: 4372861791}
-  - component: {fileID: 3407747607}
-  m_Layer: 0
-  m_Name: "Placa \xB7 Av. Sim\xE3o de G\xF3is"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!1001 &1503852747
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107479,7 +108199,7 @@ MonoBehaviour:
     falas: []
     x: 25.849998
     y: 4.6499996
-    chegadaX: 22.849998
+    chegadaX: -23.250002
     chegadaY: -6.6500015
     noturno: 0
   retrato: {fileID: 0}
@@ -108810,21 +109530,6 @@ MonoBehaviour:
     width: 1
     height: 1
   alcance: 1.45
---- !u!4 &1541241681
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3295415454}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -23.72, y: -3.25, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5847119172}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1542846026
 GameObject:
   m_ObjectHideFlags: 0
@@ -115403,8 +116108,6 @@ Transform:
   - {fileID: 875202147}
   - {fileID: 1671738645}
   - {fileID: 1869480121}
-  - {fileID: 32167541}
-  - {fileID: 880219696}
   m_Father: {fileID: 1047323130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1574108357
@@ -116124,10 +116827,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: beira_para_vila
-      nome: "Vila das Tecel\xE3s"
+    - id: beira_para_rua
+      nome: "Rua do Com\xE9rcio"
       tipo: saida
-      destino: vila
+      destino: rua
       evento: 
       condicao: 
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -116135,13 +116838,13 @@ MonoBehaviour:
       falas: []
       x: -28.8
       y: -15.799999
-      chegadaX: 32.75
-      chegadaY: -5.950001
+      chegadaX: 34.8
+      chegadaY: -4.799999
       noturno: 0
-    - id: beira_para_rio
-      nome: Rio Serafim / Jaguaribe
+    - id: beira_para_serra
+      nome: Serra Dantas
       tipo: saida
-      destino: rio
+      destino: serra
       evento: 
       condicao: 
       fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -116149,8 +116852,8 @@ MonoBehaviour:
       falas: []
       x: 0.20000076
       y: 21.2
-      chegadaX: 0.20000076
-      chegadaY: -20.3
+      chegadaX: -0.15000153
+      chegadaY: -12.250002
       noturno: 0
     - id: beira_canoas
       nome: Canto das canoas
@@ -116192,6 +116895,20 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
+    - id: beira_para_rio
+      nome: Rio Serafim / Jaguaribe
+      tipo: saida
+      destino: rio
+      evento: 
+      condicao: 
+      fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
+      legenda: 
+      falas: []
+      x: 0.2
+      y: -21.5
+      chegadaX: 0.2
+      chegadaY: 21.1
+      noturno: 0
     agua: []
   pontos:
   - {fileID: 1270789953}
@@ -116199,6 +116916,7 @@ MonoBehaviour:
   - {fileID: 2080877821}
   - {fileID: 729056203}
   - {fileID: 1756596072}
+  - {fileID: 672258753}
   aparicoes: []
 --- !u!4 &1584008949
 Transform:
@@ -117637,7 +118355,7 @@ Transform:
   m_GameObject: {fileID: 6052374880}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -24.86, y: -3.93, z: 0}
+  m_LocalPosition: {x: 26.690002, y: -3.9799998, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -119596,6 +120314,88 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2315575969642688810, guid: 0fdc394b05cee3f42a44a6811577efe6, type: 3}
   m_PrefabInstance: {fileID: 1634842214}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1637404617
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1637404620}
+  - component: {fileID: 1637404618}
+  - component: {fileID: 1637404619}
+  m_Layer: 0
+  m_Name: Interacao_prefeitura_para_praca
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1637404618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637404617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
+  dados:
+    id: prefeitura_para_praca
+    nome: "Pra\xE7a Matriz"
+    tipo: saida
+    destino: praca
+    evento: 
+    condicao: 
+    fonte: 
+    legenda: 
+    falas: []
+    x: -36
+    y: 24.8
+    chegadaX: 0.20000076
+    chegadaY: -25.4
+    noturno: 0
+  retrato: {fileID: 0}
+  recorteRosto:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  alcance: 2.2
+--- !u!114 &1637404619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637404617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
+  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  vida: {fileID: 413900451}
+--- !u!4 &1637404620
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637404617}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -36, y: 24.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 467443552}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1638827809
 GameObject:
   m_ObjectHideFlags: 0
@@ -125385,65 +126185,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1349578761348519153, guid: 38be1b4e5f804de43963ffa417633803, type: 3}
   m_PrefabInstance: {fileID: 1669008414}
   m_PrefabAsset: {fileID: 0}
---- !u!212 &1671363977
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3513204878}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -1071
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3823aa76a0fe472da78e6a206f94ab69, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.79375, y: 3.1875}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 1
 --- !u!1 &1671738644
 GameObject:
   m_ObjectHideFlags: 0
@@ -125456,7 +126197,7 @@ GameObject:
   - component: {fileID: 1671738646}
   - component: {fileID: 1671738647}
   m_Layer: 0
-  m_Name: Interacao_praca_para_mercado
+  m_Name: Interacao_praca_para_rua
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -125490,10 +126231,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: praca_para_mercado
-    nome: Mercado Municipal
+    id: praca_para_rua
+    nome: "Rua do Com\xE9rcio"
     tipo: saida
-    destino: mercado
+    destino: rua
     evento: 
     condicao: 
     fonte: 
@@ -125501,8 +126242,8 @@ MonoBehaviour:
     falas: []
     x: 16.7
     y: -28.8
-    chegadaX: -32.8
-    chegadaY: -6
+    chegadaX: 18.2
+    chegadaY: 5.6
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -125817,6 +126558,8 @@ Transform:
   m_Children:
   - {fileID: 494897668}
   - {fileID: 652392442}
+  - {fileID: 693354837}
+  - {fileID: 1050408543}
   m_Father: {fileID: 1315970775}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1679396047
@@ -127270,52 +128013,6 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 5587659523509604039, guid: 15c152b331ebf094ba321c22590cc5ea, type: 3}
   m_PrefabInstance: {fileID: 436399166}
   m_PrefabAsset: {fileID: 0}
---- !u!61 &1709400477
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7714594701}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.492, y: 0.0385}
-    oldSize: {x: 2.825, y: 2.84375}
-    newSize: {x: 2.825, y: 2.84375}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.24}
-  m_EdgeRadius: 0
 --- !u!1001 &1712762971
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -128973,7 +129670,7 @@ GameObject:
   - component: {fileID: 1742903442}
   - component: {fileID: 1742903443}
   m_Layer: 0
-  m_Name: Interacao_rua_para_praca
+  m_Name: Interacao_rua_para_mercado
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -129007,10 +129704,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: rua_para_praca
-    nome: "Pra\xE7a Matriz"
+    id: rua_para_mercado
+    nome: Mercado Municipal
     tipo: saida
-    destino: praca
+    destino: mercado
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -129018,8 +129715,8 @@ MonoBehaviour:
     falas: []
     x: -36.8
     y: -4.799999
-    chegadaX: 15.700001
-    chegadaY: 25.7
+    chegadaX: 33.6
+    chegadaY: -6
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -133507,7 +134204,7 @@ MonoBehaviour:
       sempre: 0
     objetos: []
     pontos:
-    - id: v24_prefeitura_para_mercado
+    - id: prefeitura_para_mercado
       nome: Mercado Municipal
       tipo: saida
       destino: mercado
@@ -133516,10 +134213,10 @@ MonoBehaviour:
       fonte: 
       legenda: 
       falas: []
-      x: -36
-      y: -6
-      chegadaX: 0
-      chegadaY: -6
+      x: 0
+      y: -25.5
+      chegadaX: 16
+      chegadaY: 23.1
       noturno: 0
     - id: v24_fachada_prefeitura
       nome: "Mem\xF3rias da cidade"
@@ -133596,6 +134293,20 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
+    - id: prefeitura_para_praca
+      nome: "Pra\xE7a Matriz"
+      tipo: saida
+      destino: praca
+      evento: 
+      condicao: 
+      fonte: 
+      legenda: 
+      falas: []
+      x: -36
+      y: 24.8
+      chegadaX: 0.20000076
+      chegadaY: -25.4
+      noturno: 0
     agua: []
   pontos:
   - {fileID: 917981964}
@@ -133604,6 +134315,7 @@ MonoBehaviour:
   - {fileID: 540407557}
   - {fileID: 376738766}
   - {fileID: 1401696843}
+  - {fileID: 1637404618}
   aparicoes: []
 --- !u!4 &1818768092
 Transform:
@@ -135766,88 +136478,6 @@ Transform:
   - {fileID: 491266330}
   m_Father: {fileID: 555167264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1864673455
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1864673456}
-  - component: {fileID: 1864673457}
-  - component: {fileID: 1864673458}
-  m_Layer: 0
-  m_Name: Interacao_mercado_para_rua
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1864673456
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864673455}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -36, y: 8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 496637708}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1864673457
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864673455}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
-  dados:
-    id: mercado_para_rua
-    nome: "Rua do Com\xE9rcio"
-    tipo: saida
-    destino: rua
-    evento: 
-    condicao: 
-    fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
-    legenda: 
-    falas: []
-    x: -36
-    y: 8
-    chegadaX: 34.7
-    chegadaY: -4.799999
-    noturno: 0
-  retrato: {fileID: 0}
-  recorteRosto:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  alcance: 2.2
---- !u!114 &1864673458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864673455}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
-  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  vida: {fileID: 413900451}
 --- !u!1001 &1864759018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -136207,7 +136837,7 @@ GameObject:
   - component: {fileID: 1869480122}
   - component: {fileID: 1869480123}
   m_Layer: 0
-  m_Name: Interacao_praca_para_carnaubal
+  m_Name: Interacao_praca_para_prefeitura
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136241,10 +136871,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: praca_para_carnaubal
-    nome: Carnaubal
+    id: praca_para_prefeitura
+    nome: "Prefeitura e Pra\xE7a"
     tipo: saida
-    destino: carnaubal
+    destino: prefeitura
     evento: 
     condicao: 
     fonte: 
@@ -136252,8 +136882,8 @@ MonoBehaviour:
     falas: []
     x: 0.20000076
     y: -27.8
-    chegadaX: -23.150002
-    chegadaY: -6.8500004
+    chegadaX: -36
+    chegadaY: 22.4
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -136979,7 +137609,7 @@ GameObject:
   - component: {fileID: 1886206648}
   - component: {fileID: 1886206647}
   m_Layer: 0
-  m_Name: Interacao_v24_mercado_para_prefeitura
+  m_Name: Interacao_mercado_para_prefeitura
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136994,7 +137624,7 @@ Transform:
   m_GameObject: {fileID: 1886206645}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 36, y: 8, z: 0}
+  m_LocalPosition: {x: 16, y: 25.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -137027,7 +137657,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: v24_mercado_para_prefeitura
+    id: mercado_para_prefeitura
     nome: "Prefeitura e Pra\xE7a"
     tipo: saida
     destino: prefeitura
@@ -137036,10 +137666,10 @@ MonoBehaviour:
     fonte: 
     legenda: 
     falas: []
-    x: 36
-    y: 8
-    chegadaX: -32.8
-    chegadaY: -6
+    x: 16
+    y: 25.5
+    chegadaX: 0
+    chegadaY: -23.1
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -137762,88 +138392,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.09}
   m_Radius: 0.17
---- !u!1 &1905419817
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1905419818}
-  - component: {fileID: 1905419819}
-  - component: {fileID: 1905419820}
-  m_Layer: 0
-  m_Name: Interacao_sitio_para_serra
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1905419818
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1905419817}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.15000153, y: -15.85, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1959984960}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1905419819
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1905419817}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07dac60f6bc20224da4c1472e4eafa86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
-  dados:
-    id: sitio_para_serra
-    nome: Serra Dantas
-    tipo: saida
-    destino: serra
-    evento: 
-    condicao: 
-    fonte: 
-    legenda: 
-    falas: []
-    x: -0.15000153
-    y: -15.85
-    chegadaX: -0.15000153
-    chegadaY: -12.150002
-    noturno: 0
-  retrato: {fileID: 0}
-  recorteRosto:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  alcance: 2.2
---- !u!114 &1905419820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1905419817}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d129b99a7da00014cb30cafe48741c08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcadorSaidaV221
-  material: {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  vida: {fileID: 413900451}
 --- !u!1001 &1905425356
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -138547,7 +139095,7 @@ GameObject:
   - component: {fileID: 1913449080}
   - component: {fileID: 1913449081}
   m_Layer: 0
-  m_Name: Interacao_vila_para_beira
+  m_Name: Interacao_vila_para_rio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -138581,10 +139129,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: vila_para_beira
-    nome: Beira-Rio
+    id: vila_para_rio
+    nome: Rio Serafim / Jaguaribe
     tipo: saida
-    destino: beira
+    destino: rio
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -138592,8 +139140,8 @@ MonoBehaviour:
     falas: []
     x: 35.25
     y: -5.950001
-    chegadaX: -26.3
-    chegadaY: -15.799999
+    chegadaX: -30.4
+    chegadaY: -16.8
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -145678,7 +146226,6 @@ Transform:
   m_Children:
   - {fileID: 1518027095}
   - {fileID: 1458291148}
-  - {fileID: 1905419818}
   m_Father: {fileID: 1384141186}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1960019863
@@ -145693,7 +146240,7 @@ GameObject:
   - component: {fileID: 1960019865}
   - component: {fileID: 1960019866}
   m_Layer: 0
-  m_Name: Interacao_rua_para_mercado
+  m_Name: Interacao_rua_para_beira
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -145727,10 +146274,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: rua_para_mercado
-    nome: Mercado Municipal
+    id: rua_para_beira
+    nome: "Beira-Rio \xB7 Polo de Lazer"
     tipo: saida
-    destino: mercado
+    destino: beira
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -145738,8 +146285,8 @@ MonoBehaviour:
     falas: []
     x: 37.2
     y: -4.799999
-    chegadaX: -33.017586
-    chegadaY: 6.840172
+    chegadaX: -26.4
+    chegadaY: -15.799999
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -151744,6 +152291,157 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 687217431975405047, guid: 663973fe5880a9c4483f41cc5eff2f5d, type: 3}
   m_PrefabInstance: {fileID: 2001019216}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2001595394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2001595395}
+  - component: {fileID: 2001595398}
+  - component: {fileID: 2001595397}
+  - component: {fileID: 2001595396}
+  m_Layer: 0
+  m_Name: "Placa \xB7 Entrada da cidade"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2001595395
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001595394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.3, y: 17.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6451969820}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &2001595396
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001595394}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.492, y: 0.0385}
+    oldSize: {x: 2.825, y: 2.84375}
+    newSize: {x: 2.825, y: 2.84375}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.44, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!114 &2001595397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001595394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
+--- !u!212 &2001595398
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001595394}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 424
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: a4a174621f944cd7ba464537542dfc76, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.825, y: 2.84375}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
 --- !u!1 &2004006427
 GameObject:
   m_ObjectHideFlags: 0
@@ -151876,8 +152574,160 @@ Transform:
   - {fileID: 2291660765}
   - {fileID: 6516747228}
   - {fileID: 7628091699}
+  - {fileID: 2006254281}
   m_Father: {fileID: 1584008949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2006254280
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2006254281}
+  - component: {fileID: 2006254284}
+  - component: {fileID: 2006254283}
+  - component: {fileID: 2006254282}
+  m_Layer: 0
+  m_Name: "Placa \xB7 Rio Serafim / Jaguaribe"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2006254281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006254280}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.9, y: -20.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2006179719}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &2006254282
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006254280}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.492, y: 0.0385}
+    oldSize: {x: 2.825, y: 2.84375}
+    newSize: {x: 2.825, y: 2.84375}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.44, y: 0.24}
+  m_EdgeRadius: 0
+--- !u!114 &2006254283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006254280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
+--- !u!212 &2006254284
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006254280}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -2098
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 65675e53fe7049f6888ec77c0aec70b9, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.825, y: 2.84375}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
 --- !u!1 &2008723893
 GameObject:
   m_ObjectHideFlags: 0
@@ -154930,7 +155780,7 @@ GameObject:
   - component: {fileID: 2080877821}
   - component: {fileID: 2080877822}
   m_Layer: 0
-  m_Name: Interacao_beira_para_vila
+  m_Name: Interacao_beira_para_rua
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -154964,10 +155814,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
-    id: beira_para_vila
-    nome: "Vila das Tecel\xE3s"
+    id: beira_para_rua
+    nome: "Rua do Com\xE9rcio"
     tipo: saida
-    destino: vila
+    destino: rua
     evento: 
     condicao: 
     fonte: "Espa\xE7o e atividade fict\xEDcios criados para o jogo."
@@ -154975,8 +155825,8 @@ MonoBehaviour:
     falas: []
     x: -28.8
     y: -15.799999
-    chegadaX: 32.75
-    chegadaY: -5.950001
+    chegadaX: 34.8
+    chegadaY: -4.799999
     noturno: 0
   retrato: {fileID: 0}
   recorteRosto:
@@ -155309,7 +156159,7 @@ GameObject:
   - component: {fileID: 3585096704}
   - component: {fileID: 8306225656}
   m_Layer: 0
-  m_Name: "Placa \xB7 P\xE1tio da f\xE1brica"
+  m_Name: "Placa \xB7 Rua do Com\xE9rcio"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -155680,25 +156530,6 @@ Transform:
   - {fileID: 155252858}
   m_Father: {fileID: 1862819067}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2096935235
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4934200427}
-  - component: {fileID: 5422694134}
-  - component: {fileID: 9796534706}
-  - component: {fileID: 7700692402}
-  m_Layer: 0
-  m_Name: "Placa \xB7 Rua do Com\xE9rcio"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!1 &2097824397
 GameObject:
   m_ObjectHideFlags: 0
@@ -161785,10 +162616,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: fabrica_para_mercado
-      nome: Mercado Municipal
+    - id: fabrica_para_sitio
+      nome: "S\xEDtio do Algod\xE3o"
       tipo: saida
-      destino: mercado
+      destino: sitio
       evento: 
       condicao: 
       fonte: 
@@ -161796,8 +162627,8 @@ MonoBehaviour:
       falas: []
       x: -25.650002
       y: -6.6500015
-      chegadaX: 32.8
-      chegadaY: -6
+      chegadaX: 23.449999
+      chegadaY: 4.6499996
       noturno: 0
     - id: fabrica_para_oficina
       nome: Oficina de redes
@@ -161813,10 +162644,10 @@ MonoBehaviour:
       chegadaX: -0.050001144
       chegadaY: -6.1500006
       noturno: 0
-    - id: fabrica_para_sitio
-      nome: "S\xEDtio do Algod\xE3o"
+    - id: fabrica_para_entrada
+      nome: Entrada da cidade
       tipo: saida
-      destino: sitio
+      destino: entrada
       evento: 
       condicao: 
       fonte: 
@@ -161824,8 +162655,22 @@ MonoBehaviour:
       falas: []
       x: 25.849998
       y: -6.6500015
-      chegadaX: 22.849998
-      chegadaY: 4.6499996
+      chegadaX: -33.6
+      chegadaY: -6
+      noturno: 0
+    - id: fabrica_para_carnaubal
+      nome: Carnaubal
+      tipo: saida
+      destino: carnaubal
+      evento: 
+      condicao: 
+      fonte: 
+      legenda: 
+      falas: []
+      x: -15.3
+      y: 13.5
+      chegadaX: 0
+      chegadaY: -13.4
       noturno: 0
     agua: []
   pontos:
@@ -161833,6 +162678,7 @@ MonoBehaviour:
   - {fileID: 1422565716}
   - {fileID: 1978690826}
   - {fileID: 1243118280}
+  - {fileID: 86134697}
   aparicoes: []
 --- !u!1 &2110646745
 GameObject:
@@ -163401,10 +164247,10 @@ MonoBehaviour:
       chegadaX: 0
       chegadaY: 0
       noturno: 0
-    - id: serra_para_sitio
-      nome: "S\xEDtio do Algod\xE3o"
+    - id: serra_para_beira
+      nome: "Beira-Rio \xB7 Polo de Lazer"
       tipo: saida
-      destino: sitio
+      destino: beira
       evento: 
       condicao: 
       fonte: 
@@ -163412,8 +164258,8 @@ MonoBehaviour:
       falas: []
       x: -0.15000153
       y: -14.650002
-      chegadaX: -0.15000153
-      chegadaY: -13.35
+      chegadaX: 0.20000076
+      chegadaY: 18.800001
       noturno: 0
     agua: []
   pontos:
@@ -163450,9 +164296,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 37208211}
   - {fileID: 916325184}
-  - {fileID: 373932117}
   - {fileID: 1083473353}
   m_Father: {fileID: 960344097}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -168758,65 +169602,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
---- !u!212 &2409783685
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7714594701}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 325
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 705ea90de3294ce59c75407d744955eb, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.825, y: 2.84375}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 1
 --- !u!61 &2472668588
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -169033,6 +169818,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9049442731}
+  - {fileID: 1453493437}
   m_Father: {fileID: 1818768092}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3022763101
@@ -169110,7 +169896,7 @@ GameObject:
   - component: {fileID: 7114721327}
   - component: {fileID: 6332918179}
   m_Layer: 0
-  m_Name: "Placa \xB7 Av. Sim\xE3o de G\xF3is"
+  m_Name: "Placa \xB7 P\xE1tio da f\xE1brica"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -169187,25 +169973,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
---- !u!1 &3295415454
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1541241681}
-  - component: {fileID: 3642190699}
-  - component: {fileID: 1375763539}
-  - component: {fileID: 6477789879}
-  m_Layer: 0
-  m_Name: "Placa \xB7 Pra\xE7a Matriz"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!61 &3297355941
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -169311,52 +170078,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!61 &3407747607
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1502468700}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4995, y: 0.0512}
-    oldSize: {x: 2.79375, y: 3.1875}
-    newSize: {x: 2.79375, y: 3.1875}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.46, y: 0.24}
-  m_EdgeRadius: 0
 --- !u!1 &3413389300
 GameObject:
   m_ObjectHideFlags: 0
@@ -169370,7 +170091,7 @@ GameObject:
   - component: {fileID: 8947023934}
   - component: {fileID: 7297920622}
   m_Layer: 0
-  m_Name: "Placa \xB7 S\xEDtio do Algod\xE3o"
+  m_Name: "Placa \xB7 Entrada da cidade"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -169391,29 +170112,9 @@ Transform:
   m_Children:
   - {fileID: 8117375412}
   - {fileID: 7028178061}
-  - {fileID: 9152543306}
   - {fileID: 9418361121}
   m_Father: {fileID: 1147200841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3452709824
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7251273033}
-  - component: {fileID: 7458914619}
-  - component: {fileID: 9210271371}
-  - component: {fileID: 9411260534}
-  m_Layer: 0
-  m_Name: "Placa \xB7 Serra Dantas"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!61 &3504710949
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -169509,7 +170210,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 478
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8ba138d3d26945ef8d7caaaa8c5ef23d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 51260e83217e4b1b947af4480edf5885, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -169519,25 +170220,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!1 &3513204878
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 9152543306}
-  - component: {fileID: 1671363977}
-  - component: {fileID: 6691532237}
-  - component: {fileID: 1077699563}
-  m_Layer: 0
-  m_Name: "Placa \xB7 Rua do Com\xE9rcio"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!114 &3585096704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169565,65 +170247,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5847119172}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &3642190699
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3295415454}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 325
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: aeb8f226e42c408ca67cb7e76edc56fc, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.825, y: 2.84375}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 1
 --- !u!114 &3674764038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169789,7 +170412,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1740
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: cc0409cb6e824cdba2d5bb6db5593927, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2595da6535354bd18e5779927f26a18a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -169812,27 +170435,12 @@ GameObject:
   - component: {fileID: 3205530733}
   - component: {fileID: 3297355941}
   m_Layer: 0
-  m_Name: "Placa \xB7 Mercado Municipal"
+  m_Name: "Placa \xB7 S\xEDtio do Algod\xE3o"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4116702210
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7303332246}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 33.56, y: -14.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1016140978}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4129974736
 GameObject:
   m_ObjectHideFlags: 0
@@ -169849,65 +170457,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!212 &4156920139
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7303332246}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1420
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 36ab294c8b624125a092b7ca06929bb8, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.825, y: 2.84375}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 1
 --- !u!1 &4182926009
 GameObject:
   m_ObjectHideFlags: 0
@@ -169921,7 +170470,7 @@ GameObject:
   - component: {fileID: 7476551267}
   - component: {fileID: 1027100565}
   m_Layer: 0
-  m_Name: "Placa \xB7 Pra\xE7a Matriz"
+  m_Name: "Placa \xB7 Mercado Municipal"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -170045,7 +170594,7 @@ GameObject:
   - component: {fileID: 5913492352}
   - component: {fileID: 1622414698}
   m_Layer: 0
-  m_Name: "Placa \xB7 Carnaubal"
+  m_Name: "Placa \xB7 S\xEDtio do Algod\xE3o"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -170134,18 +170683,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!114 &4372861791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1502468700}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
 --- !u!1 &4413450945
 GameObject:
   m_ObjectHideFlags: 0
@@ -170282,7 +170819,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1431
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a21ce8a7ce3e46daa078f8976267a460, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0c4dbc3de91042f6a1f3e78fa13999b9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -170351,7 +170888,7 @@ GameObject:
   - component: {fileID: 6923447698}
   - component: {fileID: 2834626886}
   m_Layer: 0
-  m_Name: "Placa \xB7 S\xEDtio do Algod\xE3o"
+  m_Name: "Placa \xB7 Beira-Rio \xB7 Polo de Lazer"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -170453,21 +170990,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4934200427
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2096935235}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.56, y: 28.91, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6405427228}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5067727306
 GameObject:
   m_ObjectHideFlags: 0
@@ -170571,7 +171093,7 @@ GameObject:
   - component: {fileID: 3178255540}
   - component: {fileID: 5539290972}
   m_Layer: 0
-  m_Name: "Placa \xB7 Beira-Rio"
+  m_Name: "Placa \xB7 Rio Serafim / Jaguaribe"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -170637,7 +171159,7 @@ GameObject:
   - component: {fileID: 2644182959}
   - component: {fileID: 7159032969}
   m_Layer: 0
-  m_Name: "Placa \xB7 Vila das Tecel\xE3s"
+  m_Name: "Placa \xB7 P\xE1tio da f\xE1brica"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -170671,71 +171193,12 @@ GameObject:
   - component: {fileID: 5163347215}
   - component: {fileID: 1727929797}
   m_Layer: 0
-  m_Name: "Placa \xB7 Pra\xE7a Matriz"
+  m_Name: "Placa \xB7 Entrada da cidade"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!212 &5422694134
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2096935235}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -2891
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3b542dbb09cc453883bb1942eec74371, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.79375, y: 3.1875}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 1
 --- !u!212 &5494609527
 SpriteRenderer:
   serializedVersion: 2
@@ -170785,7 +171248,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2894
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 4bd56e1df5714078827fe3b06d7efb37, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d69ab1be1796446d9a66dfb59de1305a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -170890,7 +171353,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 34
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 4a134f9fbc4249d98e7bbe98486f96da, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fb2eb765d5484b7f8165012cbc4ce4b8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -170959,7 +171422,7 @@ GameObject:
   - component: {fileID: 7933372158}
   - component: {fileID: 3852397968}
   m_Layer: 0
-  m_Name: "Placa \xB7 Pra\xE7a Matriz"
+  m_Name: "Placa \xB7 Mercado Municipal"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171052,6 +171515,7 @@ Transform:
   - {fileID: 6107884790}
   - {fileID: 5250233749}
   - {fileID: 9914500186}
+  - {fileID: 830960521}
   m_Father: {fileID: 2109803069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5744510146
@@ -171133,8 +171597,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3618408482}
-  - {fileID: 1541241681}
-  - {fileID: 6004082594}
   - {fileID: 2486811243}
   m_Father: {fileID: 960344097}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -171150,21 +171612,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
---- !u!4 &6004082594
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7714594701}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 24.17, y: -3.25, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5847119172}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6043230244
 SpriteRenderer:
   serializedVersion: 2
@@ -171214,7 +171661,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 41
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 20f2a2fa13d94d5eb1f1d8b323c6eea5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4a134f9fbc4249d98e7bbe98486f96da, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -171237,7 +171684,7 @@ GameObject:
   - component: {fileID: 1379639798}
   - component: {fileID: 9989255894}
   m_Layer: 0
-  m_Name: "Placa \xB7 Rio Jaguaribe"
+  m_Name: "Placa \xB7 Vila das Tecel\xE3s"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171289,52 +171736,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5690665588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &6190104066
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7303332246}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.492, y: 0.0385}
-    oldSize: {x: 2.825, y: 2.84375}
-    newSize: {x: 2.825, y: 2.84375}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.24}
-  m_EdgeRadius: 0
 --- !u!212 &6206957155
 SpriteRenderer:
   serializedVersion: 2
@@ -171384,7 +171785,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 849
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 411f6727ecd3439cb0107cc423320ae0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3823aa76a0fe472da78e6a206f94ab69, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -171407,7 +171808,7 @@ GameObject:
   - component: {fileID: 1261080655}
   - component: {fileID: 3690938662}
   m_Layer: 0
-  m_Name: "Placa \xB7 Rio Jaguaribe"
+  m_Name: "Placa \xB7 Serra Dantas"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171478,7 +171879,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2621
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fd6b1d037628491e8394c56388234133, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f76726be10a4436abd5d86ebb95878e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -171583,7 +171984,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1520
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1c13714bb8384e8eb8016af64dcb9287, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f09528f3006c4ff893b4489dd4329284, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -171608,10 +172009,8 @@ Transform:
   m_Children:
   - {fileID: 7581040819}
   - {fileID: 8067665755}
-  - {fileID: 7820798517}
   - {fileID: 8567250517}
   - {fileID: 7977118583}
-  - {fileID: 4934200427}
   m_Father: {fileID: 1047323130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &6427782703
@@ -171629,7 +172028,6 @@ Transform:
   m_Children:
   - {fileID: 1441925273}
   - {fileID: 1600838906}
-  - {fileID: 7251273033}
   m_Father: {fileID: 1384141186}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6434362585
@@ -171645,7 +172043,7 @@ GameObject:
   - component: {fileID: 3674764038}
   - component: {fileID: 2472668588}
   m_Layer: 0
-  m_Name: "Placa \xB7 Carnaubal"
+  m_Name: "Placa \xB7 Vila das Tecel\xE3s"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171666,54 +172064,9 @@ Transform:
   m_Children:
   - {fileID: 8422823486}
   - {fileID: 7518163691}
+  - {fileID: 2001595395}
   m_Father: {fileID: 373883587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &6477789879
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3295415454}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.492, y: 0.0385}
-    oldSize: {x: 2.825, y: 2.84375}
-    newSize: {x: 2.825, y: 2.84375}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.24}
-  m_EdgeRadius: 0
 --- !u!114 &6492499677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171833,18 +172186,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &6691532237
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3513204878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
 --- !u!212 &6775440482
 SpriteRenderer:
   serializedVersion: 2
@@ -171894,7 +172235,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -2098
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 65675e53fe7049f6888ec77c0aec70b9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b338d46ab87f4244977301378e2d32cd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -171917,7 +172258,7 @@ GameObject:
   - component: {fileID: 8448895503}
   - component: {fileID: 4193072991}
   m_Layer: 0
-  m_Name: "Placa \xB7 Vila das Tecel\xE3s"
+  m_Name: "Placa \xB7 Rua do Com\xE9rcio"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -172051,65 +172392,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
---- !u!212 &7118955392
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1502468700}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -2889
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: d69ab1be1796446d9a66dfb59de1305a, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.79375, y: 3.1875}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 1
 --- !u!1 &7119856429
 GameObject:
   m_ObjectHideFlags: 0
@@ -172123,7 +172405,7 @@ GameObject:
   - component: {fileID: 8157484886}
   - component: {fileID: 1246674444}
   m_Layer: 0
-  m_Name: "Placa \xB7 Mercado Municipal"
+  m_Name: "Placa \xB7 Beira-Rio \xB7 Polo de Lazer"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -172224,7 +172506,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 520
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 054662408dc5482b95529fa4d1f95ad7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: db24e0d6fb4a4e769c5c117ba8a933c5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -172295,21 +172577,6 @@ Transform:
   - {fileID: 1314599976}
   m_Father: {fileID: 1817071983}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &7251273033
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3452709824}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.18, y: -14.8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6427782703}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &7297920622
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -172356,25 +172623,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.44, y: 0.24}
   m_EdgeRadius: 0
---- !u!1 &7303332246
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4116702210}
-  - component: {fileID: 4156920139}
-  - component: {fileID: 7366546218}
-  - component: {fileID: 6190104066}
-  m_Layer: 0
-  m_Name: "Placa \xB7 S\xEDtio do Algod\xE3o"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!212 &7332046354
 SpriteRenderer:
   serializedVersion: 2
@@ -172424,7 +172672,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 341
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 9578be9b701d449f989390703ce78236, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1c37b3b769aa4ad89fee7035b9747a3c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -172434,18 +172682,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!114 &7366546218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7303332246}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
 --- !u!212 &7394910874
 SpriteRenderer:
   serializedVersion: 2
@@ -172495,7 +172731,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 338
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8c87a3de21124ffdb177b08e77f17c9a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9578be9b701d449f989390703ce78236, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -172520,65 +172756,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1036439593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &7458914619
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3452709824}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 73d09ebc7342efc4f85fd0364c9a2d67, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1480
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: acefd1a7394e49e39646de4d7e76b683, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.825, y: 2.84375}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 1
 --- !u!4 &7461485846
 Transform:
   m_ObjectHideFlags: 0
@@ -172588,7 +172765,7 @@ Transform:
   m_GameObject: {fileID: 9443331661}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.94, y: -22.53, z: 0}
+  m_LocalPosition: {x: -0.9400008, y: 23.769999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -172717,7 +172894,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 393
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: e4812926bec64cb286671c9456419c07, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 824a5646398f45cbb760403333da87b4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -172727,71 +172904,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!61 &7700692402
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2096935235}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4995, y: 0.0512}
-    oldSize: {x: 2.79375, y: 3.1875}
-    newSize: {x: 2.79375, y: 3.1875}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.46, y: 0.24}
-  m_EdgeRadius: 0
---- !u!1 &7714594701
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6004082594}
-  - component: {fileID: 2409783685}
-  - component: {fileID: 9902819217}
-  - component: {fileID: 1709400477}
-  m_Layer: 0
-  m_Name: "Placa \xB7 Rio Jaguaribe"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!61 &7717644687
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -172887,7 +172999,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 424
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8eda347bd47b44b09731d6515e851a8c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8eb9342448434040ae3ce32aebfb4b61, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -172897,21 +173009,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!4 &7820798517
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1502468700}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.45, y: 28.89, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6405427228}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7878621104
 GameObject:
   m_ObjectHideFlags: 0
@@ -172925,7 +173022,7 @@ GameObject:
   - component: {fileID: 6492499677}
   - component: {fileID: 7717644687}
   m_Layer: 0
-  m_Name: "Placa \xB7 Carnaubal"
+  m_Name: "Placa \xB7 Prefeitura e Pra\xE7a"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -173013,7 +173110,7 @@ GameObject:
   - component: {fileID: 2352912736}
   - component: {fileID: 8385137098}
   m_Layer: 0
-  m_Name: "Placa \xB7 Entrada da cidade"
+  m_Name: "Placa \xB7 Avenida Sim\xE3o de G\xF3is (Centro)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -173034,6 +173131,8 @@ Transform:
   m_Children:
   - {fileID: 6944144949}
   - {fileID: 6505023830}
+  - {fileID: 873125989}
+  - {fileID: 146728453}
   m_Father: {fileID: 1315970775}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8267834676
@@ -173085,7 +173184,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 887
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fe48011494f7447098942513e083ce76, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 25e56946afc24a1797823529eea7a6cc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -173257,7 +173356,7 @@ GameObject:
   - component: {fileID: 4238981402}
   - component: {fileID: 3061952214}
   m_Layer: 0
-  m_Name: "Placa \xB7 Mercado Municipal"
+  m_Name: "Placa \xB7 Rua do Com\xE9rcio"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -173365,26 +173464,11 @@ Transform:
   m_GameObject: {fileID: 7201496624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.38, y: -3.4, z: 0}
+  m_LocalPosition: {x: 0.61999893, y: -22.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2932398553}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &9152543306
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3513204878}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -36.93, y: 10.71, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3447717230}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &9156285142
 BoxCollider2D:
@@ -173497,7 +173581,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2926
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7487de6a6ab0469eacde45aa7b9f545d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3b542dbb09cc453883bb1942eec74371, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -173507,64 +173591,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!114 &9210271371
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3452709824}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
---- !u!61 &9411260534
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3452709824}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.492, y: 0.0385}
-    oldSize: {x: 2.825, y: 2.84375}
-    newSize: {x: 2.825, y: 2.84375}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.24}
-  m_EdgeRadius: 0
 --- !u!4 &9418361121
 Transform:
   m_ObjectHideFlags: 0
@@ -173574,7 +173600,7 @@ Transform:
   m_GameObject: {fileID: 5187359272}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 36.64, y: 10.6, z: 0}
+  m_LocalPosition: {x: 16.64, y: 28.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -173593,7 +173619,7 @@ GameObject:
   - component: {fileID: 4353679099}
   - component: {fileID: 1014680138}
   m_Layer: 0
-  m_Name: "Placa \xB7 Beira-Rio"
+  m_Name: "Placa \xB7 Beira-Rio \xB7 Polo de Lazer"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -173658,30 +173684,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!114 &9796534706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2096935235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
---- !u!114 &9902819217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7714594701}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dca82ef4cbc6c2499b995bf5b540b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMOrdemY
 --- !u!212 &9911355806
 SpriteRenderer:
   serializedVersion: 2
@@ -173731,7 +173733,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 696
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 42f62333c3b841e1b7f19b2d9f9a665c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2d42373fadfa4b00a37247d7448be2ac, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
