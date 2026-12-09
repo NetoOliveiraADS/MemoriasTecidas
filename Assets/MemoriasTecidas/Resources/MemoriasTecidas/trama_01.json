@@ -1114,7 +1114,7 @@
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Você alterna as passagens por cima e por baixo."
+                        "Rosa: Agora vem o entrelaçado: o fio claro passa por cima de um fio dourado e por baixo do seguinte. Esse vai e vem prende os fios e deixa a rede firme."
                     ],
                     "falasConclusao": [],
                     "conceder": [],
@@ -4369,8 +4369,8 @@
             "id": "rede_entrelacar",
             "tipo": "grade",
             "titulo": "3 · Entrelaçar",
-            "instrucao": "Marque as passagens por cima na grade 3 × 3. Alterne por cima e por baixo como um tabuleiro.",
-            "dica": "Comece pelo canto superior esquerdo. A linha seguinte começa por baixo.",
+            "instrucao": "Entrelaçar é passar o fio claro ora por cima, ora por baixo dos fios dourados. Clique em cada cruzamento para escolher o lado.",
+            "dica": "O primeiro cruzamento, no alto à esquerda, é por cima. Depois alterne: por cima, por baixo, por cima. A linha de baixo começa ao contrário (por baixo), e a terceira repete a primeira. É esse vai e vem que deixa a rede firme.",
             "sucesso": "Etapa concluída. O registro foi guardado no caderno.",
             "opcoes": [
                 "1",

@@ -435,12 +435,32 @@ namespace MemoriasTecidas.MundoV2
                 }
             }
 
+            // À direita: as duas formas de cruzar, a regra em palavras e como está cada linha agora.
             PainelTecido(new Rect(730, 182, 470, 384), new Color(.13f, .09f, .06f, .92f));
-            CruzamentoRede(new Rect(764, 212, 108, 108), true);
-            TextoTecido(new Rect(896, 212, 280, 108), "Fio claro por cima", 19, claroUI, true, TextAnchor.MiddleLeft);
-            CruzamentoRede(new Rect(764, 336, 108, 108), false);
-            TextoTecido(new Rect(896, 336, 280, 108), "Fio claro por baixo", 19, claroUI, true, TextAnchor.MiddleLeft);
-            TextoTecido(new Rect(764, 462, 410, 90), "Clique num cruzamento para trocar. Uma linha começa por cima; a seguinte, por baixo.", 17, claroUI);
+            TextoTecido(new Rect(756, 194, 420, 28), "Como entrelaçar", 19, acentoTextoUI, true);
+            CruzamentoRede(new Rect(758, 228, 58, 58), true);
+            TextoTecido(new Rect(824, 228, 130, 58), "claro\npor cima", 15, claroUI, true, TextAnchor.MiddleLeft);
+            CruzamentoRede(new Rect(966, 228, 58, 58), false);
+            TextoTecido(new Rect(1032, 228, 140, 58), "claro\npor baixo", 15, claroUI, true, TextAnchor.MiddleLeft);
+            TextoTecido(new Rect(756, 296, 424, 66), "O fio claro troca de lado a cada fio dourado. Cada linha começa ao contrário da linha de cima.", 15, claroUI);
+            var verde = new Color(.62f, .84f, .5f, 1f);
+            var aviso = new Color(.95f, .62f, .45f, 1f);
+            for (int linha = 0; linha < 3; linha++)
+            {
+                float y = 372 + linha * 62;
+                bool certa = true;
+                TextoTecido(new Rect(756, y, 84, 50), "Linha " + (linha + 1), 15, claroUI, true, TextAnchor.MiddleLeft);
+                for (int c = 0; c < 3; c++)
+                {
+                    int i = linha * 3 + c;
+                    bool cima = respostaAtividade.Contains(i);
+                    certa &= cima == (i % 2 == 0);
+                    CruzamentoRede(new Rect(842 + c * 52, y + 3, 44, 44), cima);
+                }
+
+                string estado = certa ? "certa" : linha == 1 ? "comece por baixo\ne alterne" : "comece por cima\ne alterne";
+                TextoTecido(new Rect(1004, y, 180, 50), estado, 14, certa ? verde : aviso, true, TextAnchor.MiddleLeft);
+            }
         }
 
         private void TrechoFioBancada(Texture2D t, Rect r, float inicio, float parte, bool emPe)
