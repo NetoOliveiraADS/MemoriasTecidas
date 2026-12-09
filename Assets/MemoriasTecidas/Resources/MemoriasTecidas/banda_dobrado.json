@@ -1,0 +1,764 @@
+{
+ "musica": "musica_banda",
+ "instrumento": "trompete",
+ "trilhas": 3,
+ "fim": 78.421,
+ "notas": [
+  {
+   "t": 1.167,
+   "trilha": 2,
+   "meio": true,
+   "batida": 1
+  },
+  {
+   "t": 1.691,
+   "trilha": 0,
+   "meio": true,
+   "batida": 2
+  },
+  {
+   "t": 2.199,
+   "trilha": 0,
+   "meio": true,
+   "batida": 3
+  },
+  {
+   "t": 2.736,
+   "trilha": 1,
+   "meio": true,
+   "batida": 4
+  },
+  {
+   "t": 3.223,
+   "trilha": 1,
+   "meio": true,
+   "batida": 5
+  },
+  {
+   "t": 4.073,
+   "trilha": 2,
+   "meio": false,
+   "batida": 7
+  },
+  {
+   "t": 4.601,
+   "trilha": 1,
+   "meio": false,
+   "batida": 8
+  },
+  {
+   "t": 5.912,
+   "trilha": 1,
+   "meio": true,
+   "batida": 10
+  },
+  {
+   "t": 6.728,
+   "trilha": 2,
+   "meio": false,
+   "batida": 12
+  },
+  {
+   "t": 7.244,
+   "trilha": 2,
+   "meio": false,
+   "batida": 13
+  },
+  {
+   "t": 7.836,
+   "trilha": 2,
+   "meio": false,
+   "batida": 14
+  },
+  {
+   "t": 8.927,
+   "trilha": 2,
+   "meio": false,
+   "batida": 16
+  },
+  {
+   "t": 9.436,
+   "trilha": 0,
+   "meio": false,
+   "batida": 17
+  },
+  {
+   "t": 10.541,
+   "trilha": 2,
+   "meio": false,
+   "batida": 19
+  },
+  {
+   "t": 11.013,
+   "trilha": 2,
+   "meio": false,
+   "batida": 20
+  },
+  {
+   "t": 11.604,
+   "trilha": 1,
+   "meio": false,
+   "batida": 21
+  },
+  {
+   "t": 12.093,
+   "trilha": 1,
+   "meio": false,
+   "batida": 22
+  },
+  {
+   "t": 13.143,
+   "trilha": 2,
+   "meio": false,
+   "batida": 24
+  },
+  {
+   "t": 13.696,
+   "trilha": 1,
+   "meio": false,
+   "batida": 25
+  },
+  {
+   "t": 14.208,
+   "trilha": 2,
+   "meio": false,
+   "batida": 26
+  },
+  {
+   "t": 15.012,
+   "trilha": 1,
+   "meio": true,
+   "batida": 27
+  },
+  {
+   "t": 15.781,
+   "trilha": 2,
+   "meio": false,
+   "batida": 29
+  },
+  {
+   "t": 16.323,
+   "trilha": 2,
+   "meio": false,
+   "batida": 30
+  },
+  {
+   "t": 16.845,
+   "trilha": 2,
+   "meio": false,
+   "batida": 31
+  },
+  {
+   "t": 17.372,
+   "trilha": 2,
+   "meio": false,
+   "batida": 32
+  },
+  {
+   "t": 17.921,
+   "trilha": 0,
+   "meio": false,
+   "batida": 33
+  },
+  {
+   "t": 18.504,
+   "trilha": 1,
+   "meio": false,
+   "batida": 34
+  },
+  {
+   "t": 19.015,
+   "trilha": 1,
+   "meio": false,
+   "batida": 35
+  },
+  {
+   "t": 19.58,
+   "trilha": 0,
+   "meio": false,
+   "batida": 36
+  },
+  {
+   "t": 20.191,
+   "trilha": 0,
+   "meio": false,
+   "batida": 37
+  },
+  {
+   "t": 20.671,
+   "trilha": 0,
+   "meio": false,
+   "batida": 38
+  },
+  {
+   "t": 21.261,
+   "trilha": 1,
+   "meio": false,
+   "batida": 39
+  },
+  {
+   "t": 21.772,
+   "trilha": 0,
+   "meio": false,
+   "batida": 40
+  },
+  {
+   "t": 22.323,
+   "trilha": 0,
+   "meio": false,
+   "batida": 41
+  },
+  {
+   "t": 23.077,
+   "trilha": 1,
+   "meio": true,
+   "batida": 42
+  },
+  {
+   "t": 23.876,
+   "trilha": 0,
+   "meio": false,
+   "batida": 44
+  },
+  {
+   "t": 24.456,
+   "trilha": 0,
+   "meio": false,
+   "batida": 45
+  },
+  {
+   "t": 24.957,
+   "trilha": 2,
+   "meio": false,
+   "batida": 46
+  },
+  {
+   "t": 25.432,
+   "trilha": 0,
+   "meio": false,
+   "batida": 47
+  },
+  {
+   "t": 26.093,
+   "trilha": 1,
+   "meio": false,
+   "batida": 48
+  },
+  {
+   "t": 26.615,
+   "trilha": 1,
+   "meio": false,
+   "batida": 49
+  },
+  {
+   "t": 27.072,
+   "trilha": 2,
+   "meio": false,
+   "batida": 50
+  },
+  {
+   "t": 27.661,
+   "trilha": 1,
+   "meio": false,
+   "batida": 51
+  },
+  {
+   "t": 28.167,
+   "trilha": 0,
+   "meio": false,
+   "batida": 52
+  },
+  {
+   "t": 28.696,
+   "trilha": 1,
+   "meio": false,
+   "batida": 53
+  },
+  {
+   "t": 29.283,
+   "trilha": 1,
+   "meio": false,
+   "batida": 54
+  },
+  {
+   "t": 29.805,
+   "trilha": 1,
+   "meio": false,
+   "batida": 55
+  },
+  {
+   "t": 30.359,
+   "trilha": 1,
+   "meio": false,
+   "batida": 56
+  },
+  {
+   "t": 30.831,
+   "trilha": 0,
+   "meio": false,
+   "batida": 57
+  },
+  {
+   "t": 31.388,
+   "trilha": 0,
+   "meio": false,
+   "batida": 58
+  },
+  {
+   "t": 31.895,
+   "trilha": 1,
+   "meio": false,
+   "batida": 59
+  },
+  {
+   "t": 32.441,
+   "trilha": 1,
+   "meio": false,
+   "batida": 60
+  },
+  {
+   "t": 32.979,
+   "trilha": 2,
+   "meio": false,
+   "batida": 61
+  },
+  {
+   "t": 33.539,
+   "trilha": 0,
+   "meio": false,
+   "batida": 62
+  },
+  {
+   "t": 34.064,
+   "trilha": 2,
+   "meio": false,
+   "batida": 63
+  },
+  {
+   "t": 34.629,
+   "trilha": 0,
+   "meio": false,
+   "batida": 64
+  },
+  {
+   "t": 35.177,
+   "trilha": 2,
+   "meio": false,
+   "batida": 65
+  },
+  {
+   "t": 35.608,
+   "trilha": 0,
+   "meio": false,
+   "batida": 66
+  },
+  {
+   "t": 36.259,
+   "trilha": 1,
+   "meio": false,
+   "batida": 67
+  },
+  {
+   "t": 36.821,
+   "trilha": 0,
+   "meio": false,
+   "batida": 68
+  },
+  {
+   "t": 37.363,
+   "trilha": 1,
+   "meio": false,
+   "batida": 69
+  },
+  {
+   "t": 37.888,
+   "trilha": 1,
+   "meio": false,
+   "batida": 70
+  },
+  {
+   "t": 38.392,
+   "trilha": 2,
+   "meio": false,
+   "batida": 71
+  },
+  {
+   "t": 38.969,
+   "trilha": 1,
+   "meio": false,
+   "batida": 72
+  },
+  {
+   "t": 39.507,
+   "trilha": 2,
+   "meio": false,
+   "batida": 73
+  },
+  {
+   "t": 39.965,
+   "trilha": 0,
+   "meio": false,
+   "batida": 74
+  },
+  {
+   "t": 40.587,
+   "trilha": 1,
+   "meio": false,
+   "batida": 75
+  },
+  {
+   "t": 41.041,
+   "trilha": 2,
+   "meio": false,
+   "batida": 76
+  },
+  {
+   "t": 42.14,
+   "trilha": 1,
+   "meio": false,
+   "batida": 78
+  },
+  {
+   "t": 42.679,
+   "trilha": 1,
+   "meio": false,
+   "batida": 79
+  },
+  {
+   "t": 43.235,
+   "trilha": 0,
+   "meio": false,
+   "batida": 80
+  },
+  {
+   "t": 43.809,
+   "trilha": 1,
+   "meio": false,
+   "batida": 81
+  },
+  {
+   "t": 44.597,
+   "trilha": 0,
+   "meio": true,
+   "batida": 82
+  },
+  {
+   "t": 45.341,
+   "trilha": 0,
+   "meio": false,
+   "batida": 84
+  },
+  {
+   "t": 45.913,
+   "trilha": 2,
+   "meio": false,
+   "batida": 85
+  },
+  {
+   "t": 46.473,
+   "trilha": 1,
+   "meio": false,
+   "batida": 86
+  },
+  {
+   "t": 46.959,
+   "trilha": 2,
+   "meio": false,
+   "batida": 87
+  },
+  {
+   "t": 47.575,
+   "trilha": 1,
+   "meio": false,
+   "batida": 88
+  },
+  {
+   "t": 48.019,
+   "trilha": 2,
+   "meio": false,
+   "batida": 89
+  },
+  {
+   "t": 48.576,
+   "trilha": 2,
+   "meio": false,
+   "batida": 90
+  },
+  {
+   "t": 49.117,
+   "trilha": 2,
+   "meio": false,
+   "batida": 91
+  },
+  {
+   "t": 49.668,
+   "trilha": 1,
+   "meio": false,
+   "batida": 92
+  },
+  {
+   "t": 50.233,
+   "trilha": 2,
+   "meio": false,
+   "batida": 93
+  },
+  {
+   "t": 50.693,
+   "trilha": 1,
+   "meio": false,
+   "batida": 94
+  },
+  {
+   "t": 51.32,
+   "trilha": 2,
+   "meio": false,
+   "batida": 95
+  },
+  {
+   "t": 51.775,
+   "trilha": 1,
+   "meio": false,
+   "batida": 96
+  },
+  {
+   "t": 52.372,
+   "trilha": 2,
+   "meio": false,
+   "batida": 97
+  },
+  {
+   "t": 52.923,
+   "trilha": 0,
+   "meio": false,
+   "batida": 98
+  },
+  {
+   "t": 53.408,
+   "trilha": 0,
+   "meio": false,
+   "batida": 99
+  },
+  {
+   "t": 53.912,
+   "trilha": 0,
+   "meio": false,
+   "batida": 100
+  },
+  {
+   "t": 55.037,
+   "trilha": 2,
+   "meio": false,
+   "batida": 102
+  },
+  {
+   "t": 55.581,
+   "trilha": 0,
+   "meio": false,
+   "batida": 103
+  },
+  {
+   "t": 56.149,
+   "trilha": 2,
+   "meio": false,
+   "batida": 104
+  },
+  {
+   "t": 56.64,
+   "trilha": 0,
+   "meio": false,
+   "batida": 105
+  },
+  {
+   "t": 57.172,
+   "trilha": 2,
+   "meio": false,
+   "batida": 106
+  },
+  {
+   "t": 57.708,
+   "trilha": 0,
+   "meio": false,
+   "batida": 107
+  },
+  {
+   "t": 58.268,
+   "trilha": 2,
+   "meio": false,
+   "batida": 108
+  },
+  {
+   "t": 59.015,
+   "trilha": 1,
+   "meio": true,
+   "batida": 109
+  },
+  {
+   "t": 59.541,
+   "trilha": 0,
+   "meio": true,
+   "batida": 110
+  },
+  {
+   "t": 60.125,
+   "trilha": 0,
+   "meio": true,
+   "batida": 111
+  },
+  {
+   "t": 60.675,
+   "trilha": 0,
+   "meio": true,
+   "batida": 112
+  },
+  {
+   "t": 61.764,
+   "trilha": 1,
+   "meio": true,
+   "batida": 114
+  },
+  {
+   "t": 62.317,
+   "trilha": 1,
+   "meio": true,
+   "batida": 115
+  },
+  {
+   "t": 63.096,
+   "trilha": 0,
+   "meio": false,
+   "batida": 117
+  },
+  {
+   "t": 63.625,
+   "trilha": 1,
+   "meio": false,
+   "batida": 118
+  },
+  {
+   "t": 64.192,
+   "trilha": 0,
+   "meio": false,
+   "batida": 119
+  },
+  {
+   "t": 64.74,
+   "trilha": 0,
+   "meio": false,
+   "batida": 120
+  },
+  {
+   "t": 65.244,
+   "trilha": 1,
+   "meio": false,
+   "batida": 121
+  },
+  {
+   "t": 65.819,
+   "trilha": 2,
+   "meio": false,
+   "batida": 122
+  },
+  {
+   "t": 66.603,
+   "trilha": 1,
+   "meio": true,
+   "batida": 123
+  },
+  {
+   "t": 67.407,
+   "trilha": 1,
+   "meio": false,
+   "batida": 125
+  },
+  {
+   "t": 67.921,
+   "trilha": 0,
+   "meio": false,
+   "batida": 126
+  },
+  {
+   "t": 68.431,
+   "trilha": 1,
+   "meio": false,
+   "batida": 127
+  },
+  {
+   "t": 68.984,
+   "trilha": 0,
+   "meio": false,
+   "batida": 128
+  },
+  {
+   "t": 69.744,
+   "trilha": 0,
+   "meio": true,
+   "batida": 129
+  },
+  {
+   "t": 70.352,
+   "trilha": 1,
+   "meio": true,
+   "batida": 130
+  },
+  {
+   "t": 70.843,
+   "trilha": 2,
+   "meio": true,
+   "batida": 131
+  },
+  {
+   "t": 72.217,
+   "trilha": 0,
+   "meio": false,
+   "batida": 134
+  },
+  {
+   "t": 72.784,
+   "trilha": 2,
+   "meio": false,
+   "batida": 135
+  },
+  {
+   "t": 73.331,
+   "trilha": 2,
+   "meio": false,
+   "batida": 136
+  },
+  {
+   "t": 73.841,
+   "trilha": 2,
+   "meio": false,
+   "batida": 137
+  },
+  {
+   "t": 74.659,
+   "trilha": 0,
+   "meio": true,
+   "batida": 138
+  },
+  {
+   "t": 75.176,
+   "trilha": 2,
+   "meio": true,
+   "batida": 139
+  },
+  {
+   "t": 76.24,
+   "trilha": 0,
+   "meio": true,
+   "batida": 141
+  },
+  {
+   "t": 76.824,
+   "trilha": 0,
+   "meio": true,
+   "batida": 142
+  },
+  {
+   "t": 77.372,
+   "trilha": 2,
+   "meio": true,
+   "batida": 143
+  }
+ ]
+}

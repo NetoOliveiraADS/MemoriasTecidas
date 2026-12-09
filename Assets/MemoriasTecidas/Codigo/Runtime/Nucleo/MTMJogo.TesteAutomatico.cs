@@ -482,6 +482,10 @@ namespace MemoriasTecidas.MundoV2
                     jornadaIniciadaUI = true;
                     possuiJornadaUI = true;
                     painel = "";
+                    // "caminhantes": só a conferência dos moradores que andam pela Rua do Comércio, três vezes, no log.
+                    if (qual == "caminhantes")
+                        for (int vez = 0; vez < 3; vez++)
+                            yield return TestarCaminhantes("rua", "Rua do Comércio", (ok, msg) => Debug.Log("[Caminhantes] " + (ok ? "OK " : "FALHA ") + msg));
                     bool tear = qual == "tear" || qual == "tear_extra";
                     // O tear do primeiro fio pede a amostra já observada (senão não conclui no fim);
                     // "tear_extra": a abertura já concluída, e o tear abre direto na amostra extra.
@@ -491,6 +495,15 @@ namespace MemoriasTecidas.MundoV2
                         estado.Concluir(MTMPrimeiroFio.Observou);
                         if (qual == "tear_extra")
                             estado.Concluir(MTMPrimeiroFio.Teceu);
+                    }
+
+                    // "banda": o convite do maestro na praça em festa; "banda_tocar": já tocando (com ":piloto" o
+                    // piloto das gravações toca as notas).
+                    bool banda = qual == "banda" || qual == "banda_tocar";
+                    if (banda)
+                    {
+                        estado.Concluir(tramaTecida.eventoFesta);
+                        AtualizarVisibilidadeRoteiro();
                     }
 
                     string lugar = tear ? "entrada" : "praca";
@@ -507,6 +520,15 @@ namespace MemoriasTecidas.MundoV2
                         painel = "receita";
                     else if (tear)
                         AbrirPrimeiroFio();
+                    else if (banda)
+                    {
+                        AbrirBanda();
+                        if (qual == "banda_tocar")
+                        {
+                            yield return null;
+                            ComecarBanda();
+                        }
+                    }
                     else if (qual == "atividade")
                         AbrirAtividadeRoteiro(m08, ordem);
                     yield return new WaitForSecondsRealtime(.8f);
@@ -866,6 +888,7 @@ namespace MemoriasTecidas.MundoV2
                 yield return TestarCaminhantes("vila", "Vila", Anotar);
                 yield return TestarArteDoRoteiro(Anotar);
                 yield return TestarMusicas(Anotar);
+                yield return TestarBanda(Anotar);
                 yield return TestarCasasDoRio(Anotar);
                 TestarAbaFontes(Anotar); // por último: registra encontros na memória desta execução
                 yield return TestarMemoriaViva(Anotar);
@@ -1250,8 +1273,11 @@ namespace MemoriasTecidas.MundoV2
                 float percorrido = 0f;
                 Vector3 anterior = c.transform.position;
                 float fim = Time.realtimeSinceStartup + 9f;
+                var motivos = new Dictionary<string, int>();
                 while (Time.realtimeSinceStartup < fim)
                 {
+                    string m = c.Motivo ?? "";
+                    motivos[m] = motivos.TryGetValue(m, out int q) ? q + 1 : 1;
                     percorrido += Vector3.Distance(c.transform.position, anterior);
                     anterior = c.transform.position;
                     yield return null;
@@ -1267,7 +1293,11 @@ namespace MemoriasTecidas.MundoV2
                     }
                 }
 
-                anotar(percorrido > .3f, string.Format(CultureInfo.InvariantCulture, "{0}: {1} andou {2:0.00} unidades em 9 s", nomeRegiao, nome, percorrido));
+                var listaMotivos = new List<string>();
+                foreach (var kv in motivos)
+                    listaMotivos.Add(kv.Key + " ×" + kv.Value);
+                anotar(percorrido > .3f, string.Format(CultureInfo.InvariantCulture, "{0}: {1} andou {2:0.00} unidades em 9 s", nomeRegiao, nome, percorrido)
+                    + (percorrido > .3f ? "" : " (" + string.Join(", ", listaMotivos) + "; em " + (Vector2)c.transform.position + ")"));
                 if (desenho != null)
                     anotar(ladosVistos.Count >= 2 && viradas > 0 && viradasErradas == 0, string.Format(CultureInfo.InvariantCulture,
                         "  {0} anda de perfil ({1}): {2} pose(s) de lado, virado para onde vai em {3} de {4} quadros",
@@ -1464,6 +1494,73 @@ namespace MemoriasTecidas.MundoV2
 
         // Música do momento: exploração de dia, noite nas horas escuras, festa na praça decorada; e a vinheta.
         // O relógio e a festa mudam só na memória desta execução e voltam no fim.
+        // Tocar com a banda: as regras (tudo no tempo dá 3 estrelas; nada tocado, nenhuma), as notas cabem na
+        // música e, na praça em festa, o maestro abre o minigame e a música da banda toca e para.
+        private IEnumerator TestarBanda(Action<bool, string> anotar)
+        {
+            if (!CarregarBanda())
+            {
+                anotar(false, "banda: as notas do dobrado não carregaram");
+                yield break;
+            }
+
+            var normal = new MTMSessaoBanda(bandaDados, false);
+            var facil = new MTMSessaoBanda(bandaDados, true);
+            anotar(facil.Total >= 40 && facil.Total < normal.Total,
+                "banda: " + normal.Total + " notas no andamento normal e " + facil.Total + " no fácil");
+            foreach (var n in normal.Notas)
+            {
+                int indice;
+                normal.Tocar(n.trilha, n.t, out indice);
+            }
+
+            normal.Atualizar(normal.Fim + 1f);
+            anotar(normal.Perfeitos == normal.Total && normal.Erros == 0 && normal.Estrelas == 3 && normal.Terminou(normal.Fim + 1f),
+                "banda: tocando tudo no tempo, " + normal.Perfeitos + " perfeitos, " + normal.Estrelas + " estrelas, " + normal.Pontos + " pontos");
+            facil.Atualizar(facil.Fim + 1f);
+            anotar(facil.Erros == facil.Total && facil.Estrelas == 0 && facil.Sequencia == 0,
+                "banda: sem tocar nada, " + facil.Erros + " erros e nenhuma estrela");
+            var folga = new MTMSessaoBanda(bandaDados, false);
+            var primeira = folga.Notas[0];
+            int ix;
+            var atrasada = folga.Tocar(primeira.trilha, primeira.t + .1f, out ix);
+            var longe = folga.Tocar(primeira.trilha, primeira.t + 1.5f, out ix);
+            anotar(atrasada == MTMJulgamentoBanda.Bom && longe == MTMJulgamentoBanda.Nenhum && folga.Sequencia == 1,
+                "banda: 0,1 s atrasado vale \"bom\"; aperto sem nota perto não conta");
+            var clipes = SonsDe(bandaDados.musica);
+            anotar(clipes.Length > 0 && clipes[0].length > bandaDados.fim + 2f,
+                string.Format(CultureInfo.InvariantCulture, "banda: a música ({0:0.0} s) cobre as notas (até {1:0.0} s)", clipes.Length > 0 ? clipes[0].length : 0f, bandaDados.fim));
+
+            bool festaAntes = estado.Tem(tramaTecida.eventoFesta);
+            estado.Concluir(tramaTecida.eventoFesta);
+            estado.Concluir("visitou_praca");
+            AtualizarVisibilidadeRoteiro();
+            if (IrParaPontoSeguro("praca"))
+            {
+                yield return new WaitForSecondsRealtime(1f);
+                LimparPainelTeste();
+                var ponto = Array.Find(atual.pontos ?? new MTMPonto[0], x => x != null && x.dados != null && x.dados.id == IdPontoBanda);
+                anotar(ponto != null && Disponivel(ponto), "banda: na praça em festa o maestro chama para tocar");
+                AbrirBanda();
+                yield return null;
+                ComecarBanda();
+                yield return new WaitForSecondsRealtime(EsperaInicioBanda + 1f);
+                float tocou = TempoBanda;
+                anotar(painel == "banda" && faseBanda == 1 && bandaSom != null && bandaSom.isPlaying && tocou > .5f,
+                    string.Format(CultureInfo.InvariantCulture, "banda: a música da banda toca no minigame ({0:0.0} s)", tocou));
+                anotar(musicaSom[musicaAtiva] == null || musicaSom[musicaAtiva].volume < .05f, "banda: a música de fundo some enquanto a banda toca");
+                FecharBanda();
+                yield return null;
+                anotar(painel == "" && (bandaSom == null || !bandaSom.isPlaying), "banda: ao voltar à festa a banda para");
+            }
+            else
+                anotar(false, "banda: não foi possível entrar na praça");
+
+            if (!festaAntes)
+                estado.marcos.Remove(tramaTecida.eventoFesta);
+            AtualizarVisibilidadeRoteiro();
+        }
+
         private IEnumerator TestarMusicas(Action<bool, string> anotar)
         {
             float relogio = estado.relogio;

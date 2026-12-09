@@ -119,8 +119,9 @@ namespace MemoriasTecidas.MundoV2
             string musica = lutando ? Ou("musica_luta", "musica_tensao") : abertura || inicioAbertoUI ? Ou("musica_titulo", "musica_exploracao") : MusicaDoLugar();
             // Cada faixa tem o seu ajuste (GanhoMusica) para todas soarem com a mesma força; por cima do
             // vento e do lugar, sem cobrir os passos e os toques.
-            float alvoMusica = volumeMusica * GanhoMusica(musica) * (abertura ? .55f : inicioAbertoUI ? .7f : lutando ? .45f : menu || falas != null ? .36f : .3f);
-            TrocarLoop(musicaSom, ref musicaAtiva, ref musicaTocando, musica, alvoMusica, abertura || inicioAbertoUI || lutando ? 1.5f : 6f, dt);
+            // Tocando com a banda, a música da banda vem da fonte do minigame (MTMJogo.BandaUI): o fundo some.
+            float alvoMusica = painel == "banda" ? 0f : volumeMusica * GanhoMusica(musica) * (abertura ? .55f : inicioAbertoUI ? .7f : lutando ? .45f : menu || falas != null ? .36f : .3f);
+            TrocarLoop(musicaSom, ref musicaAtiva, ref musicaTocando, musica, alvoMusica, abertura || inicioAbertoUI || lutando || painel == "banda" ? 1.5f : 6f, dt);
             // Na festa e na procissão duas músicas se revezam: perto do fim de uma, entra a outra.
             var fonteMusica = musicaSom[musicaAtiva];
             if (MusicaRevezada(musicaTocando) && fonteMusica != null && fonteMusica.clip != null && fonteMusica.isPlaying

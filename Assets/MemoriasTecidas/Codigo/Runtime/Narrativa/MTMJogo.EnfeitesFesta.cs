@@ -90,6 +90,9 @@ namespace MemoriasTecidas.MundoV2
 
         private int CriarCordaoComLanternas(Transform pai, CordaoFesta c, float[] posicoes, Material material, Texture2D faixa, Sprite[] lanternas, int cor)
         {
+            // O cordão que passaria na frente da banda municipal não é pendurado (nem as lanternas dele).
+            if (CordaoCruzaBanda(pai, c))
+                return cor + posicoes.Length;
             CriarCordaoFesta(pai, c, material, faixa);
             foreach (float t in posicoes)
             {

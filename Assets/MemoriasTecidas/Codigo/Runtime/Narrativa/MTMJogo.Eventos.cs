@@ -299,6 +299,7 @@ namespace MemoriasTecidas.MundoV2
             var praca = RegiaoTecido("praca");
             festaRoteiro = new GameObject("Celebracao_da_praca");
             festaRoteiro.transform.SetParent(praca.transform, false);
+            CriarBandaFesta(festaRoteiro.transform);
             // Enfeites da festa (bandeirinhas e lanternas) desligados por enquanto: a festa continua, com a música, mas a praça fica sem eles.
             if (!EnfeitesDaFesta)
             {
@@ -307,6 +308,7 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
             CriarEnfeitesFesta(festaRoteiro.transform);
+            AfastarLanternasDaBanda(festaRoteiro.transform);
             CriarSonsRioRoteiro();
             AtualizarVisibilidadeRoteiro();
         }

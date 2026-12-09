@@ -150,6 +150,54 @@ namespace MemoriasTecidas.MundoV2
 #endif
         }
 
+        // Na banda: os três pistões do trompete. Teclado J K L, 1 2 3 ou as setas ← ↓ →;
+        // controle LB RB RT ou o direcional ← ↑ →.
+        public static bool TocouTrilha(int trilha)
+        {
+            if ((TrilhasDeTeste & (1 << trilha)) != 0)
+            {
+                TrilhasDeTeste &= ~(1 << trilha);
+                return true;
+            }
+#if ENABLE_INPUT_SYSTEM
+            var g = Controle;
+            if (g != null)
+            {
+                bool botao = false;
+                switch (trilha)
+                {
+                    case 0: botao = g.leftShoulder.wasPressedThisFrame || g.dpad.left.wasPressedThisFrame; break;
+                    case 1: botao = g.rightShoulder.wasPressedThisFrame || g.dpad.up.wasPressedThisFrame; break;
+                    case 2: botao = g.rightTrigger.wasPressedThisFrame || g.dpad.right.wasPressedThisFrame; break;
+                }
+
+                if (botao)
+                    return true;
+            }
+
+            Keyboard k = Keyboard.current;
+            if (k == null)
+                return false;
+            switch (trilha)
+            {
+                case 0: return k.jKey.wasPressedThisFrame || k.leftArrowKey.wasPressedThisFrame || k.digit1Key.wasPressedThisFrame || k.numpad1Key.wasPressedThisFrame;
+                case 1: return k.kKey.wasPressedThisFrame || k.downArrowKey.wasPressedThisFrame || k.digit2Key.wasPressedThisFrame || k.numpad2Key.wasPressedThisFrame;
+                case 2: return k.lKey.wasPressedThisFrame || k.rightArrowKey.wasPressedThisFrame || k.digit3Key.wasPressedThisFrame || k.numpad3Key.wasPressedThisFrame;
+            }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            switch (trilha)
+            {
+                case 0: return Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.Alpha1);
+                case 1: return Input.GetKeyDown(KeyCode.K) || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.Alpha2);
+                case 2: return Input.GetKeyDown(KeyCode.L) || Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.Alpha3);
+            }
+#endif
+            return false;
+        }
+
+        // Só do piloto das gravações e do teste: um bit por trilha, vale uma vez.
+        public static int TrilhasDeTeste;
+
         // Usado só pelo teste automático (MTMJogo.TesteAutomatico) para empurrar o Neto sem teclado.
         public static Vector2? MovimentoDeTeste;
         // Também só do teste (o piloto das gravações): um golpe e uma tecla valem uma vez; a escuta vale enquanto ligada.

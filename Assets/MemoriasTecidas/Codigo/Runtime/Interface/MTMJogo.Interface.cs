@@ -461,6 +461,12 @@ namespace MemoriasTecidas.MundoV2
                 return;
             }
 
+            if (painel == "banda")
+            {
+                BandaUI();
+                return;
+            }
+
             if (painel == "atividade")
             {
                 AtividadeRoteiroUI();

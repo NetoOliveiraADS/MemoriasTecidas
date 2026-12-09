@@ -64,6 +64,12 @@ namespace MemoriasTecidas.MundoV2
                     continue;
                 }
 
+                if (painel == "banda")
+                {
+                    PilotoBanda();
+                    continue;
+                }
+
                 if (!EmConfronto)
                     MTMEntrada.MovimentoDeTeste = null;
                 if (falas != null && Time.time >= proximaTecla)
@@ -71,6 +77,28 @@ namespace MemoriasTecidas.MundoV2
                     proximaTecla = Time.time + 1.6f;
                     MTMEntrada.TeclaDeTeste = 'e';
                 }
+            }
+        }
+
+        private int pilotoNotaBanda;
+
+        // Na banda: toca cada nota na hora, deixando passar uma a cada 23 (para aparecer um erro na gravação).
+        // No convite começa; no resultado fica parado na tela.
+        private void PilotoBanda()
+        {
+            if (faseBanda != 1 || sessaoBanda == null)
+            {
+                pilotoNotaBanda = 0;
+                return;
+            }
+
+            float t = TempoBanda;
+            var notas = sessaoBanda.Notas;
+            while (pilotoNotaBanda < notas.Count && notas[pilotoNotaBanda].t <= t + .012f)
+            {
+                if (pilotoNotaBanda % 23 != 11)
+                    MTMEntrada.TrilhasDeTeste |= 1 << notas[pilotoNotaBanda].trilha;
+                pilotoNotaBanda++;
             }
         }
 

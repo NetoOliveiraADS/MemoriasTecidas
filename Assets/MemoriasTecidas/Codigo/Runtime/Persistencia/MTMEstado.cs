@@ -20,6 +20,8 @@ namespace MemoriasTecidas.MundoV2
         public List<int> amostraPrimeiroFio = new List<int>();
         // Progresso no tear de pedais: [1000 + amostra, linhas feitas (pedal * 10 + cor)...].
         public List<int> tearPrimeiroFio = new List<int>();
+        // Tocar com a banda na festa: melhor pontuação e mais estrelas já feitas.
+        public int bandaRecorde, bandaEstrelas;
         public List<string> marcos = new List<string>();
         public int versaoRoteiro;
         public List<MTMQuantidadeTecida> colecao = new List<MTMQuantidadeTecida>();

@@ -17,6 +17,8 @@ namespace MemoriasTecidas.MundoV2
         public float pausa = 2.5f;
         public LayerMask obstaculos = -1;
         public Vector2 Velocidade { get; private set; }
+        // Por que parou no último passo (para o teste automático explicar uma falha).
+        public string Motivo { get; private set; } = "";
 
         private int destino;
         private float espera;
@@ -68,18 +70,21 @@ namespace MemoriasTecidas.MundoV2
 
             if (vida == null || !vida.isActiveAndEnabled || pontos == null || pontos.Length < 2)
             {
+                Motivo = "sem vida ou sem caminho";
                 rapidezAtual = 0f;
                 return;
             }
 
             if (animal ? !vida.animaisAndando : !vida.moradoresAndando)
             {
+                Motivo = "moradores parados na região";
                 rapidezAtual = 0f;
                 return;
             }
 
             if (vida.jogo != null && vida.jogo.V22Bloqueado)
             {
+                Motivo = "jogo bloqueado";
                 rapidezAtual = 0f;
                 return;
             }
@@ -87,10 +92,15 @@ namespace MemoriasTecidas.MundoV2
             // Com o jogador por perto, para com calma (alguns passos curtos) em vez de travar no lugar.
             bool frear = (transform.position - vida.transform.position).sqrMagnitude < (animal ? 1.21f : 6.25f);
             if (frear && rapidezAtual <= 0f)
+            {
+                Motivo = "Neto por perto";
                 return;
+            }
+
             if (!frear && espera > 0f)
             {
                 espera -= dt;
+                Motivo = "pausa";
                 rapidezAtual = 0f;
                 return;
             }
@@ -121,10 +131,12 @@ namespace MemoriasTecidas.MundoV2
                 if (outro == null || outro == transform || outro.IsChildOf(transform))
                     continue;
                 // Não atravessa água, edifícios ou outros personagens.
+                Motivo = "barrado por " + outro.name;
                 Proximo();
                 return;
             }
 
+            Motivo = "andando";
             Velocidade = delta.normalized * (passo / dt);
             Vector2 chegada = pos + delta.normalized * passo;
             if (corpo != null)

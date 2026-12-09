@@ -165,6 +165,10 @@ namespace MemoriasTecidas.MundoV2
 
             AtualizarBicicleta();
             AtualizarRedesArmadas();
+            if (painel != "banda" && bandaSom != null && bandaSom.isPlaying)
+                PararSomBanda();
+            AnimarBandaFesta();
+            AtualizarNetoTrompete();
             if (falas != null)
             {
                 Parar();
@@ -177,6 +181,14 @@ namespace MemoriasTecidas.MundoV2
             {
                 if (!ConfirmacaoComFocoUI)
                     TeclasPrimeiroFio();
+                return;
+            }
+
+            if (painel == "banda")
+            {
+                if (!ConfirmacaoComFocoUI)
+                    TeclasBanda();
+                AtualizarBanda();
                 return;
             }
 

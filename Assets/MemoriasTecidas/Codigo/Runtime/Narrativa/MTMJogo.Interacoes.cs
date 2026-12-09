@@ -14,6 +14,8 @@ namespace MemoriasTecidas.MundoV2
                 return !DeBicicleta && PodeAndarDeBicicleta;
             if (p.dados.tipo == TipoRedeArmada)
                 return estado.rede && redeOcupada == null;
+            if (p.dados.tipo == TipoBanda)
+                return !DeBicicleta && etapaEscolta == null;
             if (PontoVivo(p))
                 return DisponivelMemoriaViva(p);
             if (PontoConfronto(p))
@@ -80,6 +82,12 @@ namespace MemoriasTecidas.MundoV2
             if (d.tipo == TipoBicicleta)
             {
                 MontarBicicleta(ponto);
+                return;
+            }
+
+            if (d.tipo == TipoBanda)
+            {
+                AbrirBanda();
                 return;
             }
 
