@@ -213,7 +213,7 @@ namespace MemoriasTecidas.MundoV2
         // Atalho da lanterna: o desenho dela (com a lente brilhando quando está ligada) e a tecla para alternar.
         private void LanternaHUD(Rect r, float alfa)
         {
-            bool ligada = lanternaLigada;
+            bool ligada = lanternaLigada && !DeBicicleta;
             // Ligada, o atalho fica sempre visível; apagada, recua junto com os outros enquanto o Neto anda.
             float a = ligada ? 1f : alfa;
             PainelHUD(r, a, ligada);

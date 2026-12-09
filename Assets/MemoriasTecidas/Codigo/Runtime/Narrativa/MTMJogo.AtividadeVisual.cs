@@ -41,7 +41,7 @@ namespace MemoriasTecidas.MundoV2
                 case "rede": arte = "rede_etapa_5"; break;
             }
 
-            var t = id == "enfeite_festa" ? ArteInterface("Cenario/Roteiro/pdf_decoracoes") : arte != null ? ArteRede(arte) : null;
+            var t = id == "enfeite_festa" ? ArteInterface("Cenario/Roteiro/pdf_decoracoes") : id == "ferradura" || id == "galho_florido" ? ArteInterface("Cenario/Roteiro/pdf_" + id) : arte != null ? ArteRede(arte) : null;
             if (t != null)
                 GUI.DrawTexture(r, t, ScaleMode.ScaleToFit, true);
             else

@@ -397,6 +397,13 @@ namespace MemoriasTecidas.MundoV2
 
         private void AlternarLanterna()
         {
+            // As duas mãos vão no guidão: na bicicleta a lanterna fica guardada.
+            if (DeBicicleta)
+            {
+                Avisar("Na bicicleta as duas mãos vão no guidão. Desça para usar a lanterna.");
+                return;
+            }
+
             lanternaLigada = !lanternaLigada;
             if (!execucaoDeTeste)
                 PlayerPrefs.SetInt(ChaveLanterna, lanternaLigada ? 1 : 0);
@@ -562,7 +569,7 @@ namespace MemoriasTecidas.MundoV2
                 Avisar("Anoiteceu. " + (MTMEntrada.UsandoControle ? "RB" : "F") + " liga e desliga a lanterna.");
             }
 
-            bool quer = lanternaLigada && noite > .05f && !EmConfronto;
+            bool quer = lanternaLigada && noite > .05f && !EmConfronto && !DeBicicleta;
             if (objetoLanterna == null)
             {
                 alfaLanterna = 0f;

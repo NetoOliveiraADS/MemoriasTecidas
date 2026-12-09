@@ -339,6 +339,25 @@ namespace MemoriasTecidas.MundoV2
                 return true;
             }
 
+            if (ColecionavelRoteiro.TryGetValue(id, out var colecionavel))
+            {
+                var item = Array.Find(tramaTecida.itens, x => x.id == colecionavel);
+                string nomeItem = item != null ? item.nome : ponto.dados.nome;
+                var falas = new List<string>(ponto.dados.falas ?? new string[0]);
+                falas.Add("Neto: Vou guardar na bolsa.");
+                Abrir(ponto.dados.nome, FonteRoteiro, falas.ToArray(), () =>
+                {
+                    if (MTMTrama.Quantidade(estado, colecionavel) > 0)
+                        return;
+                    estado.DefinirQuantidade(colecionavel, 1);
+                    itemSelecionado = colecionavel;
+                    Salvar();
+                    Avisar("Guardado na bolsa: " + nomeItem + ".");
+                    AtualizarVisibilidadeRoteiro();
+                });
+                return true;
+            }
+
             if (id == tramaTecida.proximoCapitulo.ponto)
             {
                 bool revelou = estado.Tem(tramaTecida.proximoCapitulo.revelarEvento);

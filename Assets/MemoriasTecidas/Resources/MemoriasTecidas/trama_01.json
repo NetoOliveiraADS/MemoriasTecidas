@@ -305,7 +305,7 @@
         {
             "id": "m04",
             "titulo": "A história da Mulher-Cavalo",
-            "descricao": "Volte a Simão no entardecer e observe a Praça Matriz durante a noite.",
+            "descricao": "Volte a Simão no entardecer para ouvir o que contam da Mulher-Cavalo na Praça Matriz.",
             "recompensa": "Moedas e acesso ao Memorial da Carnaúba.",
             "capitulo": "Chegadas e encontros",
             "numero": 4,
@@ -334,32 +334,6 @@
                         "Simão de Góis: Fique próximo às luzes e não tente seguir qualquer figura que aparecer",
                         "Neto: Uma silhueta passou rapidamente! Não consegui ver quem era",
                         "Simão de Góis: Registre o que aconteceu, ainda precisamos descobrir o que existe por trás dessa história"
-                    ],
-                    "falasConclusao": [],
-                    "conceder": [],
-                    "consumir": [],
-                    "exigir": [],
-                    "completarMateriais": false,
-                    "exigeReceita": false,
-                    "fabricarRede": false,
-                    "pista": "",
-                    "percurso": []
-                },
-                {
-                    "texto": "Observar a silhueta noturna na praça",
-                    "regiao": "praca",
-                    "ponto": "pdf_aparicao_praca",
-                    "horario": "noite",
-                    "acao": "aparicao",
-                    "atividade": "",
-                    "registro": "Uma aparição ficcional foi observada na praça. Sua identidade e explicação permanecem em aberto.",
-                    "eventos": [
-                        "r24_m04_02"
-                    ],
-                    "alternativas": [],
-                    "falas": [
-                        "Uma silhueta aparece ao longe e desaparece.",
-                        "Neto: Vi uma forma, mas não posso dizer quem ou o que era. A história continua sendo uma lenda."
                     ],
                     "falasConclusao": [],
                     "conceder": [
@@ -496,7 +470,7 @@
         {
             "id": "m06",
             "titulo": "Histórias do Mercado",
-            "descricao": "Ajude o comerciante a recuperar três objetos espalhados pelo mercado.",
+            "descricao": "Ajude Seu Bento a achar a caixinha de madeira, o retalho de rede e a agulha de rede espalhados pelo mercado.",
             "recompensa": "Punho para a rede.",
             "capitulo": "Chegadas e encontros",
             "numero": 6,
@@ -520,7 +494,7 @@
                     "falas": [
                         "Seu Bento: Ainda bem que você chegou! Três objetos desapareceram das minhas bancas",
                         "Neto: Quais objetos estão faltando?",
-                        "Seu Bento: Uma pequena caixa, um tecido e uma ferramenta. Eles devem estar espalhados pelo mercado.",
+                        "Seu Bento: A caixinha de madeira onde guardo os punhos, um retalho de rede do mostruário e a minha agulha de rede. Devem estar espalhados pelo mercado.",
                         "Neto: Vou procurar. Mas há um carrinho bloqueando a passagem",
                         "Seu Bento: Afaste o carrinho e procure perto das caixas e das bancas",
                         "Neto: Encontrei os três objetos!",
@@ -537,19 +511,19 @@
                     "percurso": []
                 },
                 {
-                    "texto": "Encontrar o objeto da banca 1",
+                    "texto": "Encontrar a caixinha de madeira",
                     "regiao": "mercado",
                     "ponto": "encomenda_1",
                     "horario": "dia",
                     "acao": "coleta",
                     "atividade": "",
-                    "registro": "Encontrar o objeto da banca 1.",
+                    "registro": "Encontrar a caixinha de madeira.",
                     "eventos": [
                         "r24_m06_02"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Você recolhe o objeto separado na banca 1."
+                        "Você encontra a caixinha de madeira de Seu Bento e guarda na bolsa."
                     ],
                     "falasConclusao": [],
                     "conceder": [
@@ -568,19 +542,19 @@
                     "percurso": []
                 },
                 {
-                    "texto": "Encontrar o objeto da banca 2",
+                    "texto": "Encontrar o retalho de rede",
                     "regiao": "mercado",
                     "ponto": "encomenda_2",
                     "horario": "dia",
                     "acao": "coleta",
                     "atividade": "",
-                    "registro": "Encontrar o objeto da banca 2.",
+                    "registro": "Encontrar o retalho de rede.",
                     "eventos": [
                         "r24_m06_03"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Você recolhe o objeto separado na banca 2."
+                        "Você encontra o retalho de rede de Seu Bento e guarda na bolsa."
                     ],
                     "falasConclusao": [],
                     "conceder": [
@@ -599,19 +573,19 @@
                     "percurso": []
                 },
                 {
-                    "texto": "Encontrar o objeto da banca 3",
+                    "texto": "Encontrar a agulha de rede",
                     "regiao": "mercado",
                     "ponto": "encomenda_3",
                     "horario": "dia",
                     "acao": "coleta",
                     "atividade": "",
-                    "registro": "Encontrar o objeto da banca 3.",
+                    "registro": "Encontrar a agulha de rede.",
                     "eventos": [
                         "r24_m06_04"
                     ],
                     "alternativas": [],
                     "falas": [
-                        "Você recolhe o objeto separado na banca 3."
+                        "Você encontra a agulha de rede de Seu Bento e guarda na bolsa."
                     ],
                     "falasConclusao": [],
                     "conceder": [
@@ -630,13 +604,13 @@
                     "percurso": []
                 },
                 {
-                    "texto": "Devolver os três objetos ao comerciante",
+                    "texto": "Devolver a caixinha, o retalho e a agulha a Seu Bento",
                     "regiao": "mercado",
                     "ponto": "npc_feirante",
                     "horario": "dia",
                     "acao": "conversa",
                     "atividade": "",
-                    "registro": "Devolver os três objetos ao comerciante.",
+                    "registro": "Devolver a caixinha, o retalho e a agulha a Seu Bento.",
                     "eventos": [
                         "r24_m06_05"
                     ],
@@ -2947,6 +2921,28 @@
             "ocultoAteObter": true
         },
         {
+            "id": "ferradura",
+            "nome": "Ferradura gasta",
+            "categoria": "lembranca",
+            "descricao": "A ferradura que a Mulher-Cavalo deixou cair antes de sumir na neblina do rio. Lenda que deixa lembrança quer ser lembrada.",
+            "regiao": "rio",
+            "origem": "Margem do rio Jaguaribe, à noite, depois do encontro com a Mulher-Cavalo",
+            "dica": "",
+            "icone": "ferradura",
+            "ocultoAteObter": true
+        },
+        {
+            "id": "galho_florido",
+            "nome": "Galho florido",
+            "categoria": "lembranca",
+            "descricao": "O galho que o Curupira deixou na trilha depois de rir e sumir entre as pedras. Até a serra tem memória.",
+            "regiao": "serra",
+            "origem": "Trilha da Serra Dantas, à noite, depois do encontro com o Curupira",
+            "dica": "",
+            "icone": "galho",
+            "ocultoAteObter": true
+        },
+        {
             "id": "capitulo_seguinte",
             "nome": "Novo capítulo",
             "categoria": "lembranca",
@@ -2970,35 +2966,35 @@
         },
         {
             "id": "objeto_mercado_1",
-            "nome": "Objeto da banca 1",
+            "nome": "Caixinha de madeira",
             "categoria": "missao",
-            "descricao": "Objeto temporário para entregar durante a missão. A entrega retira o objeto físico da bolsa.",
+            "descricao": "A caixinha onde Seu Bento guarda os punhos trançados que vende na banca. Entregue a ele no fim da tarefa.",
             "regiao": "mercado",
-            "origem": "Tarefa em andamento",
+            "origem": "Bancas do Mercado Municipal",
             "dica": "",
-            "icone": "cesto",
+            "icone": "caixa",
             "ocultoAteObter": true
         },
         {
             "id": "objeto_mercado_2",
-            "nome": "Objeto da banca 2",
+            "nome": "Retalho de rede",
             "categoria": "missao",
-            "descricao": "Objeto temporário para entregar durante a missão. A entrega retira o objeto físico da bolsa.",
+            "descricao": "Um pedaço de pano de rede tecido em Jaguaruana, que Seu Bento usa de mostruário. Entregue a ele no fim da tarefa.",
             "regiao": "mercado",
-            "origem": "Tarefa em andamento",
+            "origem": "Bancas do Mercado Municipal",
             "dica": "",
-            "icone": "vaso",
+            "icone": "pano",
             "ocultoAteObter": true
         },
         {
             "id": "objeto_mercado_3",
-            "nome": "Objeto da banca 3",
+            "nome": "Agulha de rede",
             "categoria": "missao",
-            "descricao": "Objeto temporário para entregar durante a missão. A entrega retira o objeto físico da bolsa.",
+            "descricao": "A agulha de madeira usada para fazer a varanda e consertar redes. Entregue a ele no fim da tarefa.",
             "regiao": "mercado",
-            "origem": "Tarefa em andamento",
+            "origem": "Bancas do Mercado Municipal",
             "dica": "",
-            "icone": "novelo",
+            "icone": "madeira",
             "ocultoAteObter": true
         },
         {
@@ -3722,21 +3718,6 @@
             "patrulha": []
         },
         {
-            "id": "pdf_aparicao_praca",
-            "nome": "Observar a silhueta distante",
-            "regiao": "praca",
-            "tipo": "roteiro",
-            "modeloRegiao": "",
-            "modeloPonto": "",
-            "modeloObjeto": "",
-            "visual": "silhueta",
-            "habilitarEvento": "",
-            "x": 12.0,
-            "y": -12.0,
-            "andar": false,
-            "patrulha": []
-        },
-        {
             "id": "pdf_placa_praca",
             "nome": "Placa do Sol",
             "regiao": "praca",
@@ -4211,7 +4192,7 @@
             "modeloObjeto": "",
             "visual": "objeto",
             "habilitarEvento": "cf_mulher_cavalo",
-            "x": 0.5,
+            "x": 2.6,
             "y": -15.2,
             "andar": false,
             "patrulha": []
@@ -4226,7 +4207,7 @@
             "modeloObjeto": "",
             "visual": "objeto",
             "habilitarEvento": "cf_curupira",
-            "x": 1.0,
+            "x": 3.2,
             "y": -7.0,
             "andar": false,
             "patrulha": []
@@ -4725,8 +4706,8 @@
         },
         {
             "regiao": "museu",
-            "evento": "r24_m04_02",
-            "mensagem": "Conclua a primeira noite na praça para abrir a visita ao museu."
+            "evento": "r24_m04_01",
+            "mensagem": "Ouça Simão contar da Mulher-Cavalo na praça para abrir a visita ao museu."
         }
     ],
     "proximoCapitulo": {

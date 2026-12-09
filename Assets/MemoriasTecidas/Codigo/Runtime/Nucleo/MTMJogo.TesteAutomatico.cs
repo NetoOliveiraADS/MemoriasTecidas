@@ -272,6 +272,39 @@ namespace MemoriasTecidas.MundoV2
                         Debug.LogWarning("[Foto] ponto não encontrado: " + procura);
                 }
 
+                // "pegar=<id do ponto>" (opcional): o Neto pega esse objeto do chão (fala até o fim);
+                // "bolsa" (opcional): e a bolsa aberta em Lembranças na foto.
+                string pegar = Array.Find(partes, p => p.StartsWith("pegar=", StringComparison.Ordinal));
+                if (pegar != null)
+                {
+                    AtualizarVisibilidadeRoteiro();
+                    var obj = PontoTecido(partes[1], pegar.Substring(6));
+                    Debug.Log("[Foto] pegar " + pegar.Substring(6) + ": " + (obj == null ? "não existe" : obj.gameObject.activeInHierarchy ? "visível" : "escondido"));
+                    if (obj != null && obj.gameObject.activeInHierarchy)
+                    {
+                        Reposicionar((Vector2)obj.transform.position + new Vector2(0f, -1.1f));
+                        yield return new WaitForSecondsRealtime(1f);
+                        Interagir(obj);
+                        for (int k = 0; k < 40 && falas != null; k++)
+                        {
+                            yield return new WaitForSecondsRealtime(.05f);
+                            Avancar();
+                        }
+
+                        yield return new WaitForSecondsRealtime(.6f);
+                        AtualizarVisibilidadeRoteiro();
+                        yield return null;
+                        Debug.Log("[Foto] depois de pegar: no chão " + obj.gameObject.activeInHierarchy + ", na bolsa " + MTMTrama.Quantidade(estado, ColecionavelRoteiro[obj.dados.id]) + ", item na lista " + Array.Exists(tramaTecida.itens, x => x.id == ColecionavelRoteiro[obj.dados.id]) + ", falas " + (falas != null));
+                    }
+                }
+
+                if (Array.IndexOf(partes, "bolsa") > 0)
+                {
+                    painel = "bolsa";
+                    abaBolsa = "lembranca";
+                    yield return new WaitForSecondsRealtime(.8f);
+                }
+
                 // "bicicleta" (opcional): o Neto sobe na bicicleta parada mais próxima;
                 // "pedalar=dx,dy" (opcional): e segue pedalando nessa direção (como se a tecla estivesse apertada) na foto.
                 if (Array.IndexOf(partes, "bicicleta") > 0)

@@ -17767,7 +17767,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
     id: encomenda_2
-    nome: Conferir encomenda 2
+    nome: Pegar o retalho de rede
     tipo: coleta
     destino: 
     evento: pacote2
@@ -61615,7 +61615,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1634719188}
   - {fileID: 151787049}
   - {fileID: 1921208596}
   - {fileID: 321716113}
@@ -80616,7 +80615,7 @@ MonoBehaviour:
       noturno: 0
     pontos:
     - id: encomenda_1
-      nome: Conferir encomenda 1
+      nome: Pegar a caixinha de madeira
       tipo: coleta
       destino: 
       evento: pacote1
@@ -80632,7 +80631,7 @@ MonoBehaviour:
       chegadaY: 0
       noturno: 0
     - id: encomenda_2
-      nome: Conferir encomenda 2
+      nome: Pegar o retalho de rede
       tipo: coleta
       destino: 
       evento: pacote2
@@ -80648,7 +80647,7 @@ MonoBehaviour:
       chegadaY: 0
       noturno: 0
     - id: encomenda_3
-      nome: Conferir encomenda 3
+      nome: Pegar a agulha de rede
       tipo: coleta
       destino: 
       evento: pacote3
@@ -109029,7 +109028,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
     id: encomenda_3
-    nome: Conferir encomenda 3
+    nome: Pegar a agulha de rede
     tipo: coleta
     destino: 
     evento: pacote3
@@ -120183,51 +120182,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2256426542602625726, guid: 0936a9065411e154bb8b2e28461ffaa3, type: 3}
   m_PrefabInstance: {fileID: 1634182821}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1634719187
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1634719188}
-  - component: {fileID: 1634719189}
-  m_Layer: 0
-  m_Name: 'Observar a silhueta distante [roteiro]'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1634719188
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1634719187}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: -12, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 874052534}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1634719189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1634719187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cefd8ae828035b60b94669ee5441f42f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMMarcoRoteiro
-  idPonto: pdf_aparicao_praca
 --- !u!1001 &1634842214
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153511,7 +153465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MemoriasTecidas.MundoV2.MTMPonto
   dados:
     id: encomenda_1
-    nome: Conferir encomenda 1
+    nome: Pegar a caixinha de madeira
     tipo: coleta
     destino: 
     evento: pacote1

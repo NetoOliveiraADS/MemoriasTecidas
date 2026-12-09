@@ -110,6 +110,13 @@ namespace MemoriasTecidas.MundoV2
             { "pdf_galho_florido", new[] { "O galho florido que o Curupira deixou na trilha.", "A serra lembra de quem passa." } }
         };
 
+        // Lembranças que caem no chão e vão para a bolsa quando Neto as pega: ponto no cenário -> item.
+        private static readonly Dictionary<string, string> ColecionavelRoteiro = new Dictionary<string, string>
+        {
+            { "pdf_ferradura", "ferradura" },
+            { "pdf_galho_florido", "galho_florido" }
+        };
+
         // Arte própria do ponto (Resources/MemoriasTecidas/Cenario/Roteiro/<id>.png) ou, sem ela, o brilho de pista no chão.
         private Sprite ArteRoteiro(MTMPontoRoteiro def)
         {
@@ -362,6 +369,9 @@ namespace MemoriasTecidas.MundoV2
                 bool visivel = pessoa || tem && MTMMotorMissoes.HorarioCorreto(e, estado.relogio);
                 if (!string.IsNullOrEmpty(def.habilitarEvento))
                     visivel = estado.Tem(def.habilitarEvento);
+                // Depois de guardada na bolsa, a lembrança sai do chão.
+                if (ColecionavelRoteiro.TryGetValue(def.id, out var itemGuardado) && MTMTrama.Quantidade(estado, itemGuardado) > 0)
+                    visivel = false;
                 // A rede própria na oficina virou a rede armada de deitar (MTMJogo.RedeArmada), no mesmo lugar.
                 if (def.id == IdRedePropriaOficina && RedeArmadaNaOficina)
                     visivel = false;
