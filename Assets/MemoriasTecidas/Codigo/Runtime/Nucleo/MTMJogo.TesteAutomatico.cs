@@ -1486,6 +1486,37 @@ namespace MemoriasTecidas.MundoV2
                     noite.Length > 0 ? noite[0].length : 0f, musicaSom[musicaAtiva] != null && musicaSom[musicaAtiva].loop));
             estado.relogio = .45f;
 
+            // De dia, cada lugar com a sua música: cidade, sertão, rio; dentro dos prédios, a de exploração.
+            foreach (var r in regioes)
+            {
+                if (r == null || r.dados == null || string.IsNullOrEmpty(r.dados.id))
+                    continue;
+                string id = r.dados.id;
+                if (!IrParaPontoSeguro(id))
+                {
+                    anotar(false, "músicas: não foi possível entrar em " + id);
+                    continue;
+                }
+
+                yield return new WaitForSecondsRealtime(.6f);
+                LimparPainelTeste();
+                string esperada = r.dados.interior ? "musica_exploracao"
+                    : id == "rio" || id == "beira" ? "musica_rio"
+                    : id == "sitio" || id == "serra" || id == "carnaubal" || id == "vila" || id == "fabrica" ? "musica_sertao"
+                    : "musica_cidade";
+                bool festa = FestaNaPraca && (musicaTocando == "musica_festa" || musicaTocando == "musica_banda");
+                var clipes = SonsDe(musicaTocando);
+                anotar((musicaTocando == esperada || festa) && clipes.Length > 0 && clipes[0].length > 30f,
+                    string.Format(CultureInfo.InvariantCulture, "{0}: de dia toca {1} ({2:0.0} s)", id, musicaTocando, clipes.Length > 0 ? clipes[0].length : 0f));
+            }
+
+            foreach (var nome in new[] { "musica_titulo", "musica_luta" })
+            {
+                var clipes = SonsDe(nome);
+                anotar(clipes.Length > 0 && clipes[0].length > 30f,
+                    string.Format(CultureInfo.InvariantCulture, "{0} está no jogo ({1:0.0} s)", nome, clipes.Length > 0 ? clipes[0].length : 0f));
+            }
+
             bool festaAntes = estado.Tem(tramaTecida.eventoFesta);
             estado.Concluir(tramaTecida.eventoFesta);
             estado.Concluir("visitou_praca");

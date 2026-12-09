@@ -159,7 +159,7 @@ namespace MemoriasTecidas.MundoV2
         {
             objetivoBrilhoAte = Time.unscaledTime + 2.4f;
             Avisar("Novo objetivo");
-            TocarSom("objetivo", .8f, 0f);
+            TocarSom("objetivo", .55f, 0f);
         }
 
         // Bolsa, mapa e caderno como teclas com ícone, no canto inferior direito.

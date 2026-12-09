@@ -117,7 +117,9 @@ namespace MemoriasTecidas.MundoV2
             // Na abertura de cinema a música sobe e o vento acompanha a bandeira.
             bool abertura = painel == "prologo";
             string musica = lutando ? Ou("musica_luta", "musica_tensao") : abertura || inicioAbertoUI ? Ou("musica_titulo", "musica_exploracao") : MusicaDoLugar();
-            float alvoMusica = volumeMusica * (abertura ? .55f : inicioAbertoUI ? .7f : lutando ? .34f : menu || falas != null ? .2f : .16f);
+            // Cada faixa tem o seu ajuste (GanhoMusica) para todas soarem com a mesma força; por cima do
+            // vento e do lugar, sem cobrir os passos e os toques.
+            float alvoMusica = volumeMusica * GanhoMusica(musica) * (abertura ? .55f : inicioAbertoUI ? .7f : lutando ? .45f : menu || falas != null ? .36f : .3f);
             TrocarLoop(musicaSom, ref musicaAtiva, ref musicaTocando, musica, alvoMusica, abertura || inicioAbertoUI || lutando ? 1.5f : 6f, dt);
             // Na festa e na procissão duas músicas se revezam: perto do fim de uma, entra a outra.
             var fonteMusica = musicaSom[musicaAtiva];
@@ -131,11 +133,11 @@ namespace MemoriasTecidas.MundoV2
             // e nas lutas só o vento.
             string lugar = abertura || inicioAbertoUI || lutando ? "" : AmbienteDoLugar();
             bool dentro = atual != null && atual.dados != null && atual.dados.interior;
-            float vento = abertura ? .4f : inicioAbertoUI ? .12f : dentro ? .15f : lugar.Length > 0 ? .38f : .6f;
+            float vento = abertura ? .4f : inicioAbertoUI ? .12f : dentro ? .15f : lugar.Length > 0 ? .25f : .35f;
             TrocarLoop(ambienteSom, ref ambienteAtivo, ref ambienteTocando, "amb_vento", volumeEfeitos * vento * (menu && !abertura && !inicioAbertoUI ? .5f : 1f), 3f, dt);
             // Sem som do lugar, a camada só desce até sumir (fica com o último som, em silêncio).
             // Os pássaros ficam ao longe: mais baixos que os grilos da noite.
-            float alvoLugar = lugar.Length == 0 ? 0f : volumeEfeitos * (menu ? .25f : .5f) * (lugar == "amb_dia" ? .55f : 1f);
+            float alvoLugar = lugar.Length == 0 ? 0f : volumeEfeitos * (menu ? .25f : .5f) * (lugar == "amb_dia" ? .55f : lugar == "amb_noite" ? .7f : 1f);
             TrocarLoop(lugarSom, ref lugarAtivo, ref lugarTocando, lugar.Length > 0 ? lugar : lugarTocando, alvoLugar, 4f, dt);
             AtualizarAguaSom(abertura || inicioAbertoUI || lutando, menu, dt);
 
@@ -252,6 +254,27 @@ namespace MemoriasTecidas.MundoV2
         }
 
         private bool revezarMusica;
+
+        // Força de cada música medida com ponderação A (o quanto o ouvido percebe), levada a um nível comum.
+        private static float GanhoMusica(string nome)
+        {
+            switch (nome)
+            {
+                case "musica_cidade": return .91f;
+                case "musica_sertao": return 1.33f;
+                case "musica_rio": return 1.4f;
+                case "musica_exploracao": return .79f;
+                case "musica_noite": return 1.29f;
+                case "musica_festa": return .67f;
+                case "musica_banda": return 1.04f;
+                case "musica_procissao": return .87f;
+                case "musica_procissao_banda": return 1.05f;
+                case "musica_luta": return 1.04f;
+                case "musica_tensao": return 1.36f;
+                case "musica_titulo": return .85f;
+                default: return 1f;
+            }
+        }
 
         private string Revezar(string a, string b)
         {
@@ -401,13 +424,13 @@ namespace MemoriasTecidas.MundoV2
             string nome = soloDoPasso.Nome(atual, pe);
             if (nome.Contains("ponte") || nome.Contains("madeira") || nome.Contains("deque"))
             {
-                ajuste = .66f;
+                ajuste = 1f;
                 return "passo_madeira";
             }
 
             if (nome.Contains("serra"))
             {
-                ajuste = 1.3f;
+                ajuste = .55f;
                 return "passo_cascalho";
             }
 
@@ -442,7 +465,7 @@ namespace MemoriasTecidas.MundoV2
             if (s.Estado != estadoAnteriorSom)
             {
                 if (s.Estado == MTMEstadoInimigo.Preparando)
-                    TocarSom(luta ? "empina" : "assobio", luta ? .9f : .6f, .03f);
+                    TocarSom(luta ? "empina" : "assobio", luta ? .55f : .4f, .03f);
                 estadoAnteriorSom = s.Estado;
             }
 

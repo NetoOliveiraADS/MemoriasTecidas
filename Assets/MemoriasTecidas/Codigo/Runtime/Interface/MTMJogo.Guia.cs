@@ -434,7 +434,7 @@ namespace MemoriasTecidas.MundoV2
             if (bannerAbertura && !bannerSomTocado)
             {
                 bannerSomTocado = true;
-                TocarSom("objetivo", .75f, 0f);
+                TocarSom("objetivo", .5f, 0f);
             }
 
             bool reduzir = apresentacao != null && apresentacao.reduzirMovimento;

@@ -771,7 +771,7 @@ namespace MemoriasTecidas.MundoV2
                     break;
                 case MTMResultadoTear.NivelCompleto:
                 case MTMResultadoTear.TudoCompleto:
-                    TocarSom("vitoria", .7f, 0f);
+                    TocarSom("vitoria", .5f, 0f);
                     acertoTearAte = Time.unscaledTime + .6f;
                     nivelTearPronto = true;
                     vitrineTearDesde = Time.unscaledTime;

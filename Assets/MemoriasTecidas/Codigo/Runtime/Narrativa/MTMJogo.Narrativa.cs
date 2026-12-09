@@ -434,7 +434,7 @@ namespace MemoriasTecidas.MundoV2
             if (MTMTrama.Concluida(estado, m))
             {
                 Avisar("Missão concluída: " + m.titulo + ".");
-                TocarSom("vinheta_missao", .8f, 0f);
+                TocarSom("vinheta_missao", .55f, 0f);
             }
             else
                 NovoObjetivoHUD();

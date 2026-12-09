@@ -1789,7 +1789,7 @@ namespace MemoriasTecidas.MundoV2
                 if (numero > 0)
                     TocarSom("ui_clique", .9f, 0f);
                 else
-                    TocarSom(confrontoAtual.tipo == "luta" ? "empina" : "assobio", 1f, .02f);
+                    TocarSom(confrontoAtual.tipo == "luta" ? "empina" : "assobio", .6f, .02f);
             }
 
             if (Time.unscaledTime - contagemInicio >= DuracaoContagem)
@@ -1803,7 +1803,7 @@ namespace MemoriasTecidas.MundoV2
             encerrandoConfronto = true;
             fimComVitoria = vitoria;
             fimInicio = Time.unscaledTime;
-            TocarSom(vitoria ? "vitoria" : "derrota", .9f, 0f);
+            TocarSom(vitoria ? "vitoria" : "derrota", .6f, 0f);
             if (inimigoConfronto != null)
             {
                 inimigoConfronto.transform.localScale = escalaInimigo;
