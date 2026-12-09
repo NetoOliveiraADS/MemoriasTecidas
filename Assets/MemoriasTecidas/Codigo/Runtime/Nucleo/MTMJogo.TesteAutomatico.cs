@@ -1477,7 +1477,7 @@ namespace MemoriasTecidas.MundoV2
             estado.relogio = .45f;
             yield return new WaitForSecondsRealtime(1f);
             LimparPainelTeste();
-            anotar(musicaTocando == "musica_exploracao", "de dia, na rua, toca " + musicaTocando);
+            anotar(musicaTocando == "musica_cidade", "de dia, na rua, toca a música da cidade: " + musicaTocando);
             estado.relogio = .9f;
             yield return new WaitForSecondsRealtime(1f);
             var noite = SonsDe("musica_noite");
@@ -1494,12 +1494,13 @@ namespace MemoriasTecidas.MundoV2
             {
                 yield return new WaitForSecondsRealtime(1.5f);
                 LimparPainelTeste();
-                var festa = SonsDe("musica_festa");
-                anotar(musicaTocando == "musica_festa" && festa.Length > 0 && festa[0].length > 30f,
+                var festa = SonsDe(musicaTocando);
+                anotar((musicaTocando == "musica_festa" || musicaTocando == "musica_banda") && festa.Length > 0 && festa[0].length > 30f,
                     string.Format(CultureInfo.InvariantCulture, "na praça em festa toca {0} ({1:0.0} s)", musicaTocando, festa.Length > 0 ? festa[0].length : 0f));
                 estado.relogio = .9f;
                 yield return new WaitForSecondsRealtime(1f);
-                anotar(musicaTocando == "musica_festa", "a festa continua à noite na praça: " + musicaTocando);
+                anotar(musicaTocando == "musica_festa" || musicaTocando == "musica_banda", "a festa continua à noite na praça: " + musicaTocando);
+                anotar(SonsDe("musica_banda").Length > 0, "a banda municipal tem música para a festa");
 
                 // Durante a caminhada da procissão (missão 13) toca a música dela; ao terminar, volta a do lugar.
                 var m08 = MissaoTecido("m08");
@@ -1510,13 +1511,13 @@ namespace MemoriasTecidas.MundoV2
                     missaoEscolta = m08;
                     etapaEscolta = caminhada;
                     yield return new WaitForSecondsRealtime(1f);
-                    var procissao = SonsDe("musica_procissao");
-                    anotar(musicaTocando == "musica_procissao" && procissao.Length > 0 && procissao[0].length > 30f,
+                    var procissao = SonsDe(musicaTocando);
+                    anotar(musicaTocando.StartsWith("musica_procissao") && procissao.Length > 0 && procissao[0].length > 30f,
                         string.Format(CultureInfo.InvariantCulture, "na procissão em volta da Matriz toca {0} ({1:0.0} s)", musicaTocando, procissao.Length > 0 ? procissao[0].length : 0f));
                     etapaEscolta = null;
                     missaoEscolta = null;
                     yield return new WaitForSecondsRealtime(1f);
-                    anotar(musicaTocando != "musica_procissao", "depois da procissão a praça volta a tocar " + musicaTocando);
+                    anotar(!musicaTocando.StartsWith("musica_procissao"), "depois da procissão a praça volta a tocar " + musicaTocando);
                 }
                 else
                     anotar(false, "músicas: a missão da procissão (13) não tem a caminhada da procissão");

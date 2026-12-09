@@ -40,6 +40,19 @@ licença Creative Commons Attribution-ShareAlike 3.0
   golpe_aparado*  impactos em escudo de madeira (shield_wood).
   Estes arquivos modificados continuam sob CC BY-SA 3.0.
 
+Músicas feitas para o projeto (instrumentais, sem voz), recortadas e emendadas para tocar em loop:
+  musica_titulo           tema da tela inicial e da abertura.
+  musica_cidade           de dia na praça, nas ruas, no mercado e na entrada da cidade.
+  musica_sertao           de dia no sítio, na serra, no carnaubal, na vila e na fábrica.
+  musica_rio              de dia no rio e na beira-rio.
+  musica_exploracao       dentro dos prédios.
+  musica_noite            à noite.
+  musica_festa            na praça em festa, revezando com a banda.
+  musica_banda            dobrado da Banda Municipal, revezando com a da festa.
+  musica_procissao        na procissão em volta da Matriz, revezando com a da banda.
+  musica_procissao_banda  hino da banda municipal na procissão.
+  musica_luta             nos confrontos com as lendas.
+
 Sintetizados para o projeto (sem gravação de terceiros):
   musica_tensao, objetivo, vitoria, derrota, tear_acerto, assobio,
   bicicleta_rodar (pneus e corrente) e bicicleta_catraca (catraca girando até parar).

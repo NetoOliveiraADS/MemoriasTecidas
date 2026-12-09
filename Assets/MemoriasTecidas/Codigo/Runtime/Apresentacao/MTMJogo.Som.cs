@@ -116,9 +116,14 @@ namespace MemoriasTecidas.MundoV2
             // Tensão nas lutas; festa na praça decorada; noite nas horas escuras; exploração no resto.
             // Na abertura de cinema a música sobe e o vento acompanha a bandeira.
             bool abertura = painel == "prologo";
-            string musica = lutando ? "musica_tensao" : abertura || inicioAbertoUI ? "musica_exploracao" : MusicaDoLugar();
+            string musica = lutando ? Ou("musica_luta", "musica_tensao") : abertura || inicioAbertoUI ? Ou("musica_titulo", "musica_exploracao") : MusicaDoLugar();
             float alvoMusica = volumeMusica * (abertura ? .55f : inicioAbertoUI ? .7f : lutando ? .34f : menu || falas != null ? .2f : .16f);
             TrocarLoop(musicaSom, ref musicaAtiva, ref musicaTocando, musica, alvoMusica, abertura || inicioAbertoUI || lutando ? 1.5f : 6f, dt);
+            // Na festa e na procissão duas músicas se revezam: perto do fim de uma, entra a outra.
+            var fonteMusica = musicaSom[musicaAtiva];
+            if (MusicaRevezada(musicaTocando) && fonteMusica != null && fonteMusica.clip != null && fonteMusica.isPlaying
+                && fonteMusica.time > fonteMusica.clip.length - 5f)
+                revezarMusica = !revezarMusica;
 
             // Ambiente em camadas. O vento fica em todo lugar (quase nada na tela inicial e dentro dos
             // prédios); por cima dele, o som do lugar: pássaros no mato de dia e grilos à noite. A água do
@@ -224,16 +229,43 @@ namespace MemoriasTecidas.MundoV2
             return menor;
         }
 
-        // Música do momento fora das lutas. Sem o arquivo da festa ou da noite, fica a de exploração.
+        // Música do momento fora das lutas. Na procissão e na festa a banda municipal se reveza com a
+        // música de sempre; à noite, a da noite; de dia, cada parte da cidade tem a sua: a cidade (praça,
+        // ruas, mercado), o sertão (sítio, serra, carnaubal, vila, fábrica) e o rio. Dentro dos prédios,
+        // a de exploração. Sem um arquivo, fica a de exploração.
         private string MusicaDoLugar()
         {
             if (ProcissaoAndando && SonsDe("musica_procissao").Length > 0)
-                return "musica_procissao";
+                return Revezar("musica_procissao", "musica_procissao_banda");
             if (FestaNaPraca && SonsDe("musica_festa").Length > 0)
-                return "musica_festa";
+                return Revezar("musica_festa", "musica_banda");
             if (Noite && SonsDe("musica_noite").Length > 0)
                 return "musica_noite";
-            return "musica_exploracao";
+            if (atual == null || atual.dados == null || atual.dados.interior)
+                return "musica_exploracao";
+            string id = atual.dados.id ?? "";
+            if (id == "rio" || id == "beira")
+                return Ou("musica_rio", "musica_exploracao");
+            if (id == "sitio" || id == "serra" || id == "carnaubal" || id == "vila" || id == "fabrica")
+                return Ou("musica_sertao", "musica_exploracao");
+            return Ou("musica_cidade", "musica_exploracao");
+        }
+
+        private bool revezarMusica;
+
+        private string Revezar(string a, string b)
+        {
+            return revezarMusica && SonsDe(b).Length > 0 ? b : a;
+        }
+
+        private static bool MusicaRevezada(string nome)
+        {
+            return nome == "musica_festa" || nome == "musica_banda" || nome == "musica_procissao" || nome == "musica_procissao_banda";
+        }
+
+        private string Ou(string nome, string reserva)
+        {
+            return SonsDe(nome).Length > 0 ? nome : reserva;
         }
 
         // A procissão da missão 8 em volta da Matriz, com Neto na praça acompanhando o cortejo.
